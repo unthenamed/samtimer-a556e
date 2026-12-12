@@ -24,7 +24,7 @@ samtimer-a55x/
 ├── stage.sh             # Deploy + test script
 ├── samtimer             # Stripped binary (66KB, arm64/Android 21)
 ├── assets/
-│   └── ksud             # Generic ksud 3.4.2 (android14-6.1)
+│   └── ksud             # Custom ksud + embedded A556 LKM (android14-6.1)
 ├── reference/
 │   └── a55x-profile.h   # Kernel profile (VA layout, struct offsets, BTF)
 └── .github/workflows/
@@ -94,13 +94,20 @@ kernelsu 512000 1 - Live 0x0000000000000000 (O)
 ## ⚠️ Notes
 
 - **Temproot only**: Module gone after reboot → re-run `umhpipe`
-- **Generic ksud limitation**: Embedded `.ko` corrupt → late-load needs manual `.ksud-stage` workaround
+- **Custom ksud**: embeds `android14-6.1_kernelsu.ko` built from the A556EXXUIEZJ1 kernel; no corrupt-`.ko` workaround needed
 - **Banking apps**: Use KernelSU Hide Root + PlayIntegrityFix (Play Integrity ✅)
 - **Not for production devices**: Per-boot temporary root
 
 ## 🔧 Custom ksud Build (Fixes late-load)
 
-Generic ksud has corrupt embedded `.ko`. Build custom:
+Bundled `assets/ksud`:
+- built from `pascua28/KernelSU-Next-Samsung` (`dev`, v3.2.0, version 33129)
+- embedded `android14-6.1_kernelsu.ko`, vermagic `6.1.162-android14-11`
+- Samsung opts: `KDP`, `RKP`, `DEFEX`, `NO_PATCH_TEXT`
+- sha256: `38cc7581048c99cc95a5edcd8543471db091a5fd3ee3b1cb4ce7fc5a8d0d02f4`
+
+
+The bundled `assets/ksud` is already a custom build (KernelSU-Next-Samsung + A556 LKM). To rebuild:
 
 ```bash
 # Local build (WSL2/Linux) - instabox has 60s timeout
