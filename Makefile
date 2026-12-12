@@ -4,6 +4,13 @@ HOST := linux-x86_64
 CC   := $(NDK)/toolchains/llvm/prebuilt/$(HOST)/bin/aarch64-linux-android21-clang
 CFLAGS := -O2 -Wall -Wextra -pthread -s
 
+# VARIANT=stock : retail A556EXXUIEZJ1 device image (default, tested)
+# VARIANT=oss   : kernel built from reference/a556e_defconfig (Kleaf)
+VARIANT ?= stock
+ifeq ($(VARIANT),oss)
+CFLAGS += -DA556_OSS_KERNEL
+endif
+
 all: samtimer
 
 samtimer: timer.c offsets.h

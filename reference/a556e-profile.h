@@ -1,12 +1,15 @@
 /* a55x (SM-A556E, A556EXXUIEZJ1, kernel 6.1.162-android14-11) profile
- * untuk port CVE-2026-64560.
+ * untuk port CVE-2026-98260 (referensi layout/offset).
  *
- * Semua alamat = KIMAGE_TEXT_BASE + offset, dari kernel image DEVICE
- * (05-firmware/vmlinux.elf, boot.img firmware A556EXXUIEZJ1):
- *   03-tools/analysis/a55x-offsets/links_device_ezj1.txt
- *   03-tools/analysis/a55x-offsets/device_btf_offsets.txt
+ * Semua alamat = KIMAGE_TEXT_BASE + offset, dari kernel OSS/Kleaf yang
+ * dibangun dari reference/a556e_defconfig (target
+ * //projects/s5e8845:s5e8845_user_dist):
+ *   reference/a556e-System.map.symbols
+ *   reference/a556e_defconfig
  *
- * Offset struct = BTF asli device (bits_offset/8), terverifikasi 2026-11-22.
+ * Offset struct = BTF build tersebut (bits_offset/8).  Image retail
+ * A556EXXUIEZJ1 dapat berbeda +0x40 pada beberapa data symbol; offsets.h
+ * memakai nilai retail secara default dan A556_OSS_KERNEL untuk build ini.
  * JANGAN pakai nilai blazer (6.6.118) atau build OSS SM-A556B.
  */
 #pragma once
@@ -44,19 +47,19 @@
 #define LINK_RANDOM_TABLE         UINT64_C(0xffffffc00a41e670)
 #define LINK_SYSCTL_POOLSIZE      UINT64_C(0xffffffc00a41e830)
 #define LINK_UHID_MISC            UINT64_C(0xffffffc00a45dc10)
-#define LINK_UHID_FOPS            UINT64_C(0xffffffc0093bca88)
+#define LINK_UHID_FOPS            UINT64_C(0xffffffc0093bcac8)
 #define LINK_ASHMEM_IOCTL         UINT64_C(0xffffffc008d31918)
 #define LINK_ASHMEM_MMAP          UINT64_C(0xffffffc008d322a8)
 #define LINK_ASHMEM_OPEN          UINT64_C(0xffffffc008d324c8)
 #define LINK_ASHMEM_RELEASE       UINT64_C(0xffffffc008d32550)
 #define LINK_CONFIGFS_READ_ITER   UINT64_C(0xffffffc00846d71c)
 #define LINK_CONFIGFS_BIN_WRITE_ITER UINT64_C(0xffffffc00846dc4c)
-#define LINK_MEMSTART_ADDR        UINT64_C(0xffffffc0097952e0)
-#define LINK_KIMAGE_VOFFSET       UINT64_C(0xffffffc009795388)
-#define LINK_MODULE_ALLOC_BASE    UINT64_C(0xffffffc0097952d8)
-#define LINK_KMALLOC_CACHES       UINT64_C(0xffffffc0097955d8)
-#define LINK_ANON_PIPE_BUF_OPS    UINT64_C(0xffffffc00920d190)
-#define LINK_SELINUX_BLOB_SIZES   UINT64_C(0xffffffc0097961a8)
+#define LINK_MEMSTART_ADDR        UINT64_C(0xffffffc009795320)
+#define LINK_KIMAGE_VOFFSET       UINT64_C(0xffffffc0097953c8)
+#define LINK_MODULE_ALLOC_BASE    UINT64_C(0xffffffc009795318)
+#define LINK_KMALLOC_CACHES       UINT64_C(0xffffffc009795618)
+#define LINK_ANON_PIPE_BUF_OPS    UINT64_C(0xffffffc00920d1d0)
+#define LINK_SELINUX_BLOB_SIZES   UINT64_C(0xffffffc0097961e8)
 #define LINK_SELINUX_STATE        UINT64_C(0xffffffc00a5c9318)
 #define LINK_SDATA                UINT64_C(0xffffffc00a2c0000)
 #define LINK_END                  UINT64_C(0xffffffc00a7a0000)

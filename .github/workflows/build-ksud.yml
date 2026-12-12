@@ -3,190 +3,148 @@ name: Build Custom KSUD for SM-A556E (android14-6.1)
 on:
   workflow_dispatch:
     inputs:
-      kernel_source:
-        description: 'Kernel source URL (optional)'
+      kernel_repo:
+        description: 'Kernel source repository (owner/name)'
         required: false
+        default: 'unthenamed/a55x-kernel-oss'
         type: string
+      ksu_repo:
+        description: 'KernelSU-Next-Samsung repository (owner/name)'
+        required: false
+        default: 'pascua28/KernelSU-Next-Samsung'
+        type: string
+  push:
+    paths:
+      - 'reference/a556e_defconfig'
+      - '.github/workflows/build-ksud.yml'
 
 permissions:
   contents: read
-  actions: write
 
 jobs:
   build:
-    name: Build KSUD + LKM for android14-6.1
+    name: Build LKM + custom ksud
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    env:
+      KERNEL_REPO: ${{ github.event.inputs.kernel_repo || 'unthenamed/a55x-kernel-oss' }}
+      KSU_REPO: ${{ github.event.inputs.ksu_repo || 'pascua28/KernelSU-Next-Samsung' }}
+      KSU_TAG: v3.2.0
+      KMI: android14-6.1
+      NDK_VERSION: r27c
 
     steps:
-      - name: Clone KernelSU-Next-Samsung
-        run: |
-          set -x
-          cd /home/runner/work
-          echo "Cloning pascua28/KernelSU-Next-Samsung..."
-          git clone --depth=1 https://github.com/pascua28/KernelSU-Next-Samsung.git KernelSU-Next-Samsung
-          echo "Clone result: $?"
-          ls -la /home/runner/work/KernelSU-Next-Samsung/
+      - name: Checkout this repository
+        uses: actions/checkout@v4
 
-      - name: Clone OSS Kernel (unthenamed/a55x-kernel-oss)
-        run: |
-          set -x
-          cd /home/runner/work
-          echo "Cloning unthenamed/a55x-kernel-oss..."
-          rm -rf kernel-source
-          git clone --depth=1 https://github.com/unthenamed/a55x-kernel-oss.git kernel-source
-          echo "Clone result: $?"
-          ls -la /home/runner/work/kernel-source/
-          pwd
-
-      - name: Verify kernel source structure
-        run: |
-          set -x
-          cd /home/runner/work/kernel-source
-          ls -la
-          pwd
-          
-          if [ -f "Makefile" ] && [ -f "Kconfig" ]; then
-            echo "KERNEL_ROOT=." >> $GITHUB_ENV
-            echo "Kernel at root of repo"
-          else
-            echo "ERROR: Cannot find kernel source at root"
-            find . -name "Makefile" -type f | head -10
-            exit 1
-          fi
-
-      - name: Install dependencies
+      - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential clang llvm lld libssl-dev libelf-dev bc bison flex dwarves python3 python3-pip cpio xz-utils libncurses-dev libssl-dev libelf-dev git curl wget unzip
+          sudo apt-get install -y \
+            build-essential bc bison flex libssl-dev libelf-dev libdw-dev \
+            dwarves device-tree-compiler libfdt-dev libyaml-dev \
+            python3 python3-dev python3-pip python3-setuptools \
+            cpio xz-utils zstd lz4 rsync swig pkg-config \
+            git curl wget unzip zip \
+            clang llvm lld libclang-dev
 
-      - name: Install Android NDK r29
+      - name: Install Android NDK
         run: |
-          cd /home/runner/work
-          wget -q https://dl.google.com/android/repository/android-ndk-r29-linux.zip
-          unzip -oq android-ndk-r29-linux.zip
-          echo "ANDROID_NDK_HOME=/home/runner/work/android-ndk-r29" >> $GITHUB_ENV
-          echo "/home/runner/work/android-ndk-r29/toolchains/llvm/prebuilt/linux-x86_64/bin" >> $GITHUB_PATH
+          cd "$RUNNER_TEMP"
+          wget -q "https://dl.google.com/android/repository/android-ndk-${NDK_VERSION}-linux.zip"
+          unzip -oq "android-ndk-${NDK_VERSION}-linux.zip"
+          echo "ANDROID_NDK_HOME=$RUNNER_TEMP/android-ndk-${NDK_VERSION}" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$RUNNER_TEMP/android-ndk-${NDK_VERSION}" >> "$GITHUB_ENV"
 
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential clang llvm lld libssl-dev libelf-dev bc bison flex dwarves python3 python3-pip cpio xz-utils libncurses-dev libssl-dev libelf-dev git curl wget unzip
-
-      - name: Install Rust & Cargo
+      - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android
 
-      - name: Cache cargo
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/bin
-            ~/.cargo/registry/index
-            ~/.cargo/registry/cache
-            ~/.cargo/git/db
-            target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
-
-      - name: Checkout KernelSU-Next-Samsung
-        uses: actions/checkout@v4
-        with:
-          repository: pascua28/KernelSU-Next-Samsung
-          path: KernelSU-Next-Samsung
-
-      - name: Verify kernel source structure
+      - name: Clone kernel and KernelSU-Next-Samsung
         run: |
-          set -x
-          cd /home/runner/work/kernel-source
-          ls -la
-          pwd
-          
-          if [ -f "Makefile" ] && [ -f "Kconfig" ]; then
-            echo "KERNEL_ROOT=." >> $GITHUB_ENV
-            echo "Kernel at root of repo"
-          else
-            echo "ERROR: Cannot find kernel source at root"
-            find . -name "Makefile" -type f | head -10
-            exit 1
-          fi
+          cd "$RUNNER_TEMP"
+          git clone --depth=1 "https://github.com/${KERNEL_REPO}.git" kernel-source
+          # KernelSU needs its full history: build.rs derives the version
+          # code from `git rev-list --count HEAD` (v3.2.0 -> 33129).
+          git clone "https://github.com/${KSU_REPO}.git" kernelsu
+          git -C kernelsu checkout "$KSU_TAG" || \
+            echo "warning: $KSU_TAG not found, using the default branch"
+          git -C kernelsu describe --tags --always
+          echo "KSU_VERSION=$((30000 + $(git -C kernelsu rev-list --count HEAD)))"
 
-      - name: Prepare OSS Kernel source
+      - name: Configure kernel with the exact A556 config
         run: |
-          set -x
-          cd /home/runner/work/kernel-source
-          KERNEL_ROOT="${{ env.KERNEL_ROOT }}"
-          cd ${KERNEL_ROOT}
-          
-          # Copy KernelSU source to drivers/kernelsu
-          cp -r /home/runner/work/KernelSU-Next-Samsung/kernel /home/runner/work/kernel-source/${KERNEL_ROOT}/drivers/kernelsu
-          
-          # Add KernelSU to root Makefile
-          grep -q "kernelsu" Makefile || echo "obj-\$(CONFIG_KSU) += kernelsu/" >> Makefile
-          
-          # Add KernelSU to root Kconfig
-          grep -q "drivers/kernelsu/Kconfig" Kconfig || sed -i '/endmenu/i source "drivers/kernelsu/Kconfig"' Kconfig
-          
-          echo "Prepared kernel source at: $KERNEL_ROOT"
+          cd "$RUNNER_TEMP/kernel-source"
+          mkdir -p out
+          cp "$GITHUB_WORKSPACE/reference/a556e_defconfig" out/.config
+          # The workflow clones a git tree; LOCALVERSION_AUTO would append
+          # -g<hash> and break the stock 6.1.162-android14-11 vermagic.
+          ./scripts/config --file out/.config --disable LOCALVERSION_AUTO
+          make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 olddefconfig
+          make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 headers_install
+          cat out/include/config/kernel.release
 
-      - name: Configure kernel with KernelSU options
+      - name: Build kernel (produces Module.symvers)
         run: |
-          set -x
-          cd /home/runner/work/kernel-source
-          KERNEL_ROOT="${{ env.KERNEL_ROOT }}"
-          cd ${KERNEL_ROOT}
-          
-          DEFCONFIG="a55xnsxx_00_defconfig"
-          echo "Using defconfig: $DEFCONFIG"
-          
-          make O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-march=armv8.2-a" $DEFCONFIG
-          
-          echo "CONFIG_KSU=m" >> out/.config
-          echo "CONFIG_KSU_DEBUG=y" >> out/.config
-          echo "CONFIG_KSU_SAMSUNG_KDP=y" >> out/.config
-          echo "CONFIG_KSU_SAMSUNG_RKP=y" >> out/.config
-          echo "CONFIG_KSU_SAMSUNG_DEFEX=y" >> out/.config
-          echo "CONFIG_KSU_SAMSUNG_NO_PATCH_TEXT=y" >> out/.config
-          echo "CONFIG_KPROBES=y" >> out/.config
-          echo "CONFIG_KRETPROBES=y" >> out/.config
-          echo "CONFIG_HAVE_KPROBES=y" >> out/.config
-          echo "CONFIG_HAVE_KRETPROBES=y" >> out/.config
-          echo "CONFIG_MODULES=y" >> out/.config
-          echo "CONFIG_MODULE_UNLOAD=y" >> out/.config
-          echo "CONFIG_EXT4_FS=y" >> out/.config
-          
-          make O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
+          cd "$RUNNER_TEMP/kernel-source"
+          make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 -j"$(nproc)"
 
-      - name: Build KernelSU module
+      - name: Build Samsung KernelSU LKM
         run: |
-          cd /home/runner/work/KernelSU-Next-Samsung/kernel
-          
-          KDIR="/home/runner/work/kernel-source/out"
-          echo "KDIR: $KDIR"
-          
-          make KDIR=$KDIR ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-march=armv8.2-a" -j$(nproc)
+          cd "$RUNNER_TEMP/kernel-source"
+          make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 \
+            M="$RUNNER_TEMP/kernelsu/kernel" \
+            CONFIG_KSU=m \
+            CONFIG_KSU_SAMSUNG_KDP=y \
+            CONFIG_KSU_SAMSUNG_RKP=y \
+            CONFIG_KSU_SAMSUNG_DEFEX=y \
+            CONFIG_KSU_SAMSUNG_NO_PATCH_TEXT=y \
+            CONFIG_DEBUG_INFO_BTF_MODULES= \
+            KBUILD_MODPOST_WARN=1 \
+            KSU_GIT_VERSION_VALID=1 \
+            KSU_GIT_TAG="$KSU_TAG" \
+            modules -j"$(nproc)"
+          ls -l "$RUNNER_TEMP/kernelsu/kernel/kernelsu.ko"
 
-      - name: Verify module
+      - name: Strip and embed LKM into ksud assets
         run: |
-          ls -la /home/runner/work/KernelSU-Next-Samsung/kernel/kernelsu-*.ko
-          file /home/runner/work/KernelSU-Next-Samsung/kernel/kernelsu-*.ko
+          KO="$RUNNER_TEMP/kernelsu/kernel/kernelsu.ko"
+          ASSET="$RUNNER_TEMP/kernelsu/userspace/ksud/bin/aarch64/${KMI}_kernelsu.ko"
+          llvm-strip -d "$KO"
+          cp "$KO" "$ASSET"
+          ls -l "$ASSET"
+          sha256sum "$ASSET"
 
-      - name: Build ksud binary
+      - name: Build ksud
         run: |
-          cd /home/runner/work/KernelSU-Next-Samsung/userspace/ksud
-          export BINDGEN_EXTRA_CLANG_ARGS_aarch64_linux_android="--sysroot=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot -I$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android -I$ANDROID_NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include"
-          cross build --target aarch64-linux-android --release --manifest-path Cargo.toml
+          NDK="$ANDROID_NDK_HOME"
+          TOOLCHAIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64"
+          export CC_aarch64_linux_android="$TOOLCHAIN/bin/aarch64-linux-android30-clang"
+          export AR_aarch64_linux_android="$TOOLCHAIN/bin/llvm-ar"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$TOOLCHAIN/bin/aarch64-linux-android30-clang"
+          export BINDGEN_EXTRA_CLANG_ARGS_aarch64_linux_android="--sysroot=$TOOLCHAIN/sysroot -I$TOOLCHAIN/sysroot/usr/include/aarch64-linux-android -I$TOOLCHAIN/sysroot/usr/include"
+          LIBCLANG_DIR="$(dirname "$(find /usr/lib /usr/local/lib -name 'libclang.so*' 2>/dev/null | head -n1)")"
+          [ -n "$LIBCLANG_DIR" ] && export LIBCLANG_PATH="$LIBCLANG_DIR"
+          cd "$RUNNER_TEMP/kernelsu/userspace/ksud"
+          cargo build --target aarch64-linux-android --release
+          file target/aarch64-linux-android/release/ksud
+          sha256sum target/aarch64-linux-android/release/ksud
 
-      - name: Prepare artifacts
+      - name: Collect artifacts
         run: |
-          mkdir -p /home/runner/artifacts
-          cp /home/runner/work/KernelSU-Next-Samsung/kernel/kernelsu-*.ko /home/runner/artifacts/kernelsu-android14-6.1.ko
-          cp /home/runner/work/KernelSU-Next-Samsung/userspace/ksud/target/aarch64-linux-android/release/ksud /home/runner/artifacts/ksud-android14-6.1-kdp
-          ls -la /home/runner/artifacts/
+          mkdir -p "$RUNNER_TEMP/artifacts"
+          cp "$RUNNER_TEMP/kernelsu/userspace/ksud/target/aarch64-linux-android/release/ksud" \
+             "$RUNNER_TEMP/artifacts/ksud"
+          cp "$RUNNER_TEMP/kernelsu/kernel/kernelsu.ko" \
+             "$RUNNER_TEMP/artifacts/kernelsu.ko" 2>/dev/null || true
+          cp "$RUNNER_TEMP/kernel-source/out/System.map" \
+             "$RUNNER_TEMP/artifacts/System.map" 2>/dev/null || true
+          ls -l "$RUNNER_TEMP/artifacts"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ksud-android14-6.1
-          path: /home/runner/artifacts/*
+          path: ${{ runner.temp }}/artifacts/*
           retention-days: 30

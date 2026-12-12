@@ -1,0 +1,50 @@
+# A556EXXUIEZJ1 / 6.1.162-android14-11 -- OSS/Kleaf build symbol excerpt
+# Source: out/dist/a556e-user/System.map (Kleaf //projects/s5e8845:s5e8845_user_dist)
+# Config: reference/a556e_defconfig
+# Generated from the exact kernel used to build kernelsu.ko / ksud.
+#
+# type address symbol
+ffffffc008194e58 t do_timer_create
+ffffffc0080acaf8 t dup_task_struct
+ffffffc0080e5e20 T prepare_creds
+ffffffc008354f00 T kmem_cache_alloc
+ffffffc0083558cc T kmem_cache_alloc_node
+ffffffc0080c55d0 T sigqueue_alloc
+ffffffc0080d4554 t call_usermodehelper_exec_work
+ffffffc0080d4494 T call_usermodehelper_setup
+ffffffc0080d4658 T call_usermodehelper_exec
+ffffffc00a5c9318 B selinux_state
+ffffffc00a2cac08 D panic_on_warn
+ffffffc00a2cac60 D system_unbound_wq
+ffffffc00920d1d0 d anon_pipe_buf_ops
+ffffffc00920d1f0 d pipefs_ops
+ffffffc00a64d868 b creds_fast_hash
+ffffffc00a2f0900 D root_user
+ffffffc00a2f0670 D init_user_ns
+ffffffc00a2f20d8 D init_ucounts
+ffffffc00a2f1c20 d init_groups
+ffffffc00a2df500 D init_task
+ffffffc0097d7018 D init_cred
+ffffffc00a41e870 d misc_list
+ffffffc00a6b0558 b sysctl_bootid
+ffffffc00a41e670 d random_table
+ffffffc00a41e830 d sysctl_poolsize
+ffffffc00a45dc10 d uhid_misc
+ffffffc0093bcac8 d uhid_fops
+ffffffc008d31918 t ashmem_ioctl
+ffffffc008d322a8 t ashmem_mmap
+ffffffc008d324c8 t ashmem_open
+ffffffc008d32550 t ashmem_release
+ffffffc00846d71c t configfs_read_iter
+ffffffc00846dc4c t configfs_bin_write_iter
+ffffffc009795320 D memstart_addr
+ffffffc0097953c8 D kimage_voffset
+ffffffc009795318 D module_alloc_base
+ffffffc009795618 D kmalloc_caches
+ffffffc0097961e8 D selinux_blob_sizes
+ffffffc00a2d27e0 d nfulnl_logger
+ffffffc00a4f4d40 B root_task_group
+ffffffc00a51a460 b posix_timers_cache
+ffffffc00a2c0000 R _sdata
+ffffffc00a7a0000 B _end
+ffffffc00a2c0000 R __init_end
