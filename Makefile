@@ -1,6 +1,6 @@
 # Build SamTimer (umhpipe chain) untuk SM-A556E / a55x.
 # Offsets target the A556EXXUIEZJ1 OSS/Kleaf kernel from the main
-# a55x-kernel-oss source tree (see offsets.h).
+# kernel source tree (see offsets.h).
 NDK  ?= $(ANDROID_NDK_HOME)
 ifeq ($(strip $(NDK)),)
 NDK  := $(HOME)/downloads/android-ndk-r27c

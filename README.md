@@ -1,10 +1,10 @@
-# SamTimer-a55x
+# SamTimer
 
 **SamTimer port for Samsung Galaxy A55 5G (SM-A556E / a55x / S5E8845)**
 
 Target kernel: **6.1.162-android14-11** · firmware **A556EXXUIEZJ1**.
 Everything in this repo targets the **stock OSS/Kleaf kernel** from the
-main OSS source tree (`unthenamed/a55x-kernel-oss`, Samsung a55x / S5E8845).
+main OSS source tree (`unthenamed/kernel`, Samsung a55x / S5E8845).
 All previous retail/stock-device offsets, profiles, and duplicated copies
 have been removed.
 The chain is **CVE-2026-98260** (posix-cpu-timers UAF) → pipe kernel r/w →
@@ -24,7 +24,7 @@ fake `work_struct` → `call_usermodehelper` → `ksud` late-load
 ## 📁 Structure
 
 ```
-samtimer-a55x/
+samtimer/
 ├── timer.c                    # Payload (umhpipe mode)
 ├── offsets.h                  # OSS/Kleaf offsets (link-time VA)
 ├── Makefile                   # NDK build (OSS offsets)
@@ -175,7 +175,7 @@ No GitHub Actions workflow is included.  Everything is built manually
 against the OSS/Kleaf kernel:
 
 1. Build the kernel from the main OSS source
-   (`unthenamed/a55x-kernel-oss`); disable `CONFIG_LOCALVERSION_AUTO` so
+   (`unthenamed/kernel`); disable `CONFIG_LOCALVERSION_AUTO` so
    the release stays `6.1.162-android14-11`.
 2. Build the Samsung LKM from `KernelSU-Next-Samsung` at commit
    `3375322a` with `KDP`, `RKP`, `DEFEX` and `NO_PATCH_TEXT`.
