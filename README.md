@@ -4,7 +4,8 @@
 
 Target kernel: **6.1.162-android14-11** · firmware **A556EXXUIEZJ1**.
 Everything in this repo targets the **stock OSS/Kleaf kernel** from the
-main OSS source tree (`unthenamed/a55x-kernel`, Samsung a55x / S5E8845).
+main OSS source tree (`unthenamed/A556EXXUIEZJ1`, `workspace/kernel`,
+Samsung a55x / S5E8845).
 All previous retail/stock-device offsets, profiles, and duplicated copies
 have been removed.
 The chain is **CVE-2026-98260** (posix-cpu-timers UAF) → pipe kernel r/w →
@@ -175,7 +176,7 @@ No GitHub Actions workflow is included.  Everything is built manually
 against the OSS/Kleaf kernel:
 
 1. Build the kernel from the main OSS source
-   (`unthenamed/a55x-kernel`); disable `CONFIG_LOCALVERSION_AUTO` so
+   (`unthenamed/A556EXXUIEZJ1`, `workspace/kernel`); disable `CONFIG_LOCALVERSION_AUTO` so
    the release stays `6.1.162-android14-11`.
 2. Build the Samsung LKM from `KernelSU-Next-Samsung` at commit
    `3375322a` with `KDP`, `RKP`, `DEFEX` and `NO_PATCH_TEXT`.
