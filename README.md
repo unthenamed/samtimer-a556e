@@ -3,9 +3,10 @@
 **SamTimer port for Samsung Galaxy A55 5G (SM-A556E / a55x / S5E8845)**
 
 Target kernel: **6.1.162-android14-11** · firmware **A556EXXUIEZJ1**.
-Everything in this repo targets the **stock OSS/Kleaf kernel** built from
-[`reference/a556e_defconfig`](reference/a556e_defconfig).  All previous
-retail/stock-device offsets and profiles have been removed.
+Everything in this repo targets the **stock OSS/Kleaf kernel** from the
+main OSS source tree (`unthenamed/a55x-kernel-oss`, Samsung a55x / S5E8845).
+All previous retail/stock-device offsets, profiles, and duplicated copies
+have been removed.
 The chain is **CVE-2026-98260** (posix-cpu-timers UAF) → pipe kernel r/w →
 fake `work_struct` → `call_usermodehelper` → `ksud` late-load
 (KernelSU-Next LKM), **without** fake-cred/KDP.
@@ -29,12 +30,8 @@ samtimer-a55x/
 ├── Makefile                   # NDK build (OSS offsets)
 ├── stage.sh                   # Deploy + test script
 ├── samtimer                   # Stripped binary (arm64/Android 21)
-├── assets/
-│   └── ksud                   # Custom ksud + embedded A556 LKM
-└── reference/
-    ├── a556e_defconfig        # Exact kernel .config (our build)
-    ├── a556e-profile.h        # OSS/Kleaf VA + BTF struct profile
-    └── a556e-System.map.symbols
+└── assets/
+    └── ksud                   # Custom ksud + embedded A556 LKM
 ```
 
 ## 🔨 Build
@@ -44,8 +41,8 @@ export ANDROID_NDK_HOME=$HOME/downloads/android-ndk-r27c
 make                 # -> ./samtimer (OSS/Kleaf offsets)
 ```
 
-All offsets come from the `System.map` of the OSS/Kleaf build
-(`reference/a556e-System.map.symbols`); see [`offsets.h`](offsets.h).
+All offsets come from the main OSS kernel build's `System.map` and BTF;
+see [`offsets.h`](offsets.h).
 
 ## 🚀 Usage
 
@@ -90,7 +87,7 @@ KASLR slide is leaked at runtime via `sched_blocked_reason` (event 106).
 
 ## 🧬 Kernel build profile
 
-The reference files match the A556E kernel built in this workspace:
+The offsets target the A556E kernel built from the main OSS source:
 
 | Item | Value |
 |------|-------|
@@ -98,18 +95,21 @@ The reference files match the A556E kernel built in this workspace:
 | Firmware | `A556EXXUIEZJ1` |
 | Kleaf target | `//projects/s5e8845:s5e8845_user_dist` |
 | Toolchain | Android clang r487747c (17.0.2), LLD 17.0.2 |
-| Config | [`reference/a556e_defconfig`](reference/a556e_defconfig) |
+| Config | main OSS kernel (Kleaf `//projects/s5e8845:s5e8845_user_dist`) |
 | Config sha256 | `cc77290abeda380633b176279cfecbfa76658fbe693a38b72baf890a6459304d` |
-| Symbols | [`reference/a556e-System.map.symbols`](reference/a556e-System.map.symbols) |
+| Symbols | main OSS kernel `System.map` (generated at build time) |
 | System.map sha256 | `add768120aa7f6919fac074b881339445fecca27895120b294fc405ed57c60b0` |
+
+The exact `.config` and `System.map` stay in the OSS kernel build tree and
+are not duplicated in this repo.
 
 The build has `CONFIG_CFI_CLANG=y`, `CONFIG_SHADOW_CALL_STACK=y`,
 `CONFIG_LTO_NONE=y`, `CONFIG_MODVERSIONS=y` and
 `CONFIG_MODULE_SIG_PROTECT=y` (module signature not forced).
 
-All addresses in `offsets.h` and `reference/a556e-profile.h` are taken from
-this exact OSS/Kleaf build.  There is no retail-device fallback or variant
-switch; the OSS/Kleaf build is the only target.
+All addresses in `offsets.h` are taken from this exact OSS/Kleaf build.
+There is no retail-device fallback or variant switch; the OSS/Kleaf build
+is the only target.
 
 ## ✅ Results (SM-A556E, A556EXXUIEZJ1 OSS/Kleaf)
 
@@ -139,8 +139,8 @@ Bundled `assets/ksud`:
 
 - built from `pascua28/KernelSU-Next-Samsung` (commit `3375322a`,
   `v3.2.0-438-g3375322a`, version 33567)
-- LKM compiled against the OSS/Kleaf kernel (`reference/a556e_defconfig`),
-  embedded as `android14-6.1_kernelsu.ko`
+- LKM compiled against the main OSS/Kleaf kernel, embedded as
+  `android14-6.1_kernelsu.ko`
 - vermagic `6.1.162-android14-11 SMP preempt mod_unload modversions aarch64`
 - embedded module: 604312 bytes,
   sha256 `3995de7e2dac918aa7795225efdddb5559f7492d5378dce860bd0b3dd1f5608e`
@@ -174,9 +174,9 @@ update the LKM from its bundled GKI module.
 No GitHub Actions workflow is included.  Everything is built manually
 against the OSS/Kleaf kernel:
 
-1. Build the kernel from `reference/a556e_defconfig`; disable
-   `CONFIG_LOCALVERSION_AUTO` so the release stays
-   `6.1.162-android14-11`.
+1. Build the kernel from the main OSS source
+   (`unthenamed/a55x-kernel-oss`); disable `CONFIG_LOCALVERSION_AUTO` so
+   the release stays `6.1.162-android14-11`.
 2. Build the Samsung LKM from `KernelSU-Next-Samsung` at commit
    `3375322a` with `KDP`, `RKP`, `DEFEX` and `NO_PATCH_TEXT`.
 3. `llvm-strip -d kernelsu.ko`, then copy it to
@@ -188,7 +188,7 @@ against the OSS/Kleaf kernel:
 The committed `assets/ksud` is the verified build made with NDK r27c; its
 embedded LKM was built with the Samsung OSS clang r487747c toolchain.
 
-## 📚 References
+## 📚 Credits
 
 - Original SamTimer: `yoro1836/SamTimer`
 - KernelSU-Next Samsung: `pascua28/KernelSU-Next-Samsung`

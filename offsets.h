@@ -2,13 +2,9 @@
  * offsets.h -- SM-A556E (a55x / S5E8845), firmware A556EXXUIEZJ1,
  * kernel 6.1.162-android14-11.
  *
- * All values target the A556EXXUIEZJ1 OSS/Kleaf build produced from
- * reference/a556e_defconfig.  There is no retail-device fallback.
- *
- * References:
- *   reference/a556e_defconfig          exact kernel .config
- *   reference/a556e-profile.h          OSS/Kleaf VA + struct profile
- *   reference/a556e-System.map.symbols symbol excerpt from that build
+ * All values target the A556EXXUIEZJ1 OSS/Kleaf kernel built from the
+ * main OSS source tree (unthenamed/a55x-kernel-oss).  There is no
+ * retail-device fallback and no copied profile.
  *
  * Semua alamat = link-time VA (KIMAGE_VA_BASE + offset); slide ditambahkan runtime.
  */
@@ -123,7 +119,7 @@ struct umh_subprocess_info
 #define OFF_TASK_LOGINUID 0x8F8ULL
 
 /* pipe read/write primitive. pipe_inode_info.bufs @0xa8, pipe_buffer size 0x28.
- * A556EXXUIEZJ1 OSS/Kleaf build from reference/a556e_defconfig. */
+ * A556EXXUIEZJ1 OSS/Kleaf build (main a55x-kernel-oss tree). */
 #define ANON_PIPE_BUF_OPS_STATIC 0xffffffc00920d1d0ULL
 #define VMEMMAP_BASE 0xfffffffe00000000ULL
 #define MEMSTART_ADDR 0x80000000ULL

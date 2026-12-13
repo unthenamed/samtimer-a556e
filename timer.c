@@ -8,10 +8,9 @@
  * Mitig. : KASLR=on SMEP=on SMAP=on PAN=on; CFI_CLANG, SHADOW_CALL_STACK
  *
  * Ported to the A556E OSS/Kleaf kernel from the 6.12.69 (android16-6)
- * profile.  Every address and struct offset below was derived from that
- * build's System.map, BTF and disassembly
- * (reference/a556e-System.map.symbols, reference/a556e_defconfig).  Only
- * this OSS build is targeted; no retail-device profile is used.
+ * profile.  Every address and struct offset below was derived from the
+ * main OSS kernel's System.map, BTF and disassembly.  Only this OSS build
+ * is targeted; no retail-device profile or copied files are used.
  * The 6.1 cred layout differs (4-byte usage, uid at 4), the
  * fake erase must stay self-parent so the exit loop's rb_next() returns
  * NULL, and uid/euid need two repair writes afterwards.
