@@ -7,9 +7,8 @@
  *   reference/a556e-System.map.symbols
  *   reference/a556e_defconfig
  *
- * Offset struct = BTF build tersebut (bits_offset/8).  Image retail
- * A556EXXUIEZJ1 dapat berbeda +0x40 pada beberapa data symbol; offsets.h
- * memakai nilai retail secara default dan A556_OSS_KERNEL untuk build ini.
+ * Offset struct = BTF build tersebut (bits_offset/8).  Semua nilai di
+ * offsets.h dan profile ini khusus untuk build OSS/Kleaf tersebut.
  * JANGAN pakai nilai blazer (6.6.118) atau build OSS SM-A556B.
  */
 #pragma once
@@ -37,7 +36,7 @@
 #define A55X_KASLR_ALIGN          UINT64_C(0x200000)
 
 /* ------------------------------------------------------------------ */
-/* LINK_* (symbol addresses, device image)                             */
+/* LINK_* (symbol addresses, OSS/Kleaf build)                         */
 /* ------------------------------------------------------------------ */
 #define LINK_IMAGE_BASE           A55X_KIMAGE_TEXT_BASE
 #define LINK_INIT_TASK            UINT64_C(0xffffffc00a2df500)
@@ -69,7 +68,7 @@
 #define LINK_POSIX_TIMERS_CACHE   UINT64_C(0xffffffc00a51a460)
 
 /* ------------------------------------------------------------------ */
-/* struct sizes / offsets (device BTF)                                 */
+/* struct sizes / offsets (OSS/Kleaf BTF)                              */
 /* ------------------------------------------------------------------ */
 #define A55X_SZ_TASK_STRUCT       0x12c0
 #define A55X_TASK_USAGE           0x40

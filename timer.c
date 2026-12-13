@@ -7,12 +7,11 @@
  * Patches: absent (CVE-2026-98260)
  * Mitig. : KASLR=on SMEP=on SMAP=on PAN=on; CFI_CLANG, SHADOW_CALL_STACK
  *
- * Ported to the A556E image from the 6.12.69 (android16-6) profile.  Every
- * address and struct offset below was re-derived from the A556E device
- * image's .symtab, .BTF and disassembly, and cross-checked against the
- * OSS/Kleaf build from reference/a556e_defconfig
- * (reference/a556e-System.map.symbols).  The retail device image and that
- * OSS build differ by +0x40 in a few data symbols; see offsets.h.
+ * Ported to the A556E OSS/Kleaf kernel from the 6.12.69 (android16-6)
+ * profile.  Every address and struct offset below was derived from that
+ * build's System.map, BTF and disassembly
+ * (reference/a556e-System.map.symbols, reference/a556e_defconfig).  Only
+ * this OSS build is targeted; no retail-device profile is used.
  * The 6.1 cred layout differs (4-byte usage, uid at 4), the
  * fake erase must stay self-parent so the exit loop's rb_next() returns
  * NULL, and uid/euid need two repair writes afterwards.
