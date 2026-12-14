@@ -12,6 +12,10 @@ The chain is **CVE-2026-98260** (posix-cpu-timers UAF) → pipe kernel r/w →
 fake `work_struct` → `call_usermodehelper` → `ksud` late-load
 (KernelSU-Next LKM), **without** fake-cred/KDP.
 
+Both LKMs (`kernelsu.ko` and `susfs_guard_lkm.ko`) are compiled from this
+same OSS tree and embedded in `assets/ksud`; the late-load path loads
+KernelSU and then SUSFS automatically, in one shot.
+
 ## 🎯 Status
 
 | Component | Status |
@@ -19,7 +23,8 @@ fake `work_struct` → `call_usermodehelper` → `ksud` late-load
 | Exploit chain (umhpipe) | ✅ Working (~15s) |
 | Root access | ✅ `uid=0`, `context=u:r:ksu:s0` |
 | SELinux | ✅ Enforcing (restored) |
-| Kernel module | ✅ Loaded (`kernelsu`) |
+| Kernel modules | ✅ `kernelsu` + `susfs_guard_lkm` (auto) |
+| Manager | ✅ `Updates` (`qgocah.klayxz.oiujyt`) |
 | Persistence | ❌ Per-boot only (reboot = re-run) |
 
 ## 📁 Structure
@@ -32,8 +37,14 @@ samtimer/
 ├── stage.sh                   # Deploy + test script
 ├── samtimer                   # Stripped binary (arm64/Android 21)
 └── assets/
-    └── ksud                   # Custom ksud + embedded A556 LKM
+    ├── ksud                   # custom ksud + embedded kernelsu/susfs LKM
+    └── a556e-manager.apk      # renamed manager (label "Updates")
 ```
+
+`assets/ksud` embeds `android14-6.1_kernelsu.ko` and
+`android14-6.1_susfs_guard_lkm.ko`, both built from
+`workspace/kernel` with its own `.config`/`Module.symvers`
+(KMI `6.1.162-android14-11`).
 
 ## 🔨 Build
 
@@ -51,15 +62,22 @@ see [`offsets.h`](offsets.h).
 # 1. Push & verify gate
 sh stage.sh gate
 
-# 2. Full chain (root + KernelSU late-load)
+# 2. Full chain (root + KernelSU + SUSFS late-load, manager auto-install)
 sh stage.sh umhpipe
 
 # 3. Verify
-adb shell 'su -c id; getenforce; cat /proc/modules | grep kernelsu'
+adb shell 'su -c id; getenforce; cat /proc/modules | grep -E "kernelsu|susfs"'
 # uid=0(root) gid=0(root) context=u:r:ksu:s0
 # Enforcing
 # kernelsu 512000 1 - Live 0x0000000000000000 (O)
+# susfs_guard_lkm 16384 0 - Live 0x0000000000000000 (O)
 ```
+
+`stage.sh` installs `a556e-manager.apk` before running the chain, so the
+kernel sees the manager as soon as the module loads. SUSFS is loaded by
+`ksud late-load` itself; no host-side `ksud susfs load` step is required.
+The manager is signed with its own key; its certificate hash/size are the
+ones compiled into `kernelsu.ko`.
 
 **Stage modes:**
 

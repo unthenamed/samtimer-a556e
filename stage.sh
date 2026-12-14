@@ -11,6 +11,7 @@ BIN=/data/local/tmp/samtimer-bin
 KSUD=/data/local/tmp/samtimer/ksud
 UMH=/data/local/tmp/samtimer
 HERE="$(cd "$(dirname "$0")" && pwd)"
+APK="$HERE/assets/a556e-manager.apk"
 
 adb $SER wait-for-device
 adb $SER shell "mkdir -p $UMH; chmod 755 $UMH"
@@ -19,6 +20,11 @@ adb $SER push "$HERE/samtimer" "$BIN" >/dev/null
 adb $SER push "$HERE/assets/ksud" "$KSUD" >/dev/null
 adb $SER shell "chmod 755 $BIN $KSUD"
 echo "[*] pushed $(adb $SER shell ls -l $BIN | tr -d '\r')"
+# Manager dipasang sebelum rantai supaya KernelSU langsung mengenalinya saat
+# module dimuat (paket qgocah.klayxz.oiujyt, label "Updates").
+if [ -f "$APK" ]; then
+    adb $SER install -r "$APK" 2>&1 | tail -2
+fi
 
 case "${1:-gate}" in
 gate)
@@ -36,6 +42,8 @@ umhread)
 umhpipe)
     timeout 300 adb $SER shell "$BIN umhpipe" 2>&1 | tee /tmp/samtimer-umhpipe.log | tail -80
     echo "[*] log: /tmp/samtimer-umhpipe.log"
+    # kernelsu.ko + susfs_guard_lkm.ko dimuat oleh ksud late-load (assets
+    # sudah tertanam di ksud), jadi tidak ada langkah tambahan di sini.
     ;;
 *)
     echo "pakai: $0 [gate|leak|umhread|umhpipe]"
