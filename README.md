@@ -79,6 +79,10 @@ kernel sees the manager as soon as the module loads. SUSFS is loaded by
 The manager is signed with its own key; its certificate hash/size are the
 ones compiled into `kernelsu.ko`.
 
+On the first run, open the **Updates** app once and grant superuser
+access; KernelSU keeps its own allowlist, so `su` from the shell (and the
+verify command above) only works after that grant.
+
 **Stage modes:**
 
 | Mode | Description |
@@ -136,76 +140,90 @@ is the only target.
 uid=0(root) gid=0(root) context=u:r:ksu:s0
 Enforcing
 kernelsu 512000 1 - Live 0x0000000000000000 (O)
+susfs_guard_lkm 16384 0 - Live 0x0000000000000000 (O)
 ```
 
 - **Time**: ~15s (0 zombies, SELinux Enforcing)
-- **Manager**: KernelSU-Next v3.4.2 (33355), package `com.rifsxd.ksunext`, uapi 5
-- **ksud**: custom v3.2.0-438-g3375322a / version 33567
+- **Manager**: `Updates` (`qgocah.klayxz.oiujyt`), v3.2.0-a556e (33568), uapi 5
+- **ksud**: custom, version 33568, spoofed manager defaults
 - **SELinux**: Restored to Enforcing via helper
-- **Module**: `kernelsu` loaded, Live
+- **Modules**: `kernelsu` and `susfs_guard_lkm`, both Live (auto-loaded)
 
 ## ⚠️ Notes
 
-- **Temproot only**: module gone after reboot → re-run `umhpipe`
-- **Custom ksud**: embeds `android14-6.1_kernelsu.ko` compiled against the
-  OSS/Kleaf kernel; no retail-device module or prebuilt asset is used
-- **Banking apps**: use KernelSU Hide Root + PlayIntegrityFix
+- **Temproot only**: modules gone after reboot → re-run `umhpipe`
+- **Custom ksud**: embeds both `android14-6.1_kernelsu.ko` and
+  `android14-6.1_susfs_guard_lkm.ko`, compiled against the OSS/Kleaf
+  kernel; no retail-device module or foreign prebuilt is used
+- **Auto-load**: late-load loads KernelSU then SUSFS in the same run;
+  `stage.sh` installs the manager APK before the chain starts
+- **Banking apps**: SUSFS hiding is automatic; PlayIntegrityFix (and
+  Zygisk/ZygiskNext if needed) is still installed manually as a module
+  from the manager
 - **Not for production devices**: per-boot temporary root
 
-## 🔧 Custom ksud + LKM
+## 🔧 Custom ksud + LKMs
 
 Bundled `assets/ksud`:
 
-- built from `pascua28/KernelSU-Next-Samsung` (commit `3375322a`,
-  `v3.2.0-438-g3375322a`, version 33567)
-- LKM compiled against the main OSS/Kleaf kernel, embedded as
-  `android14-6.1_kernelsu.ko`
-- vermagic `6.1.162-android14-11 SMP preempt mod_unload modversions aarch64`
-- embedded module: 604312 bytes,
-  sha256 `3995de7e2dac918aa7795225efdddb5559f7492d5378dce860bd0b3dd1f5608e`
-- all 253 undefined module symbols resolve against the A556 `System.map`
+- built from `unthenamed/KernelSU-Next-Samsung` branch `a556e`
+  (commit `9c08a60e`, `v3.2.0` + A556E changes), version 33568
+  (30000 + commit count)
+- embeds both modules from our OSS objtree:
+  - `android14-6.1_kernelsu.ko`: 604728 bytes,
+    sha256 `b049d9898423e0e2d2fa77e5ff4499cef5adf7de04125daa45226b906f7887be`
+  - `android14-6.1_susfs_guard_lkm.ko`: 887864 bytes,
+    sha256 `ed845f43fa1e746c62631055bc5f8a63e9a27f83bda29c0dc55a1475f96493c4`
+- vermagic for both:
+  `6.1.162-android14-11 SMP preempt mod_unload modversions aarch64`
 - Samsung options: `KDP`, `RKP`, `DEFEX`, `NO_PATCH_TEXT`
-- ksud sha256: `38cc7581048c99cc95a5edcd8543471db091a5fd3ee3b1cb4ce7fc5a8d0d02f4`
+- manager identity baked into `kernelsu.ko`: package
+  `qgocah.klayxz.oiujyt`, cert size `0x178`
+  (`fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`)
+- ksud sha256:
+  `892437b56fff732b2087c5671dc4e0cfe216c6b6a9e7667d12a335f1b4425125`
 
-Late-load:
+Late-load (also what the exploit chain executes):
 
 ```sh
 /data/local/tmp/samtimer/ksud late-load --allow-shell --kmi android14-6.1
 ```
 
-The default manager package is `com.rifsxd.ksunext`.
+As soon as `kernelsu.ko` is loaded, the same process loads the SUSFS
+guard LKM. The default manager package is `qgocah.klayxz.oiujyt`.
 
 ### Manager APK
 
-Use **KernelSU-Next v3.4.2 (33355) normal release**:
+`assets/a556e-manager.apk`:
 
-- package: `com.rifsxd.ksunext`
-- uapi: `5` (matches the module)
-- APK certificate size `0x3e6` (998), sha256
-  `79e590113c4c4c0c222978e413a5faa801666957b1212a328e46c00c69821bf7`
-- this is the exact size/hash embedded in `kernelsu.ko`
+- package: `qgocah.klayxz.oiujyt`, launcher label **Updates**
+- versionName `v3.2.0-a556e`, versionCode `33568`, uapi 5
+- minSdk 26, target/compile SDK 36, arm64-v8a only
+- `lib/arm64-v8a/libksud.so` is the bundled ksud (re-stripped by AGP)
+- APK certificate size `0x178` (376), sha256
+  `fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`
+  — exactly the size/hash compiled into `kernelsu.ko`
+- signed with the A556E key, which is kept outside this repo
 
-Do **not** use v3.4.0 or older (uapi 4), and do **not** let the manager
-update the LKM from its bundled GKI module.
+Do **not** let the manager replace the module with a bundled GKI image;
+the LKM must stay the one built from our OSS tree.
 
-### Rebuild (manual, OSS/Kleaf only)
+### Rebuild (OSS/Kleaf only)
 
-No GitHub Actions workflow is included.  Everything is built manually
-against the OSS/Kleaf kernel:
+No GitHub Actions workflow is included. Everything is rebuilt from the
+main repo `unthenamed/A556EXXUIEZJ1` after the Kleaf kernel build:
 
-1. Build the kernel from the main OSS source
-   (`unthenamed/A556EXXUIEZJ1`, `workspace/kernel`); disable `CONFIG_LOCALVERSION_AUTO` so
-   the release stays `6.1.162-android14-11`.
-2. Build the Samsung LKM from `KernelSU-Next-Samsung` at commit
-   `3375322a` with `KDP`, `RKP`, `DEFEX` and `NO_PATCH_TEXT`.
-3. `llvm-strip -d kernelsu.ko`, then copy it to
-   `userspace/ksud/bin/aarch64/android14-6.1_kernelsu.ko`.
-4. Build `ksud` with NDK r27c:
-   `cargo build --target aarch64-linux-android --release`.
-5. Replace `assets/ksud` with the resulting binary.
+```bash
+cd A556EXXUIEZJ1
+./scripts/build_kernelsu_lkm.sh   # kernelsu.ko + manager cert/package
+./scripts/build_susfs_lkm.sh      # susfs_guard_lkm.ko
+./scripts/build_ksud.sh           # ksud with both assets
+./scripts/build_manager.sh        # a556e-manager.apk
+# copy the two deliverables into samtimer/assets/ and commit
+```
 
-The committed `assets/ksud` is the verified build made with NDK r27c; its
-embedded LKM was built with the Samsung OSS clang r487747c toolchain.
+The scripts seed the real Kleaf objtree (`.config`, generated headers,
+`Module.symvers`) and never use a foreign prebuilt module.
 
 ## 📚 Credits
 
