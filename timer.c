@@ -66,6 +66,8 @@
 #include <sys/stat.h>
 #include <sys/ipc.h>
 #include <sys/msg.h>
+#include <sys/utsname.h>
+#include <sys/system_properties.h>
 
 #define TR "/sys/kernel/tracing"
 #define CPU_TRIG 2
@@ -1220,6 +1222,13 @@ static void write_ksu_script(void)
         /* The parent only frees the spray pool (the forged cred lives in
          * one of those pages) when this marker reads "done". */
         "echo pending > /data/local/tmp/samtimer/cleanup.ok\n"
+        /* Always leave the kernel enforcing and panic_on_warn on, even when
+         * the stage script exits early or is interrupted. */
+        "restore_state() { echo 1 > /sys/fs/selinux/enforce 2>/dev/null; "
+        "echo 1 > /proc/sys/kernel/panic_on_warn 2>/dev/null; }\n"
+        "trap restore_state EXIT\n"
+        "trap 'restore_state; exit 130' HUP INT TERM\n"
+        "rm -f /data/local/tmp/samtimer/lateload_trace.log\n"
         /* Safe-mode toggle: read the app's SharedPreferences XML directly
          * (DirtyFrag pattern) instead of a relay marker the app stages --
          * one source of truth, nothing to stage or race, the state is live
@@ -1239,22 +1248,33 @@ static void write_ksu_script(void)
         "[ -r \"$PF\" ] || PF=/data/user/0/com.roottimer.app/shared_prefs/roottimer_prefs.xml\n"
         "if [ -r \"$PF\" ] && grep -q 'safe_mode' \"$PF\" 2>/dev/null; then\n"
         "  if grep -q '<boolean name=\"safe_mode\" value=\"true\"' \"$PF\"; then\n"
+        "    STATE=/data/adb/.samtimer-disabled-modules\n"
+        "    touch \"$STATE\" 2>/dev/null\n"
         "    if [ -d /data/adb/modules ]; then\n"
         "      for d in /data/adb/modules/*/; do\n"
         "        id=${d%/}; id=${id##*/}\n"
         "        [ \"$id\" = kernelsu ] && continue\n"
-        "        touch \"${d}disable\"\n"
+        "        [ -e \"${d}disable\" ] && continue\n"
+        "        touch \"${d}disable\" 2>/dev/null || continue\n"
+        "        echo \"$id\" >> \"$STATE\" || { rm -f \"${d}disable\"; continue; }\n"
         "        echo \"[safe] module disabled: $id\"\n"
         "      done\n"
         "    fi\n"
         "    for s in post-fs-data.d service.d; do\n"
-        "      [ -d \"/data/adb/$s\" ] && mv \"/data/adb/$s\" \"/data/adb/$s.disabled-by-samtimer\" && echo \"[safe] $s parked\"\n"
+        "      [ -d \"/data/adb/$s\" ] || continue\n"
+        "      [ -e \"/data/adb/$s.disabled-by-samtimer\" ] && continue\n"
+        "      mv \"/data/adb/$s\" \"/data/adb/$s.disabled-by-samtimer\" && echo \"[safe] $s parked\"\n"
         "    done\n"
         "    echo '[safe] modules + script dirs blocked'\n"
         "  elif grep -q '<boolean name=\"safe_mode\"' \"$PF\"; then\n"
-        "    for d in /data/adb/modules/*/; do\n"
-        "      rm -f \"${d}disable\"\n"
-        "    done\n"
+        "    STATE=/data/adb/.samtimer-disabled-modules\n"
+        "    if [ -f \"$STATE\" ]; then\n"
+        "      while IFS= read -r id; do\n"
+        "        [ -n \"$id\" ] || continue\n"
+        "        rm -f \"/data/adb/modules/$id/disable\"\n"
+        "      done < \"$STATE\"\n"
+        "      rm -f \"$STATE\"\n"
+        "    fi\n"
         "    for s in post-fs-data.d service.d; do\n"
         "      [ -d \"/data/adb/$s.disabled-by-samtimer\" ] || continue\n"
         "      if [ -d \"/data/adb/$s\" ]; then\n"
@@ -1268,6 +1288,7 @@ static void write_ksu_script(void)
         "    echo '[safe] modules + script dirs restored'\n"
         "  fi\n"
         "fi\n"
+        "sync 2>/dev/null\n"
         "KSUD=/data/local/tmp/samtimer/ksud\n"
         "[ -x \"$KSUD\" ] || KSUD=/data/local/tmp/ksud\n"
         "if [ ! -x \"$KSUD\" ]; then echo '[ksu] ksud missing'; exit 1; fi\n"
@@ -1332,7 +1353,7 @@ static void write_ksu_script(void)
         "grep -qiE 'ksud|kernelsu'; then\n"
         "  echo '[ksu] bind mount active, exec via logcat path'\n"
         "  RUST_LOG=trace RUST_BACKTRACE=full /system/bin/logcat late-load "
-        "--package-name $KSU_PKG 2>&1 | tee -a "
+        "--package-name $KSU_PKG 2>&1 | tee "
         "/data/local/tmp/samtimer/lateload_trace.log\n"
         "  RC=$?\n"
         "else\n"
@@ -1396,7 +1417,8 @@ static void write_ksu_script(void)
         "echo \"[ksu] dmesg hazards=$(dmesg | grep -aciE "
         "'Oops|BUG:|Unable to handle')\"\n"
         "echo \"[ksu] enf=$(getenforce)\"\n"
-        "if grep -q '^kernelsu ' /proc/modules; then "
+        "if [ -e /data/local/tmp/samtimer/enable_ro_blocks ] && "
+        "grep -q '^kernelsu ' /proc/modules; then "
         "RO=$(sh /data/local/tmp/set_ro_blocks.sh 2>/dev/null); "
         "echo \"[ro] read-only partitions=$RO\"; fi\n"
         "if [ $BAD = 0 ]; then "
@@ -1461,26 +1483,27 @@ static int verify_ksu_control(void)
 
 
 /*
- * Post-load hardening (ported from pascua28/SamTimer): mark the boot/dynamic
- * partitions read-only with blockdev --setro, per boot slot. Purely runtime
- * state -- a reboot clears it; missing by-name links are skipped silently.
+ * Optional post-load hardening (ported from pascua28/SamTimer): mark only
+ * never-mounted boot/firmware partitions read-only with blockdev --setro.
+ * Purely runtime state -- a reboot clears it; missing by-name links are
+ * skipped silently.
  *
- * ONLY includes partitions that are NEVER mounted RW on this device (a55x).
- * EXCLUDES: efs, sec_efs, keyrefuge, keystorage, persistent, cache, metadata
- * (these are mounted RW at runtime; setting blockdev RO would cause I/O errors
- *  or filesystem corruption).
+ * This is OPT-IN: the stage script runs it only when
+ * /data/local/tmp/samtimer/enable_ro_blocks exists.  The default temp-root
+ * flow never touches block devices, because on a locked-bootloader device
+ * the kernel cannot write them anyway and RO flags on misc/super/prism/
+ * optics only add side effects (failed reboot-reason/OTA writes).
  */
 static void write_ro_blocks_script(void)
 {
     static const char script[] =
         "#!/system/bin/sh\n"
         "partitions=\"boot dtbo init_boot vendor_boot vbmeta vbmeta_system\"\n"
-        "partitions=\"${partitions} bootloader super\"\n"
-        "partitions=\"${partitions} radio cp_debug ldfw tzsw tz uh\"\n"
-        "partitions=\"${partitions} misc omr slotinfo\"\n"
-        "partitions=\"${partitions} optics prism\"\n"
+        "partitions=\"${partitions} bootloader radio cp_debug ldfw tzsw tz uh\"\n"
         "count=0\n"
+        "mounted() { grep -q \"/dev/block/by-name/$1\" /proc/mounts 2>/dev/null; }\n"
         "for p in ${partitions}; do\n"
+        "  mounted \"$p\" || mounted \"${p}_a\" || mounted \"${p}_b\" && continue\n"
         "  [ -e \"/dev/block/by-name/${p}\" ] && "
         "blockdev --setro \"/dev/block/by-name/${p}\" 2>/dev/null && "
         "count=$((count+1))\n"
@@ -3425,6 +3448,10 @@ static int umhpipe_main(unsigned char *raw)
     unsigned long long sym_alias;
     int ready = 0;
 
+    (void)mkdir("/data/local/tmp/samtimer", 0755);
+    /* A stale "done" from an earlier run must never authorise freeing the
+     * spray pool before this run's stage script has confirmed cleanup. */
+    (void)unlink("/data/local/tmp/samtimer/cleanup.ok");
     write_ro_blocks_script();
     write_ksu_script();
     write_umh_script();
@@ -4062,6 +4089,54 @@ static int umhpipe_main(unsigned char *raw)
     return 0;
 }
 
+/*
+ * Refuse to run on anything but the exact build these offsets were derived
+ * from.  A wrong kernel/firmware would turn every raw write into an
+ * arbitrary-memory write; this guard is cheap and runs before any trigger.
+ */
+#ifndef PROP_VALUE_MAX
+#define PROP_VALUE_MAX 92
+#endif
+
+static int check_target(void)
+{
+    struct utsname u;
+    char fingerprint[PROP_VALUE_MAX] = {0};
+    char incremental[PROP_VALUE_MAX] = {0};
+    char device[PROP_VALUE_MAX] = {0};
+
+    if (uname(&u) != 0)
+    {
+        logf("[-] target guard: uname failed (errno=%d)\n", errno);
+        return -1;
+    }
+    (void)__system_property_get("ro.build.fingerprint", fingerprint);
+    (void)__system_property_get("ro.build.version.incremental", incremental);
+    (void)__system_property_get("ro.product.device", device);
+    logf("[+] target kernel=%s device=%s fingerprint=%s incremental=%s\n",
+         u.release, device, fingerprint, incremental);
+
+    if (strcmp(u.release, TARGET_KERNEL_RELEASE) != 0)
+    {
+        logf("[-] target guard: kernel release mismatch (want %s)\n",
+             TARGET_KERNEL_RELEASE);
+        return -1;
+    }
+    if ((!strstr(fingerprint, TARGET_FW_MARKER)) &&
+        (!strstr(incremental, TARGET_FW_MARKER)))
+    {
+        logf("[-] target guard: firmware is not %s\n", TARGET_FW_MARKER);
+        return -1;
+    }
+    if (device[0] && strncmp(device, "a55x", 4) != 0)
+    {
+        logf("[-] target guard: device is %s, want a55x*\n", device);
+        return -1;
+    }
+    logf("[+] target guard: A556EXXUIEZJ1 / a55x OK\n");
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
     unsigned char *raw;
@@ -4069,6 +4144,8 @@ int main(int argc, char **argv)
     int umhpipe_mode = 0;
 
     setvbuf(stdout, NULL, _IONBF, 0);
+    if (check_target() != 0)
+        return 2;
     /*
      * Detach from the caller's session/process group immediately: when the
      * Shizuku UserService that spawned us is torn down it kills its process

@@ -14,6 +14,22 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 APK="$HERE/assets/a556e-manager.apk"
 
 adb $SER wait-for-device
+
+# Host-side guard: never push/run this chain against another firmware.
+# timer.c repeats the check on-device before it touches anything.
+TARGET_KERNEL=6.1.162-android14-11
+TARGET_FW=A556EXXUIEZJ1
+KREL=$(adb $SER shell uname -r 2>/dev/null | tr -d '\r')
+INC=$(adb $SER shell getprop ro.build.version.incremental 2>/dev/null | tr -d '\r')
+case "$KREL" in
+    *"$TARGET_KERNEL"*) ;;
+    *) echo "[!] refuse: kernel '$KREL' != '$TARGET_KERNEL'" >&2; exit 1 ;;
+esac
+case "$INC" in
+    *"$TARGET_FW"*) ;;
+    *) echo "[!] refuse: firmware '$INC' != '$TARGET_FW'" >&2; exit 1 ;;
+esac
+
 adb $SER shell "mkdir -p $UMH; chmod 755 $UMH"
 # Single production binary (already stripped via -s flag in Makefile)
 adb $SER push "$HERE/samtimer" "$BIN" >/dev/null

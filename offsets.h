@@ -11,6 +11,11 @@
 #ifndef OFFSETS_H
 #define OFFSETS_H
 
+/* Runtime target guard.  The offsets below are only valid for this
+ * exact kernel/firmware pair; main() refuses to run anywhere else. */
+#define TARGET_KERNEL_RELEASE "6.1.162-android14-11"
+#define TARGET_FW_MARKER "A556EXXUIEZJ1"
+
 #define PAGE 4096UL
 
 /* do_timer_create+0xa8: return address kmem_cache_alloc(posix_timers_cache).

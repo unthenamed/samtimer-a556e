@@ -92,6 +92,41 @@ verify command above) only works after that grant.
 | `umhread` | Pipe bootstrap + wq/pwq/pool read (dry run) |
 | `umhpipe` | **Full chain**: pipe r/w → UMH → ksud late-load |
 
+## 🛡️ Safety guards (temp root, locked bootloader)
+
+- **Exact target only.** `stage.sh` and `timer.c` both check the running
+  kernel (`6.1.162-android14-11`) and firmware
+  (`A556EXXUIEZJ1`, `a55x*`); the payload aborts before touching memory on
+  any other build.
+- **No boot-partition writes.** The chain never writes `boot`, `dtbo`,
+  `init_boot`, `vendor_boot`, `vbmeta`, or `super`; the LKMs live only in
+  RAM. A normal reboot returns to the stock kernel even after a panic.
+- **Block-device hardening is opt-in.** `umhpipe` does *not* call
+  `blockdev --setro` by default. To enable the narrower read-only list
+  (`boot`, `dtbo`, `init_boot`, `vendor_boot`, `vbmeta*`, `bootloader`,
+  `radio`, `tz*`, ...), create:
+  ```sh
+  adb shell touch /data/local/tmp/samtimer/enable_ro_blocks
+  ```
+  The list deliberately excludes `misc`, `super`, `prism`, `optics`,
+  `omr`, and `slotinfo` (mounted/reboot-reason side effects). The flag is
+  runtime-only and clears on reboot.
+- **Cleanup marker is reset** before every run, so a stale `done` from an
+  earlier session cannot authorise freeing the spray pool early.
+- **SELinux/panic_on_warn restore** runs from an `EXIT`/signal trap in the
+  stage script, not only on the happy path.
+- **Do not `kill -9`/force-stop** the `samtimer` process while it is
+  parked. It intentionally holds zombies/spray pages to avoid a kernel
+  UAF; let it park until reboot.
+- **Logs are truncated per run** (`lateload_trace.log`), so repeated runs
+  do not grow `/data/local/tmp` without bound.
+- **Safe mode tracks what it disabled.** It only removes `disable` flags
+  it created (`/data/adb/.samtimer-disabled-modules`), leaving modules the
+  user disabled on purpose alone.
+- **Recovery:** force a reboot first. If the device still loops, use
+  recovery to wipe cache/data. The bootloader stays locked; recovery and
+  official firmware flashing are still available.
+
 ## 📋 Key offsets (link-time, +KASLR slide at runtime)
 
 | Constant | Value |
@@ -160,6 +195,10 @@ susfs_guard_lkm 16384 0 - Live 0x0000000000000000 (O)
 - **Banking apps**: SUSFS hiding is automatic; PlayIntegrityFix (and
   Zygisk/ZygiskNext if needed) is still installed manually as a module
   from the manager
+- **Kernel exploit**: a failed run can still panic the kernel; reboot
+  restores the stock kernel because nothing boot-critical is modified.
+  A UAF write during a panic is the remaining low-probability path to
+  `/data` corruption, so keep backups and use recovery if a reboot loops.
 - **Not for production devices**: per-boot temporary root
 
 ## 🔧 Custom ksud + LKMs
