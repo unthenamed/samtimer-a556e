@@ -1417,8 +1417,7 @@ static void write_ksu_script(void)
         "echo \"[ksu] dmesg hazards=$(dmesg | grep -aciE "
         "'Oops|BUG:|Unable to handle')\"\n"
         "echo \"[ksu] enf=$(getenforce)\"\n"
-        "if [ -e /data/local/tmp/samtimer/enable_ro_blocks ] && "
-        "grep -q '^kernelsu ' /proc/modules; then "
+        "if grep -q '^kernelsu ' /proc/modules; then "
         "RO=$(sh /data/local/tmp/set_ro_blocks.sh 2>/dev/null); "
         "echo \"[ro] read-only partitions=$RO\"; fi\n"
         "if [ $BAD = 0 ]; then "
@@ -1483,23 +1482,23 @@ static int verify_ksu_control(void)
 
 
 /*
- * Optional post-load hardening (ported from pascua28/SamTimer): mark only
- * never-mounted boot/firmware partitions read-only with blockdev --setro.
- * Purely runtime state -- a reboot clears it; missing by-name links are
- * skipped silently.
+ * Post-load hardening (ported from pascua28/SamTimer): mark the partitions
+ * whose corruption would prevent the device from booting read-only with
+ * blockdev --setro.  Purely runtime state -- a reboot clears it; missing
+ * by-name links are skipped silently.
  *
- * This is OPT-IN: the stage script runs it only when
- * /data/local/tmp/samtimer/enable_ro_blocks exists.  The default temp-root
- * flow never touches block devices, because on a locked-bootloader device
- * the kernel cannot write them anyway and RO flags on misc/super/prism/
- * optics only add side effects (failed reboot-reason/OTA writes).
+ * This runs automatically after kernelsu is live.  It is deliberately
+ * limited to the boot chain (boot/dtbo/init_boot/vendor_boot/vbmeta/super/
+ * bootloader/firmware); it excludes partitions that are mounted RW or
+ * needed for reboot/OTA bookkeeping (misc, slotinfo, metadata, prism,
+ * optics, omr, radio, cp_debug).  Never include a mounted filesystem here.
  */
 static void write_ro_blocks_script(void)
 {
     static const char script[] =
         "#!/system/bin/sh\n"
         "partitions=\"boot dtbo init_boot vendor_boot vbmeta vbmeta_system\"\n"
-        "partitions=\"${partitions} bootloader radio cp_debug ldfw tzsw tz uh\"\n"
+        "partitions=\"${partitions} super bootloader ldfw tzsw tz uh\"\n"
         "count=0\n"
         "mounted() { grep -q \"/dev/block/by-name/$1\" /proc/mounts 2>/dev/null; }\n"
         "for p in ${partitions}; do\n"

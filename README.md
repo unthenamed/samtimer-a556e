@@ -101,16 +101,18 @@ verify command above) only works after that grant.
 - **No boot-partition writes.** The chain never writes `boot`, `dtbo`,
   `init_boot`, `vendor_boot`, `vbmeta`, or `super`; the LKMs live only in
   RAM. A normal reboot returns to the stock kernel even after a panic.
-- **Block-device hardening is opt-in.** `umhpipe` does *not* call
-  `blockdev --setro` by default. To enable the narrower read-only list
-  (`boot`, `dtbo`, `init_boot`, `vendor_boot`, `vbmeta*`, `bootloader`,
-  `radio`, `tz*`, ...), create:
-  ```sh
-  adb shell touch /data/local/tmp/samtimer/enable_ro_blocks
-  ```
-  The list deliberately excludes `misc`, `super`, `prism`, `optics`,
-  `omr`, and `slotinfo` (mounted/reboot-reason side effects). The flag is
-  runtime-only and clears on reboot.
+- **Boot-chain partitions are set read-only automatically.** After
+  `kernelsu` is live, `umhpipe` always runs `blockdev --setro` on the
+  partitions whose corruption would prevent boot:
+  `boot`, `dtbo`, `init_boot`, `vendor_boot`, `vbmeta`,
+  `vbmeta_system`, `super`, `bootloader`, `ldfw`, `tz`, `tzsw`, `uh`.
+  Mounted partitions are skipped automatically.
+  - This is runtime state only; a reboot clears it.
+  - `super` is included because a corrupt system/vendor prevents boot;
+    OTA/remount writes will fail until reboot.
+  - Deliberately **excluded**: `misc`/`slotinfo` (reboot/slot
+    bookkeeping), `metadata`, `prism`, `optics`, `omr`, `radio`,
+    `cp_debug`, `efs`, `persist` (mounted RW or not boot-critical).
 - **Cleanup marker is reset** before every run, so a stale `done` from an
   earlier session cannot authorise freeing the spray pool early.
 - **SELinux/panic_on_warn restore** runs from an `EXIT`/signal trap in the
