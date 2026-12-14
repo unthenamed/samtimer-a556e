@@ -20,14 +20,15 @@ adb $SER wait-for-device
 TARGET_KERNEL=6.1.162-android14-11
 TARGET_FW=A556EXXUIEZJ1
 KREL=$(adb $SER shell uname -r 2>/dev/null | tr -d '\r')
+FP=$(adb $SER shell getprop ro.build.fingerprint 2>/dev/null | tr -d '\r')
 INC=$(adb $SER shell getprop ro.build.version.incremental 2>/dev/null | tr -d '\r')
 case "$KREL" in
     *"$TARGET_KERNEL"*) ;;
     *) echo "[!] refuse: kernel '$KREL' != '$TARGET_KERNEL'" >&2; exit 1 ;;
 esac
-case "$INC" in
+case "$FP:$INC" in
     *"$TARGET_FW"*) ;;
-    *) echo "[!] refuse: firmware '$INC' != '$TARGET_FW'" >&2; exit 1 ;;
+    *) echo "[!] refuse: firmware '$FP' / '$INC' != '$TARGET_FW'" >&2; exit 1 ;;
 esac
 
 adb $SER shell "mkdir -p $UMH; chmod 755 $UMH"
