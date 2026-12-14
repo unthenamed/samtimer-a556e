@@ -205,7 +205,8 @@ guard LKM. The default manager package is `gksglg.xqqehj.rfznpe`.
 - APK certificate size `0x178` (376), sha256
   `fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`
   — exactly the size/hash compiled into `kernelsu.ko`
-- signed with the A556E key, which is kept outside this repo
+- signed with the A556E key; the certificate, keystore, and passwords are
+  public in the main repo under `scripts/certs/` for reproducible builds
 
 Do **not** let the manager replace the module with a bundled GKI image;
 the LKM must stay the one built from our OSS tree.
