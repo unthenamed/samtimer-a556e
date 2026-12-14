@@ -24,7 +24,7 @@ KernelSU and then SUSFS automatically, in one shot.
 | Root access | ✅ `uid=0`, `context=u:r:ksu:s0` |
 | SELinux | ✅ Enforcing (restored) |
 | Kernel modules | ✅ `kernelsu` + `susfs_guard_lkm` (auto) |
-| Manager | ✅ `Updates` (`qgocah.klayxz.oiujyt`) |
+| Manager | ✅ `Updates` (`gksglg.xqqehj.rfznpe`) |
 | Persistence | ❌ Per-boot only (reboot = re-run) |
 
 ## 📁 Structure
@@ -144,8 +144,8 @@ susfs_guard_lkm 16384 0 - Live 0x0000000000000000 (O)
 ```
 
 - **Time**: ~15s (0 zombies, SELinux Enforcing)
-- **Manager**: `Updates` (`qgocah.klayxz.oiujyt`), v3.2.0-a556e (33568), uapi 5
-- **ksud**: custom, version 33568, spoofed manager defaults
+- **Manager**: `Updates` (`gksglg.xqqehj.rfznpe`), v3.2.0-a556e (33569), uapi 5
+- **ksud**: custom, version 33569, spoofed manager defaults
 - **SELinux**: Restored to Enforcing via helper
 - **Modules**: `kernelsu` and `susfs_guard_lkm`, both Live (auto-loaded)
 
@@ -167,21 +167,21 @@ susfs_guard_lkm 16384 0 - Live 0x0000000000000000 (O)
 Bundled `assets/ksud`:
 
 - built from `unthenamed/KernelSU-Next-Samsung` branch `a556e`
-  (commit `9c08a60e`, `v3.2.0` + A556E changes), version 33568
+  (commit `3969fc3f`, `v3.2.0` + A556E changes), version 33569
   (30000 + commit count)
 - embeds both modules from our OSS objtree:
   - `android14-6.1_kernelsu.ko`: 604728 bytes,
-    sha256 `b049d9898423e0e2d2fa77e5ff4499cef5adf7de04125daa45226b906f7887be`
+    sha256 `b461ad8b48cddc258dc305cae92605bf5f0445bbab2722dea7d7fd1df636fcb3`
   - `android14-6.1_susfs_guard_lkm.ko`: 887864 bytes,
     sha256 `ed845f43fa1e746c62631055bc5f8a63e9a27f83bda29c0dc55a1475f96493c4`
 - vermagic for both:
   `6.1.162-android14-11 SMP preempt mod_unload modversions aarch64`
 - Samsung options: `KDP`, `RKP`, `DEFEX`, `NO_PATCH_TEXT`
 - manager identity baked into `kernelsu.ko`: package
-  `qgocah.klayxz.oiujyt`, cert size `0x178`
+  `gksglg.xqqehj.rfznpe`, cert size `0x178`
   (`fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`)
 - ksud sha256:
-  `892437b56fff732b2087c5671dc4e0cfe216c6b6a9e7667d12a335f1b4425125`
+  `da266e5cef6d66cfcfc52021c456b87c33b6c5196d6d654ddb90e5d16d56570b`
 
 Late-load (also what the exploit chain executes):
 
@@ -190,15 +190,17 @@ Late-load (also what the exploit chain executes):
 ```
 
 As soon as `kernelsu.ko` is loaded, the same process loads the SUSFS
-guard LKM. The default manager package is `qgocah.klayxz.oiujyt`.
+guard LKM. The default manager package is `gksglg.xqqehj.rfznpe`.
 
 ### Manager APK
 
 `assets/a556e-manager.apk`:
 
-- package: `qgocah.klayxz.oiujyt`, launcher label **Updates**
-- versionName `v3.2.0-a556e`, versionCode `33568`, uapi 5
+- package: `gksglg.xqqehj.rfznpe`, launcher label **Updates**
+- versionName `v3.2.0-a556e`, versionCode `33569`, uapi 5
 - minSdk 26, target/compile SDK 36, arm64-v8a only
+- APK sha256:
+  `c9e70e8d468a8efd5e6a0b0f4eafb132cabf9acf3b3f0fa14f5b90cf457ba06a`
 - `lib/arm64-v8a/libksud.so` is the bundled ksud (re-stripped by AGP)
 - APK certificate size `0x178` (376), sha256
   `fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`
