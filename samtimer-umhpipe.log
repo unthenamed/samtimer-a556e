@@ -1,0 +1,67 @@
+[+    0.000s] [+] target kernel=6.1.162-android14-11 device=a55x fingerprint=samsung/a55xnsxx/a55x:17/CP2A.260605.016/A556EXXUIEZJ1:user/release-keys incremental=A556EXXUIEZJ1
+[+    0.000s] [+] target guard: A556EXXUIEZJ1 / a55x OK
+[+    0.002s] [+] pid=20873 cpu=2 memstart=0x80000000
+[+    0.490s] [ids] page_alloc=264 page_free=909193262 pairs=1029
+[+    0.496s] [base-diag] made=512 timer_allocs(c)=512 order1_pfn(rn)=16 page_alloc_id=264
+[+    0.497s] [base] made=512 best=0xffffff7f80000000 count=482
+[+    0.776s] [+] stage panic_on_warn target=0 mode=zero attempt=1
+[+    2.376s] [plant1] T=20991 task=0xffffff806afe0000
+[+    2.807s] [+] plant1 base=0xffffff7f80000000 slabs=133 pfns=126 recs=4096 kept=4096
+[+    2.817s] [slab] pre-exec active=4867 total=4867
+[+    2.821s] [+] plant1 V=0xffffff88672c8630 fake=0xffffff88672c86a8 node=0xffffff88672c86a8 pfn=0x8e72c8 slab=0x8e72c8 slide=0xc0000 recs=4096 slab_own=31/32 base=0xffffff7f80000000
+[+    3.805s] [+] plant1 target=20991 etid=21043 zombie code=2 status=9
+[+    3.863s] [+] plant1 free_seen=0 burst hit=1 after 57ms (retry=0)
+[+    3.865s] [+] plant1 reaped status=0x9 (reaped=1)
+[+    4.005s] [+] plant1 write mode=zero target=0xffffffc00a38ac08
+[+    4.047s] [+] piperead trace n=4096
+[+    4.047s] [pipeleak] info=0xffffff89c4477f00 site=0xffffffc00846e058
+[+    4.047s] [pipeleak] bufs=0xffffff88565d8000 alloc=0x400 site=0xffffffc00846e118
+[+    4.047s] [+] pipe=0xffffff89c4477f00 fds=16396/16397
+[+    4.048s] [pipepfn] pfn=0xa52cac order=0 idx=0
+[+    4.048s] [pipepfn] pfn=0xae3553 order=0 idx=1
+[+    4.048s] [+] pipe user pfn=0xa52cac recs=2
+[+    4.048s] [+] verify marker candidate 0 pfn=0xa52cac try=1
+[+    5.843s] [plant1] T=21063 task=0xffffff807827ddc0
+[+    6.289s] [+] plant1 base=0xffffff7f80000000 slabs=133 pfns=123 recs=4096 kept=4096
+[+    6.290s] [+] plant1 pipe page=0xffffff805d8b8000 node=0xffffff805d8b9f68 poff=0 spage=0xfffffffe274b2b00 ops=0xffffffc0092cd1d0
+[+    6.292s] [slab] pre-exec active=4867 total=4867
+[+    6.296s] [+] plant1 V=0xffffff805d8b9ef0 fake=0xffffff805d8b9f68 node=0xffffff805d8b9f68 pfn=0xdd8b9 slab=0xdd8b8 slide=0xc0000 recs=4096 slab_own=31/32 base=0xffffff7f80000000
+[+    6.982s] [+] plant1 target=21063 etid=21071 zombie code=2 status=9
+[+    6.989s] [+] plant1 free_seen=0 burst hit=1 after 8ms (retry=0)
+[+    6.992s] [+] plant1 reaped status=0x9 (reaped=1)
+[+    7.023s] [+] plant1 write mode=zero target=0xffffff89c4477fa8
+[+    7.024s] [+] marker candidate 0 read n=8 val=0x1122334455667788
+[+    7.024s] [+] marker pfn verified=0xa52cac
+[+    7.024s] [+] umh bootstrap plant pipe=0xffffff89c4477f00 page=0xffffff89c4477000 off=0xfa8 mark=0x7a4f2d2000 markva=0xffffff89d2cac000 pfn=0xa52cac
+[+    8.789s] [plant1] T=21089 task=0xffffff89beed3840
+[+    9.229s] [+] plant1 base=0xffffff7f80000000 slabs=133 pfns=122 recs=4096 kept=4096
+[+    9.231s] [+] plant1 pipe page=0xffffff898d6be000 node=0xffffff898d6bfa40 poff=0xfa8 spage=0xfffffffe27111dc0 ops=0xffffffc0092cd1d0
+[+    9.233s] [slab] pre-exec active=4867 total=4867
+[+    9.236s] [+] plant1 V=0xffffff898d6bf9c8 fake=0xffffff898d6bfa40 node=0xffffff898d6bfa40 pfn=0xa0d6bf slab=0xa0d6be slide=0xc0000 recs=4096 slab_own=31/32 base=0xffffff7f80000000
+[+   10.348s] [+] plant1 target=21089 etid=21097 zombie code=2 status=9
+[+   10.390s] [+] plant1 free_seen=0 burst hit=1 after 42ms (retry=0)
+[+   10.391s] [+] plant1 reaped status=0x9 (reaped=1)
+[+   10.512s] [+] plant1 write mode=zero target=0xffffff89c4477fa8
+[+   10.512s] [+] umh pipe->bufs=0xffffff89d2cac000 write n=8 errno=0 orig=0xffffff88565d8000
+[+   10.512s] [+] umh phys-cand 0x80000000 -> wq=0xffffff882340b400
+[+   10.513s] [+] umh wq=0xffffff882340b400 (kimage_phys=0x800c0000)
+[+   10.513s] [+] umh pwq=0xffffff8823412f00 (dfl_pwq off 0xb0)
+[+   10.513s] [+] umh pool=0xffffff8823418400
+[+   10.513s] [+] umh worklist next=0xffffff8823418428 prev=0xffffff8823418428 workers=7 idle=7
+[+   10.514s] [+] umh pwq state color=0 refcnt=2 active=0/512 inflight=0
+[+   10.514s] [+] umh enforce before=1
+[+   10.514s] [+] user_pipe_write addr=0xffffff8002689318 off=0x318 n=1 errno=0
+[+   10.514s] [+] umh selinux write n=1 enforce now=0
+[+   10.515s] [+] user_pipe_write addr=0xffffff8823412f1c off=0xf1c n=4 errno=0
+[+   10.515s] [+] user_pipe_write addr=0xffffff8823412f5c off=0xf5c n=4 errno=0
+[+   10.515s] [+] user_pipe_write addr=0xffffff8823412f18 off=0xf18 n=4 errno=0
+[+   10.515s] [+] umh counters written n=12
+[+   10.516s] [+] user_pipe_write addr=0xffffff8823418430 off=0x430 n=8 errno=0
+[+   10.516s] [+] user_pipe_write addr=0xffffff8823418428 off=0x428 n=8 errno=0
+[+   10.516s] [+] umh user work=0xffffff89d2cac100 entry=0xffffff89d2cac108 data=0xffffff89d2cac800 func=0xffffffc008194554 wl=0xffffff8823418428 publish=16
+[+   10.517s] [+] umh wake round=0 pty=1
+[+   10.518s] UMHPIPE_STARTED
+[+   10.519s] [+] umh sub_info retval=0 completion.done=0
+[+   10.519s] [+] umh fake buf page=0xfffffffe208d0600 off/len=0xffffffc0092cd1d0
+[+   10.519s] [+] umh work data=0x200 next=0xffffff89d2cac108 prev=0xffffff89d2cac108 func=0xffffffc008194554
+[+   10.519s] [+] user_pipe_write addr=0xffffff89c4477fa8 off=0xfa8 n=8 errno=0
