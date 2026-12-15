@@ -115,8 +115,11 @@ verify command above) only works after that grant.
     `cp_debug`, `efs`, `persist` (mounted RW or not boot-critical).
 - **Cleanup marker is reset** before every run, so a stale `done` from an
   earlier session cannot authorise freeing the spray pool early.
-- **SELinux/panic_on_warn restore** runs from an `EXIT`/signal trap in the
-  stage script, not only on the happy path.
+- **SELinux restore is owned by `kernelsu.ko`.** The userspace chain never
+  writes `selinux_state.enforcing` after late-load (doing it before module
+  init finishes raced `kernelsu_init` and crashed `system_server` on OneUI
+  8); the `EXIT`/signal trap only restores enforcing when the module never
+  loaded, and always restores `panic_on_warn`.
 - **Do not `kill -9`/force-stop** the `samtimer` process while it is
   parked. It intentionally holds zombies/spray pages to avoid a kernel
   UAF; let it park until reboot.

@@ -1222,9 +1222,13 @@ static void write_ksu_script(void)
         /* The parent only frees the spray pool (the forged cred lives in
          * one of those pages) when this marker reads "done". */
         "echo pending > /data/local/tmp/samtimer/cleanup.ok\n"
-        /* Always leave the kernel enforcing and panic_on_warn on, even when
-         * the stage script exits early or is interrupted. */
-        "restore_state() { echo 1 > /sys/fs/selinux/enforce 2>/dev/null; "
+        /* Always restore panic_on_warn on exit.  SELinux enforcing is restored
+         * by kernelsu.ko itself during late-load; writing it from userspace
+         * races module init and kills system_server on OneUI 8.  Only restore
+         * enforcing here when the module never loaded (early abort). */
+        "restore_state() { "
+        "if ! grep -q '^kernelsu ' /proc/modules 2>/dev/null; then "
+        "echo 1 > /sys/fs/selinux/enforce 2>/dev/null; fi; "
         "echo 1 > /proc/sys/kernel/panic_on_warn 2>/dev/null; }\n"
         "trap restore_state EXIT\n"
         "trap 'restore_state; exit 130' HUP INT TERM\n"
@@ -1335,9 +1339,8 @@ static void write_ksu_script(void)
         "echo \"[ksu] live_initial=$LIVE\"\n"
         "if [ \"$LIVE\" = yes ]; then\n"
         "  echo '[ksu] already_live'\n"
-        /* a55x: modul sudah live; pulihkan SELinux ke Enforcing di sini juga. */
-        "  echo 1 > /sys/fs/selinux/enforce 2>/dev/null\n"
-        "  echo \"[ksu] enforce_restore=$(cat /sys/fs/selinux/enforce "
+        /* SELinux is owned by kernelsu.ko/ksud; just report its state. */
+        "  echo \"[ksu] enforce=$(cat /sys/fs/selinux/enforce "
         "2>/dev/null)\"\n"
         /* Nothing new was spawned with the forged cred on this path. */
         "  echo done > /data/local/tmp/samtimer/cleanup.ok\n"
@@ -1365,10 +1368,11 @@ static void write_ksu_script(void)
         "echo \"[ksu] late-load rc=$RC\"\n"
         "i=0\n"
         "while [ $i -lt 50 ]; do\n"
-        "  grep -q '^kernelsu ' /proc/modules && break\n"
+        "  grep -q '^kernelsu ' /proc/modules && "
+        "grep -q '^live$' /sys/module/kernelsu/initstate 2>/dev/null && break\n"
         "  i=$((i+1)); sleep 0.1\n"
         "done\n"
-        "if grep -q '^kernelsu ' /proc/modules; then "
+        "if grep -q '^live$' /sys/module/kernelsu/initstate 2>/dev/null; then "
         "echo '[ksu] module live'; else echo '[ksu] module NOT live'; fi\n"
         /*
          * Cleanup -- the forged cred (a node in the reclaimed spray page)
@@ -1401,8 +1405,7 @@ static void write_ksu_script(void)
         "done\n"
         "if [ $BAD = 0 ]; then echo '[ksu] no forged-cred holders'; "
         "else echo '[ksu] WARN: forged-cred holder remains'; fi\n"
-        "echo 1 > /sys/fs/selinux/enforce 2>/dev/null\n"
-        "echo \"[ksu] enforce_restore=$(cat /sys/fs/selinux/enforce 2>/dev/null)\"\n"
+        "echo \"[ksu] enforce=$(cat /sys/fs/selinux/enforce 2>/dev/null)\"\n"
         /* panic_on_warn was zeroed through the raw-write primitive (and
          * warn_limit with it); restore it the clean way. */
         "echo 1 > /proc/sys/kernel/panic_on_warn 2>/dev/null\n"
@@ -1417,7 +1420,7 @@ static void write_ksu_script(void)
         "echo \"[ksu] dmesg hazards=$(dmesg | grep -aciE "
         "'Oops|BUG:|Unable to handle')\"\n"
         "echo \"[ksu] enf=$(getenforce)\"\n"
-        "if grep -q '^kernelsu ' /proc/modules; then "
+        "if grep -q '^live$' /sys/module/kernelsu/initstate 2>/dev/null; then "
         "RO=$(sh /data/local/tmp/set_ro_blocks.sh 2>/dev/null); "
         "echo \"[ro] read-only partitions=$RO\"; fi\n"
         "if [ $BAD = 0 ]; then "
@@ -4060,7 +4063,20 @@ static int umhpipe_main(unsigned char *raw)
                 fclose(mf);
             }
             if (ksu_ok)
-                break;
+            {
+                FILE *sf = fopen("/sys/module/kernelsu/initstate", "r");
+                char st[64] = "";
+
+                if (sf)
+                {
+                    (void)!fgets(st, sizeof(st), sf);
+                    fclose(sf);
+                }
+                /* /proc/modules lists the module before init finishes. */
+                if (strstr(st, "live"))
+                    break;
+                ksu_ok = 0;
+            }
             usleep(100000);
         }
         if (ksu_ok) {
@@ -4070,15 +4086,21 @@ static int umhpipe_main(unsigned char *raw)
             logf("KSU_MISSING\n");
     }
     /*
-     * a55x: pulihkan SELinux ke Enforcing lewat primitif tulis-pipa,
-     * sebelum pipe->bufs dipulihkan. Nilai 1 = enforcing.
+     * Do NOT write selinux_state.enforcing from here: kernelsu.ko restores
+     * enforcing at the end of its own init, and writing it earlier from
+     * userspace raced module init and crashed system_server on OneUI 8.
+     * Only report the state left by the module.
      */
-    if (!getenv("SAM_KEEP_PERMISSIVE"))
     {
-        unsigned char one = 1;
-        int rw = user_pipe_write(pf[1], mark,
-                                 SELINUX_STATE_STATIC + g_slide, &one, 1);
-        logf("[+] enforce restore write n=%d\n", rw);
+        char enf[8] = "?";
+        int efd = open("/sys/fs/selinux/enforce", O_RDONLY);
+
+        if (efd >= 0)
+        {
+            (void)read(efd, enf, sizeof(enf) - 1);
+            close(efd);
+        }
+        logf("[+] final enforce=%c\n", enf[0]);
     }
     logf("[+] umhpipe done held=%d ready=%d\n", g_held, ready);
     if (g_held)
