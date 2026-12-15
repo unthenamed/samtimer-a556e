@@ -71,6 +71,8 @@ umhread)
     timeout 240 adb $SER shell "$BIN umhread" 2>&1 | tail -60
     ;;
 umhpipe)
+    # A real run must load KSU even if an earlier dump left its marker behind.
+    adb $SER shell "rm -f $UMH/dump_only" || true
     timeout 300 adb $SER shell "$BIN umhpipe" 2>&1 | tee /tmp/samtimer-umhpipe.log | tail -80
     echo "[*] log: /tmp/samtimer-umhpipe.log"
     # kernelsu.ko + susfs_guard_lkm.ko dimuat oleh ksud late-load (assets
