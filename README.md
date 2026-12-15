@@ -103,8 +103,10 @@ From the machine with adb access to the phone:
 
 This pulls `umh-kdp.log`, `lateload_trace.log`, `dmesg_after_load.log`,
 `cleanup.ok`, generated stage scripts, `dmesg`/`logcat` tail, and pstore
-attempts. Commit the `logs/` directory and push it when diagnosing a run;
-remove it from the repo once analysis is done.
+attempts. New stage runs create their diagnostics with `umask 022`
+(`0644`), so they stay readable by `adb shell` after a reboot. Commit the
+`logs/` directory and push it when diagnosing a run; remove it from the
+repo once analysis is done.
 
 ## 🛡️ Safety guards (temp root, locked bootloader)
 

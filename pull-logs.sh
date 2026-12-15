@@ -23,6 +23,13 @@ adb $SER wait-for-device || die "no adb device"
 
 echo "[*] pulling $REMOTE from device -> $OUT"
 
+# Best-effort: if temp-root su is still alive, make root-owned logs readable
+# before pulling.  After a reboot there is no su; the next stage run writes
+# its diagnostics with umask 022 so they are readable anyway.
+if [ "$(adb $SER shell 'command -v su >/dev/null 2>&1 && echo yes' 2>/dev/null | tr -d '\r')" = yes ]; then
+	timeout 15 adb $SER shell 'su -c "chmod -R a+r /data/local/tmp/samtimer"' >/dev/null 2>&1 || true
+fi
+
 {
 	echo "== collected (UTC) =="
 	date -u +"%Y-%m-%dT%H:%M:%SZ"
@@ -55,12 +62,25 @@ FILES=(
 pulled=0
 missing=""
 for f in "${FILES[@]}"; do
-	if adb $SER pull "$REMOTE/$f" "$OUT/$f" >/dev/null 2>&1 && [ -f "$OUT/$f" ]; then
-		pulled=$((pulled + 1))
-	else
-		rm -f "$OUT/$f"
-		missing="$missing $f"
-	fi
+	state=$(adb $SER shell \
+		"[ -r $REMOTE/$f ] && echo readable || { [ -e $REMOTE/$f ] && echo denied || echo absent; }" \
+		2>/dev/null | tr -d '\r')
+	case "$state" in
+	readable)
+		if adb $SER pull "$REMOTE/$f" "$OUT/$f" >/dev/null 2>&1 && [ -f "$OUT/$f" ]; then
+			pulled=$((pulled + 1))
+		else
+			rm -f "$OUT/$f"
+			missing="$missing $f(pull-failed)"
+		fi
+		;;
+	denied)
+		missing="$missing $f(permission-denied)"
+		;;
+	*)
+		missing="$missing $f(absent)"
+		;;
+	esac
 done
 
 # Pull any extra regular files present in the remote directory.
@@ -69,7 +89,7 @@ for f in $extra; do
 	case " ${FILES[*]} " in *" $f "*) continue ;; esac
 	# Skip directories / weird names.
 	case "$f" in */*|.*) continue ;; esac
-	[ "$(adb $SER shell "[ -f $REMOTE/$f ] && echo yes" 2>/dev/null | tr -d '\r')" = yes ] || continue
+	[ "$(adb $SER shell "[ -r $REMOTE/$f ] && echo yes" 2>/dev/null | tr -d '\r')" = yes ] || continue
 	adb $SER pull "$REMOTE/$f" "$OUT/$f" >/dev/null 2>&1 && pulled=$((pulled + 1)) || true
 done
 
@@ -90,6 +110,11 @@ done
 echo "[*] collected files:"
 find "$OUT" -maxdepth 1 -type f -printf '%f\t%s bytes\n' | sort
 if [ -n "$missing" ]; then
-	echo "[i] not present/unreadable on device:$missing"
+	echo "[i] skipped:$missing"
+	echo "    absent           = never written (the run froze before that point)"
+	echo "    permission-denied = root-owned log; pull it while still rooted:"
+	echo "      adb shell 'su -c \"chmod -R a+r /data/local/tmp/samtimer\"'"
+	echo "    New runs write diagnostics with umask 022, so this only affects"
+	echo "    logs from an older binary."
 fi
 echo "[*] done: $OUT"

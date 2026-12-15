@@ -1217,6 +1217,9 @@ static void write_ksu_script(void)
 {
     static const char script[] =
         "#!/system/bin/sh\n"
+        /* The helper runs as root; keep its diagnostics world-readable so
+         * adb shell can pull them after a reboot (no temp root left). */
+        "umask 022\n"
         "echo \"[ksu] begin uid=$(id -u) enf=$(getenforce)\"\n"
         "echo \"[ksu] ctx=$(cat /proc/self/attr/current 2>/dev/null)\"\n"
         /* The parent only frees the spray pool (the forged cred lives in
@@ -1415,6 +1418,11 @@ static void write_ksu_script(void)
          * detection, hook installation) is only in dmesg. */
         "dmesg | tail -n 4000 > /data/local/tmp/samtimer/dmesg_after_load.log "
         "2>&1\n"
+        /* Belt and braces: make every diagnostic readable by shell even if
+         * some file was created before umask took effect. */
+        "chmod 644 /data/local/tmp/samtimer/*.log "
+        "/data/local/tmp/samtimer/*.txt "
+        "/data/local/tmp/samtimer/cleanup.ok 2>/dev/null\n"
         /* Early-warning counter: any kernel oops/WARN during the chain is
          * a reason to distrust the run and reboot before reusing it. */
         "echo \"[ksu] dmesg hazards=$(dmesg | grep -aciE "
@@ -1540,6 +1548,7 @@ static void write_umh_script(void)
     (void)mkdir("/data/local/tmp/samtimer", 0755);
     static const char script[] =
         "#!/system/bin/sh\n"
+        "umask 022\n"
         "exec >/data/local/tmp/samtimer/umh-kdp.log 2>&1\n"
         "echo \"[umh] start uid=$(id -u) "
         "ctx=$(cat /proc/self/attr/current 2>/dev/null) "
