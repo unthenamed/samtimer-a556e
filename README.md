@@ -35,6 +35,7 @@ samtimer/
 ├── offsets.h                  # OSS/Kleaf offsets (link-time VA)
 ├── Makefile                   # NDK build (OSS offsets)
 ├── stage.sh                   # Deploy + test script
+├── pull-logs.sh               # Pull device diagnostics into ./logs/
 ├── samtimer                   # Stripped binary (arm64/Android 21)
 └── assets/
     ├── ksud                   # custom ksud + embedded kernelsu/susfs LKM
@@ -91,6 +92,19 @@ verify command above) only works after that grant.
 | `leak` | Cred leak test (cred mode) |
 | `umhread` | Pipe bootstrap + wq/pwq/pool read (dry run) |
 | `umhpipe` | **Full chain**: pipe r/w → UMH → ksud late-load |
+
+### Pull logs
+
+From the machine with adb access to the phone:
+
+```bash
+./pull-logs.sh            # default output: samtimer/logs/
+```
+
+This pulls `umh-kdp.log`, `lateload_trace.log`, `dmesg_after_load.log`,
+`cleanup.ok`, generated stage scripts, `dmesg`/`logcat` tail, and pstore
+attempts. Commit the `logs/` directory and push it when diagnosing a run;
+remove it from the repo once analysis is done.
 
 ## 🛡️ Safety guards (temp root, locked bootloader)
 

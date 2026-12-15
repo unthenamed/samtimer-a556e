@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# Pull SamTimer diagnostics from a connected device into ./logs/.
+# Run this on the machine that has adb access to the phone.
+#
+# Usage:
+#   ./pull-logs.sh [output-dir]
+#
+# Default output is samtimer/logs/ so it can be committed and pushed for
+# remote analysis.  Set ANDROID_SERIAL if more than one device is attached.
+set -u
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SER=""
+[ -n "${ANDROID_SERIAL:-}" ] && SER="-s $ANDROID_SERIAL"
+REMOTE=/data/local/tmp/samtimer
+OUT=${1:-${OUT:-$HERE/logs}}
+
+die() { echo "error: $*" >&2; exit 1; }
+
+command -v adb >/dev/null 2>&1 || die "adb not found in PATH"
+mkdir -p "$OUT" || die "cannot create output dir: $OUT"
+adb $SER wait-for-device || die "no adb device"
+
+echo "[*] pulling $REMOTE from device -> $OUT"
+
+{
+	echo "== collected (UTC) =="
+	date -u +"%Y-%m-%dT%H:%M:%SZ"
+	echo "== device =="
+	adb $SER shell 'getprop ro.product.device; getprop ro.build.fingerprint; getprop ro.build.version.incremental; getprop ro.boot.slot_suffix' 2>&1
+	echo "== kernel / selinux / panic_on_warn =="
+	adb $SER shell 'uname -a; echo -n "enforce="; cat /sys/fs/selinux/enforce 2>&1; echo; echo -n "panic_on_warn="; cat /proc/sys/kernel/panic_on_warn 2>&1; echo' 2>&1
+	echo "== /proc/modules =="
+	adb $SER shell 'cat /proc/modules 2>&1' 2>&1
+} | tr -d '\r' > "$OUT/device-info.txt"
+
+adb $SER shell "ls -la $REMOTE 2>&1" | tr -d '\r' > "$OUT/listing.txt"
+
+FILES=(
+	umh-kdp.log
+	lateload_trace.log
+	dmesg_after_load.log
+	cleanup.ok
+	umh-action.log
+	adb_ls.log
+	df.log
+	tmp_ls.log
+	ksud_help.txt
+	ksud_latehelp.txt
+	ksu_stage.sh
+	umh_action.sh
+	set_ro_blocks.sh
+)
+
+pulled=0
+missing=""
+for f in "${FILES[@]}"; do
+	if adb $SER pull "$REMOTE/$f" "$OUT/$f" >/dev/null 2>&1 && [ -f "$OUT/$f" ]; then
+		pulled=$((pulled + 1))
+	else
+		rm -f "$OUT/$f"
+		missing="$missing $f"
+	fi
+done
+
+# Pull any extra regular files present in the remote directory.
+extra=$(adb $SER shell "ls -1 $REMOTE 2>/dev/null" | tr -d '\r')
+for f in $extra; do
+	case " ${FILES[*]} " in *" $f "*) continue ;; esac
+	# Skip directories / weird names.
+	case "$f" in */*|.*) continue ;; esac
+	[ "$(adb $SER shell "[ -f $REMOTE/$f ] && echo yes" 2>/dev/null | tr -d '\r')" = yes ] || continue
+	adb $SER pull "$REMOTE/$f" "$OUT/$f" >/dev/null 2>&1 && pulled=$((pulled + 1)) || true
+done
+
+# Best-effort current logs (may be permission-denied without root after reboot).
+adb $SER shell 'dmesg 2>&1 | tail -n 5000' | tr -d '\r' > "$OUT/dmesg_now.log"
+adb $SER shell 'cat /proc/last_kmsg 2>&1 | tail -n 5000' | tr -d '\r' > "$OUT/last_kmsg.log"
+adb $SER logcat -d -t 3000 2>&1 | tr -d '\r' > "$OUT/logcat_tail.log"
+adb $SER shell 'ls -la /sys/fs/pstore 2>&1' | tr -d '\r' > "$OUT/pstore-listing.txt"
+for p in console-ramoops console-ramoops-0 pmsg-ramoops-0; do
+	tmp="$OUT/pstore-$p.txt"
+	if adb $SER shell "cat /sys/fs/pstore/$p 2>/dev/null" > "$tmp" 2>/dev/null && [ -s "$tmp" ]; then
+		:
+	else
+		rm -f "$tmp"
+	fi
+done
+
+echo "[*] collected files:"
+find "$OUT" -maxdepth 1 -type f -printf '%f\t%s bytes\n' | sort
+if [ -n "$missing" ]; then
+	echo "[i] not present/unreadable on device:$missing"
+fi
+echo "[*] done: $OUT"
