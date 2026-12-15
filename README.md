@@ -208,7 +208,7 @@ susfs_guard_lkm 16384 0 - Live 0x0000000000000000 (O)
 Bundled `assets/ksud`:
 
 - built from `unthenamed/KernelSU-Next-Samsung` branch `a556e`
-  (commit `3969fc3f`, `v3.2.0` + A556E changes), version 33569
+  (commit `5f7aab8c`, `v3.2.0` + A556E changes), version 33569
   (30000 + commit count)
 - embeds both modules from our OSS objtree:
   - `android14-6.1_kernelsu.ko`: 604728 bytes,
@@ -222,7 +222,7 @@ Bundled `assets/ksud`:
   `gksglg.xqqehj.rfznpe`, cert size `0x178`
   (`fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`)
 - ksud sha256:
-  `da266e5cef6d66cfcfc52021c456b87c33b6c5196d6d654ddb90e5d16d56570b`
+  `fc4a5fda6de1b39dbd6d296d2b04464c493e35069add513fb49eab82a4fa86ca`
 
 Late-load (also what the exploit chain executes):
 
@@ -265,6 +265,10 @@ cd A556EXXUIEZJ1
 ./scripts/build_manager.sh        # a556e-manager.apk
 # copy the two deliverables into samtimer/assets/ and commit
 ```
+
+`build_ksud.sh` stages the two LKMs from `out/dist/a556e-user/` only for
+the duration of the compile, then removes them; the KernelSU tree keeps
+no built `.ko` files.
 
 The scripts seed the real Kleaf objtree (`.config`, generated headers,
 `Module.symvers`) and never use a foreign prebuilt module.
