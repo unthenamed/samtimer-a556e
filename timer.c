@@ -1348,7 +1348,7 @@ static void write_ksu_script(void)
         "echo \"[ksu] ksud=$KSUD size=$(stat -c %s \"$KSUD\" 2>/dev/null)\"\n"
         /* a55x: Timer = identitas utama. Paket lama dipakai HANYA sebagai
          * fallback bila Timer tidak ditemukan (lihat pula scan dinamis). */
-        "KSU_PKG=kqvdie.zeykvw.hpbcyd\n"
+        "KSU_PKG=gksglg.xqqehj.rfznpe\n"
         "if [ ! -d /data/data/$KSU_PKG ]; then KSU_PKG=com.rifsxd.ksunext; fi\n"
         "if [ ! -d /data/data/$KSU_PKG ]; then\n"
         "  for P in $(pm list packages --user 0 2>/dev/null | sed 's/^package://'); do\n"
