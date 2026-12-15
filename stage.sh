@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # SamTimer-a55x: uji gate & jalankan rantai UMH untuk SM-A556E/A556EXXUIEZJ1.
-# Pakai:  sh stage.sh [gate|leak|umhread|umhpipe]
+# Pakai:  sh stage.sh [gate|leak|umhread|umhpipe|dump]
 # Catatan: alur manual ini memakai workdir /data/local/tmp/samtimer/ (sama dengan
 # APK SamTimer/Shizuku), tapi binary dinamai samtimer-bin agar tidak menimpa
 # direktori workdir milik app. Jangan jalankan dua rantai bersamaan.
@@ -44,6 +44,20 @@ if [ -f "$APK" ]; then
 fi
 
 case "${1:-gate}" in
+dump)
+    # Get root via the same chain, but stop before loading kernelsu: saves
+    # /proc/last_kmsg + pstore from the PREVIOUS crash so it can be pulled
+    # without risking another reboot.
+    if ! adb $SER shell "touch $UMH/dump_only"; then
+        echo "[!] cannot create $UMH/dump_only (dir not writable by shell)" >&2
+        exit 1
+    fi
+    echo "[*] dump-only: saving previous boot kernel log; kernelsu NOT loaded"
+    timeout 300 adb $SER shell "$BIN umhpipe" 2>&1 | tee /tmp/samtimer-dump.log | tail -60
+    adb $SER shell "rm -f $UMH/dump_only" || true
+    echo "[*] log: /tmp/samtimer-dump.log"
+    echo "[*] now run ./pull-logs.sh, then commit samtimer/logs/"
+    ;;
 gate)
     echo "== mode ids (page event discovery) =="
     timeout 120 adb $SER shell "$BIN ids" 2>&1 | tail -20
@@ -63,6 +77,6 @@ umhpipe)
     # sudah tertanam di ksud), jadi tidak ada langkah tambahan di sini.
     ;;
 *)
-    echo "pakai: $0 [gate|leak|umhread|umhpipe]"
+    echo "pakai: $0 [gate|leak|umhread|umhpipe|dump]"
     ;;
 esac

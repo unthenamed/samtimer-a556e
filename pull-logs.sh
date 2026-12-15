@@ -47,6 +47,8 @@ FILES=(
 	umh-kdp.log
 	lateload_trace.log
 	dmesg_after_load.log
+	dmesg_live.log
+	step.log
 	cleanup.ok
 	umh-action.log
 	adb_ls.log
@@ -54,9 +56,12 @@ FILES=(
 	tmp_ls.log
 	ksud_help.txt
 	ksud_latehelp.txt
-	ksu_stage.sh
 	umh_action.sh
-	set_ro_blocks.sh
+	prev_kmsg.log
+	dmesg_root.log
+	pstore_list.txt
+	uptime.txt
+	reset_reason.txt
 )
 
 pulled=0
@@ -81,6 +86,12 @@ for f in "${FILES[@]}"; do
 		missing="$missing $f(absent)"
 		;;
 	esac
+done
+
+# The generated stage scripts live in /data/local/tmp, not in $REMOTE.
+for f in ksu_stage.sh set_ro_blocks.sh; do
+	[ "$(adb $SER shell "[ -r /data/local/tmp/$f ] && echo yes" 2>/dev/null | tr -d '\r')" = yes ] || continue
+	adb $SER pull "/data/local/tmp/$f" "$OUT/$f" >/dev/null 2>&1 && pulled=$((pulled + 1)) || true
 done
 
 # Pull any extra regular files present in the remote directory.
@@ -110,11 +121,16 @@ done
 echo "[*] collected files:"
 find "$OUT" -maxdepth 1 -type f -printf '%f\t%s bytes\n' | sort
 if [ -n "$missing" ]; then
-	echo "[i] skipped:$missing"
-	echo "    absent           = never written (the run froze before that point)"
-	echo "    permission-denied = root-owned log; pull it while still rooted:"
-	echo "      adb shell 'su -c \"chmod -R a+r /data/local/tmp/samtimer\"'"
-	echo "    New runs write diagnostics with umask 022, so this only affects"
-	echo "    logs from an older binary."
+	echo "note: not collected:$missing"
+	echo "      absent            = never written (the run stopped before that step)"
+	echo "      permission-denied = root-owned log from an old run; while still"
+	echo "                          rooted fix it with:"
+	echo "        adb shell 'su -c \"chmod -R a+r /data/local/tmp/samtimer\"'"
+	echo "      New runs create diagnostics as 0644, so a fresh run is fully"
+	echo "      readable after a reboot."
+fi
+if [ -f "$OUT/prev_kmsg.log" ] && [ -s "$OUT/prev_kmsg.log" ]; then
+	echo "note: prev_kmsg.log contains the kernel log of the previous boot"
+	echo "      (the crash we are chasing)."
 fi
 echo "[*] done: $OUT"

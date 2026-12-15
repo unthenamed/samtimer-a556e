@@ -1222,6 +1222,40 @@ static void write_ksu_script(void)
         "umask 022\n"
         "echo \"[ksu] begin uid=$(id -u) enf=$(getenforce)\"\n"
         "echo \"[ksu] ctx=$(cat /proc/self/attr/current 2>/dev/null)\"\n"
+        /* Breadcrumb that is fsync'd at each step: an unclean reboot loses
+         * ordinary page-cache writes (that is why umh-kdp.log came back as
+         * NULs), so the last synced line is the only reliable crash point. */
+        "mark() { echo \"[step] $(date +%H:%M:%S) $*\" "
+        ">> /data/local/tmp/samtimer/step.log; sync; }\n"
+        /* The previous late-load crash rebooted the device and left no root,
+         * so /proc/last_kmsg and pstore could never be read afterwards.
+         * This run still has root: save them before touching anything. */
+        "save_prev() {\n"
+        "  for s in /proc/last_kmsg; do\n"
+        "    [ -r \"$s\" ] || continue\n"
+        "    cat \"$s\" > /data/local/tmp/samtimer/prev_kmsg.log 2>/dev/null\n"
+        "  done\n"
+        "  if [ -d /sys/fs/pstore ]; then\n"
+        "    ls -la /sys/fs/pstore "
+        "> /data/local/tmp/samtimer/pstore_list.txt 2>&1\n"
+        "    for s in /sys/fs/pstore/*; do\n"
+        "      [ -f \"$s\" ] || continue\n"
+        "      cat \"$s\" > \"/data/local/tmp/samtimer/prev_pstore_${s##*/}.log\" "
+        "2>/dev/null\n"
+        "    done\n"
+        "  fi\n"
+        "  cat /proc/uptime > /data/local/tmp/samtimer/uptime.txt 2>/dev/null\n"
+        "  cat /proc/reset_reason "
+        "> /data/local/tmp/samtimer/reset_reason.txt 2>/dev/null\n"
+        "  sync\n"
+        "  chmod 644 /data/local/tmp/samtimer/prev_* "
+        "/data/local/tmp/samtimer/pstore_list.txt "
+        "/data/local/tmp/samtimer/uptime.txt "
+        "/data/local/tmp/samtimer/reset_reason.txt 2>/dev/null\n"
+        "  echo \"[ksu] saved previous boot log: "
+        "$(ls /data/local/tmp/samtimer/prev_* 2>/dev/null | tr '\\n' ' ')\"\n"
+        "}\n"
+        "save_prev\n"
         /* The parent only frees the spray pool (the forged cred lives in
          * one of those pages) when this marker reads "done". */
         "echo pending > /data/local/tmp/samtimer/cleanup.ok\n"
@@ -1235,6 +1269,18 @@ static void write_ksu_script(void)
         "echo 1 > /proc/sys/kernel/panic_on_warn 2>/dev/null; }\n"
         "trap restore_state EXIT\n"
         "trap 'restore_state; exit 130' HUP INT TERM\n"
+        /* No-load diagnostic path: `touch /data/local/tmp/samtimer/dump_only`
+         * then run the chain.  We already saved the previous boot's kernel
+         * log above, so exit without loading kernelsu and without risking
+         * another crash.  The EXIT trap restores enforcing/panic_on_warn. */
+        "if [ -e /data/local/tmp/samtimer/dump_only ]; then\n"
+        "  echo '[ksu] dump_only: previous boot log saved, KSU not loaded'\n"
+        "  dmesg > /data/local/tmp/samtimer/dmesg_root.log 2>&1\n"
+        "  chmod 644 /data/local/tmp/samtimer/dmesg_root.log 2>/dev/null\n"
+        "  mark dump_only\n"
+        "  echo done > /data/local/tmp/samtimer/cleanup.ok\n"
+        "  exit 0\n"
+        "fi\n"
         "rm -f /data/local/tmp/samtimer/lateload_trace.log\n"
         /* Safe-mode toggle: read the app's SharedPreferences XML directly
          * (DirtyFrag pattern) instead of a relay marker the app stages --
@@ -1312,6 +1358,7 @@ static void write_ksu_script(void)
         "  done\n"
         "fi\n"
         "echo \"[ksu] pkg=$KSU_PKG\"\n"
+        "mark pkg=$KSU_PKG\n"
         /* a55x diagnostics: pastikan /data/adb writable & cwd benar */
         "mkdir -p /data/adb/modules\n"
         "cd /data/local/tmp || exit 9\n"
@@ -1329,6 +1376,16 @@ static void write_ksu_script(void)
         "df /data/local/tmp /data/adb > /data/local/tmp/samtimer/df.log 2>&1\n"
         "mount | grep -E ' /data' >> /data/local/tmp/samtimer/df.log 2>&1\n"
         "ls -la /data/local/tmp > /data/local/tmp/samtimer/tmp_ls.log 2>&1\n"
+        "mark stage_cp\n"
+        /* A late-load crash is an unclean reboot: the page cache is lost and
+         * the log comes back as NULs.  Keep a synced kernel-log tail plus a
+         * periodic sync so the last messages before the reboot reach disk.
+         * The loop is bounded (90s) so it dies even if this shell is killed. */
+        "i=0; while [ $i -lt 300 ]; do dmesg 2>/dev/null | tail -n 1500 "
+        "> /data/local/tmp/samtimer/dmesg_live.log; sync; "
+        "i=$((i+1)); sleep 0.3; done &\n"
+        "SAMPLER=$!\n"
+        "mark late_load_start\n"
         /* Version marker for the app's status card (matches "version=ksud").
          * Through the bind mount only: a direct ksud exec is KDP-killed.
          * The C side sets the mount up before this script runs. */
@@ -1368,6 +1425,7 @@ static void write_ksu_script(void)
         "--package-name $KSU_PKG\n"
         "  RC=$?\n"
         "fi\n"
+        "mark late_load_done rc=$RC\n"
         "echo \"[ksu] late-load rc=$RC\"\n"
         "i=0\n"
         "while [ $i -lt 50 ]; do\n"
@@ -1377,6 +1435,7 @@ static void write_ksu_script(void)
         "done\n"
         "if grep -q '^live$' /sys/module/kernelsu/initstate 2>/dev/null; then "
         "echo '[ksu] module live'; else echo '[ksu] module NOT live'; fi\n"
+        "mark module_live\n"
         /*
          * Cleanup -- the forged cred (a node in the reclaimed spray page)
          * is inherited by anything forked from this worker, including the
@@ -1429,8 +1488,11 @@ static void write_ksu_script(void)
         "'Oops|BUG:|Unable to handle')\"\n"
         "echo \"[ksu] enf=$(getenforce)\"\n"
         "if grep -q '^live$' /sys/module/kernelsu/initstate 2>/dev/null; then "
+        "mark setro_start; "
         "RO=$(sh /data/local/tmp/set_ro_blocks.sh 2>/dev/null); "
-        "echo \"[ro] read-only partitions=$RO\"; fi\n"
+        "echo \"[ro] read-only partitions=$RO\"; mark setro_done; fi\n"
+        "kill $SAMPLER 2>/dev/null\n"
+        "mark cleanup bad=$BAD\n"
         "if [ $BAD = 0 ]; then "
         "echo done > /data/local/tmp/samtimer/cleanup.ok; "
         "else echo refused > /data/local/tmp/samtimer/cleanup.ok; fi\n";

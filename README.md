@@ -92,6 +92,7 @@ verify command above) only works after that grant.
 | `leak` | Cred leak test (cred mode) |
 | `umhread` | Pipe bootstrap + wq/pwq/pool read (dry run) |
 | `umhpipe` | **Full chain**: pipe r/w → UMH → ksud late-load |
+| `dump` | Get root, save the **previous** boot's kernel log (`/proc/last_kmsg` + pstore), then exit **without loading kernelsu** |
 
 ### Pull logs
 
@@ -102,11 +103,17 @@ From the machine with adb access to the phone:
 ```
 
 This pulls `umh-kdp.log`, `lateload_trace.log`, `dmesg_after_load.log`,
-`cleanup.ok`, generated stage scripts, `dmesg`/`logcat` tail, and pstore
-attempts. New stage runs create their diagnostics with `umask 022`
-(`0644`), so they stay readable by `adb shell` after a reboot. Commit the
-`logs/` directory and push it when diagnosing a run; remove it from the
-repo once analysis is done.
+`dmesg_live.log`, `step.log` (fsync'd breadcrumbs), `cleanup.ok`, the
+generated stage scripts, `prev_kmsg.log` / `prev_pstore_*.log` (previous
+boot), `dmesg`/`logcat` tail, and pstore attempts. New stage runs create
+their diagnostics with `umask 022` (`0644`), so they stay readable by
+`adb shell` after a reboot. Commit the `logs/` directory and push it when
+diagnosing a run; remove it from the repo once analysis is done.
+
+After a late-load crash the device reboots and temp root is gone, so
+`/proc/last_kmsg` and pstore can no longer be read. `sh stage.sh dump`
+gets root again and copies them out *without* loading kernelsu (no second
+crash), so the failed run's kernel log can be pulled.
 
 ## 🛡️ Safety guards (temp root, locked bootloader)
 
