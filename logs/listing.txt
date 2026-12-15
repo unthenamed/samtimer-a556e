@@ -1,0 +1,13 @@
+total 4631
+drwxr-xr-x 2 shell shell    3452 2026-12-15 10:54 .
+drwxrwx--x 3 shell shell    8192 2026-12-15 10:52 ..
+-rw-r--r-- 1 root  root      734 2026-12-15 10:54 adb_ls.log
+-rw-r--r-- 1 root  root        8 2026-12-15 10:54 cleanup.ok
+-rw-r--r-- 1 root  root     7600 2026-12-15 10:54 df.log
+-rwxr-xr-x 1 shell shell 4692592 2026-12-15 10:30 ksud
+-rw-r--r-- 1 root  root     1353 2026-12-15 10:54 ksud_help.txt
+-rw-r--r-- 1 root  root      479 2026-12-15 10:54 ksud_latehelp.txt
+-rw-r--r-- 1 root  root      430 2026-12-15 10:54 tmp_ls.log
+-rw-r--r-- 1 root  root        0 2026-12-15 10:54 umh-action.log
+-rw-r--r-- 1 root  root      322 2026-12-15 10:54 umh-kdp.log
+-rwxr-xr-x 1 shell shell     533 2026-12-15 10:53 umh_action.sh
