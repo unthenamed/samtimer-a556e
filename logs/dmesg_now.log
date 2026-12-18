@@ -1,0 +1,1155 @@
+[ 3163.203218] [4:     icpu-debug:19201] [ICPU-FW] [3163.192339][0][K][DICO:-I] HicPutBuf[599]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF end
+[ 3163.203220] [4:     icpu-debug:19201] [ICPU-FW] [3163.192363][0][K][DICO:-I] HicPutBuf[436]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF start. bufferType: 1, bufferIndex: 3, bufferSize: 416, bufferAddrDva: 0xfffab000
+[ 3163.203222] [4:     icpu-debug:19201] [ICPU-FW] [3163.192377][0][K][DICO:-I] HicPutBuf[599]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF end
+[ 3163.203223] [4:     icpu-debug:19201] [ICPU-FW] [3163.192400][0][K][DICO:-I] HicPutBuf[436]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF start. bufferType: 1, bufferIndex: 4, bufferSize: 416, bufferAddrDva: 0xfffaa000
+[ 3163.203225] [4:     icpu-debug:19201] [ICPU-FW] [3163.192415][0][K][DICO:-I] HicPutBuf[599]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF end
+[ 3163.203227] [4:     icpu-debug:19201] [ICPU-FW] [3163.192438][0][K][DICO:-I] HicPutBuf[436]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF start. bufferType: 1, bufferIndex: 5, bufferSize: 416, bufferAddrDva: 0xfffa9000
+[ 3163.203229] [4:     icpu-debug:19201] [ICPU-FW] [3163.192453][0][K][DICO:-I] HicPutBuf[599]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF end
+[ 3163.203231] [4:     icpu-debug:19201] [ICPU-FW] [3163.192476][0][K][DICO:-I] HicPutBuf[436]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF start. bufferType: 1, bufferIndex: 6, bufferSize: 416, bufferAddrDva: 0xfffa8000
+[ 3163.203233] [4:     icpu-debug:19201] [ICPU-FW] [3163.192490][0][K][DICO:-I] HicPutBuf[599]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF end
+[ 3163.203235] [4:     icpu-debug:19201] [ICPU-FW] [3163.192513][0][K][DICO:-I] HicPutBuf[436]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF start. bufferType: 1, bufferIndex: 7, bufferSize: 416, bufferAddrDva: 0xfffa7000
+[ 3163.203236] [4:     icpu-debug:19201] [ICPU-FW] [3163.192528][0][K][DICO:-I] HicPutBuf[599]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF end
+[ 3163.203513] [5:WNC-EarlySensor:19136] [@][0:IMX616_P][ADT]send_msg_put_buf: type(RTA), idx(0), dva(0x00000000fa600000), kva(0x0000000073b2b09e), size(0x41000)
+[ 3163.205056] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][ADT]send_msg_put_buf: type(RTA), idx(1), dva(0x00000000fa500000), kva(0x00000000ace0c905), size(0x9d000)
+[ 3163.206574] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][ADT]send_msg_put_buf: type(RTA), idx(2), dva(0x00000000f9000000), kva(0x00000000d5f7735a), size(0x5fc000)
+[ 3163.207684] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][ADT]send_msg_start: dva(0xfa82f000) kva(00000000c201e7d1)
+[ 3163.211044] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_vbat: vbat (3942)
+[ 3163.212159] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_current: current (1235)mA
+[ 3163.213917] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:SS1]bufs: 64, init : 1, asyn: 1, skip: 1, sync : 2
+[ 3163.213935] [6:WNC-EarlySensor:19136] [@][0:IMX616_P] =GRP CFG===============
+[ 3163.213939] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:SS1] SRC02:1632x1224
+[ 3163.213943] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:SS1] CAP 2:0000x0000
+[ 3163.213948] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:PDP0] SRC140:1632x1224
+[ 3163.213953] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:CSTAT0] SRC10:1632x1224
+[ 3163.213957] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:LME] SRC70:1008x0756
+[ 3163.213961] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:BYRP] SRC20:1632x1224
+[ 3163.213965] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:RGBP] SRC30:1632x1224
+[ 3163.213969] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:MCFP] SRC40:1632x1224
+[ 3163.213973] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:YUVP] SRC50:1632x1224
+[ 3163.213975] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:MCS] SRC60:1632x1224
+[ 3163.213978] [6:WNC-EarlySensor:19136] [@] =======================
+[ 3163.213982] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][ISC:D] mono sensor(0)
+[ 3163.213985] [6:WNC-EarlySensor:19136] [@][0:IMX616_P]try to find sensor mode(1632x1224@120) ex_mode(0:0) hw_format(0x2b)
+[ 3163.213989] [6:WNC-EarlySensor:19136] [@][0:IMX616_P]sensor mode(1632x1224@120) ex_mode(0) = 6 (lane:4)
+[ 3163.213993] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][ISC:D] binning(4000)
+[ 3163.213996] [6:WNC-EarlySensor:19136] [@][0:IMX616_P]try to find sensor mode(1632x1224@120) ex_mode(0:0) hw_format(0x2b)
+[ 3163.213999] [6:WNC-EarlySensor:19136] [@][0:IMX616_P]sensor mode(1632x1224@120) ex_mode(0) = 6 (lane:4)
+[ 3163.214017] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:SS1]is_itf_process_on_wrap
+[ 3163.214025] [6:WNC-EarlySensor:19136] [@][HW][PDP] SW reset
+[ 3163.214028] [6:WNC-EarlySensor:19136] [@][HW][PDP] use v5.32.0
+[ 3163.214032] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:PDP0]first enterance pdp ch0
+[ 3163.214037] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:CSTAT0]reset
+[ 3163.214041] [6:WNC-EarlySensor:19136] [@][HW][CSTAT] SW reset
+[ 3163.214044] [6:WNC-EarlySensor:19136] [@][HW][CSTAT] Core init
+[ 3163.214058] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:YUVP0]reset
+[ 3163.215400] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:MCS0]hw_mcsc_reset: out_en[0x7]
+[ 3163.215416] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:MCS0][OUT:0]set output clear
+[ 3163.215422] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:MCS0][OUT:1]set output clear
+[ 3163.215425] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:MCS0][OUT:2]set output clear
+[ 3163.215428] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:MCS0]hw_mcsc_clear_interrupt
+[ 3163.215433] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:BYRP0]reset
+[ 3163.216002] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:RGBP0]reset
+[ 3163.217147] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:MCFP0]reset
+[ 3163.217159] [6:WNC-EarlySensor:19136] [@][MCPF]mcfp_hw_s_reset done.
+[ 3163.217166] [6:WNC-EarlySensor:19136] [@][MCPF]mcfp_hw_s_cmdq_init done.
+[ 3163.217172] [6:WNC-EarlySensor:19136] [@][MCPF]mcfp_hw_s_cmdq_enable done. enable(1)
+[ 3163.217175] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:MCFP0]clear interrupt
+[ 3163.217182] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][ISC:D] is_ischain_start(0):0
+[ 3163.217188] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][SS1:D] is_sensor_back_start(1632x1224, 0)
+[ 3163.218814] [1:          G:SS1:19167] [@]is_camif_wdma_get: ch(mod0, dma0) hint 65535
+[ 3163.218862] [1:          G:SS1:19167] [@][0:IMX616_P][G:PDP0][F1] setfile change at shot(0 -> 0)
+[ 3163.218875] [1:          G:SS1:19167] [@][0:IMX616_P][HW]apply_setfile: hw_map (0x8854482)
+[ 3163.218894] [1:          G:SS1:19167] [@][0:IMX616_P][HW:MCS0]setfile (0/1) scenario (0)
+[ 3163.218907] [1:          G:SS1:19167] [@][0:IMX616_P][ISC:D] is_itf_chg_setfile(0)
+[ 3163.218955] [1:          G:SS1:19167] [@][0:IMX616_P][PXS][F1]in_crop[0, 0, 1632, 1224]
+[ 3163.218967] [1:          G:SS1:19167] [@][0:IMX616_P][PXS][F1]ot_crop[0, 0, 1632, 1224]
+[ 3163.218981] [1:          G:SS1:19167] [@][0:IMX616_P][V:SS1][F1] OTF in bcrop[0, 0, 1632, 1224]
+[ 3163.219005] [1:          G:SS1:19167] [@][0:IMX616_P][HW:PDP0]grp_shot [F:1][dva:0x0000000ffd4ff000]
+[ 3163.219026] [1:          G:SS1:19167] [@][0:IMX616_P][HW:PDP0]OTF start [F:1]
+[ 3163.220722] [0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:CSTAT0][WRN]2556:Same chain (curr:0, next:0)
+[ 3163.220747] [0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:CSTAT0]change_chain done (map: L(0x8854482) P(0x8854482))
+[ 3163.220753] [0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:PDP0][WRN]1842:Same chain (curr:0, next:0)
+[ 3163.220765] [0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:PDP0]change_chain done (map: L(0x8854482) P(0x8854482))
+[ 3163.220769] [0:WNC-CameraSenso:19209] [@][0:IMX616_P][G:SS1]is_itf_change_chain_wrap: success (next_id: 0)
+[ 3163.220782] [0:WNC-CameraSenso:19209] [@][0:IMX616_P][G:SS1]is_group_set_hw_map: hw_map[0x8854482]
+[ 3163.220894] [0:WNC-CameraSenso:19209] [@][0:IMX616_P] Sensor Stream On : (cnt:7, noblk:0, standby:0)
+[ 3163.221906] I[0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:CSTAT0][F:1] CSTAT cgras/luma_shading sensor_center(3264 x 2448)
+[ 3163.221920] I[0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:CSTAT0][F:1] CSTAT lmeds_bypass(0), lmeds0(408 x 306)
+[ 3163.221927] I[0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:CSTAT0][F:1] CSTAT lmeds1(272 x 192)
+[ 3163.221934] I[0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:CSTAT0][F:1] CSTAT drcclct_bypass(1), drc_grid(0 x 0)
+[ 3163.221942] I[0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:CSTAT0][F:1] CSTAT cdafmw bypass(1), grid(0 x 0)
+[ 3163.221966] I[0:WNC-CameraSenso:19209] [@][HW][CSTAT] Disable COREX done
+[ 3163.221990] I[0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:CSTAT0]init_config: OTF_IN size 1632x1224 lic_mode 0
+[ 3163.222165] I[0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:CSTAT0]vvalid(6912+0->6912), cinrow(0us/30%), vblank(1421->1421), frame(8333): 
+[ 3163.222178] I[0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:CSTAT0]is_hw_cstat_s_global_enable: enable(1), fro_en(0)
+[ 3163.222298] I[0:WNC-CameraSenso:19209] [@][HW][CSTAT] Enable COREX done
+[ 3163.222300] I[3:      swapper/3:    0] [@][0:IMX616_P][HW:CSTAT0][INT1] Ignore ISR before HW config 0x100000 0x0
+[ 3163.222323] I[0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:PDP0][NS]CSI(0) --> PDP(0)
+[ 3163.222330] I[0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:PDP0][WRN]1147:[F1]iq_set is NOT configured.
+[ 3163.222388] I[0:WNC-CameraSenso:19209] [@][HW][PDP]pdp_hw_s_corex_init:done
+[ 3163.222398] I[0:WNC-CameraSenso:19209] [@][HW][PDP]pdp_hw_s_corex_start:done
+[ 3163.222406] I[0:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:PDP0] disabled as PD mode 5 IMG_VC 0 AF_VC 0 INT1 0x0 INT2 0x0
+[ 3163.222470] [1:          G:SS1:19167] [@][0:IMX616_P][V:S1V0][F1] WDMA enable: 1 -> 0
+[ 3163.222485] [1:          G:SS1:19167] [@][0:IMX616_P][V:S1V0][F1]WDMA sbwc_type: 1 -> 0
+[ 3163.222502] [1:          G:SS1:19167] [@][0:IMX616_P][DVFS] scenario - [FRONT_SINGLE_FASTAE_PHOTO_FHD120]
+[ 3163.222513] [1:          G:SS1:19167] [@][DVFS] static scenario(65)-[front_single_fastae_]
+[ 3163.222520] [1:          G:SS1:19167] [@][DVFS] is_set_dvfs_by_path[CSIS(2:444)]
+[ 3163.222946] [0:WNC-CameraSenso:19209] [@][0:IMX616_P][ISC:D] stream on OK ready(scnt: 1, qcnt: 7, init: 1, asyn: 1, skip: 1)
+[ 3163.222999] [0:WNC-CameraSenso:19209] [@][0:IMX616_P][CSI0][D0][WRN]csi_dma_attach:116: DMA is already attached.
+[ 3163.223014] [0:WNC-CameraSenso:19209] [@]is_vendor_select_mipi_by_rf_cell_infos: cell number 1
+[ 3163.223017] [0:WNC-CameraSenso:19209] [@]is_vendor_select_mipi_by_rf_cell_infos: searching rf channel s [3,118,9285]
+[ 3163.223030] [0:WNC-CameraSenso:19209] [@]is_vendor_select_mipi_by_rf_cell_infos: searching result : [0x30076,(9281-9285)]-> 0 : [70], 1 : [0], 2 : [70], 3 : [0], 
+[ 3163.223040] [0:WNC-CameraSenso:19209] [@]is_vendor_select_mipi_by_rf_cell_infos: [Pos:1, mode:H2V2BIN_4:3_120FPS] final result: [1443], [1], mipi ratings result : 0 : [70], 1 : [0], 2 : [70], 3 : [0], 
+[ 3163.223049] [0:WNC-CameraSenso:19209] [@]is_vendor_update_mipi_info - [pos:1]update mipi rate : [1443], [1]
+[ 3163.223060] [0:WNC-CameraSenso:19209] [@][0:IMX616_P][CSI0][D0] fro batch_num (otf:1, dma:1)
+[ 3163.223225] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][CSI0][D0] dma_num(1), potf(0), hw_fcount(0)
+[ 3163.223735] [4:WNC-CameraSenso:19209] [@] settle=0, speed(1443Mbps), lane(4)
+[ 3163.223743] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][CSI0][D0][VC0] IN size 1632x1224 format 0x2b
+[ 3163.223747] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][CSI0][D0][VC1] IN size 0x0 format 0x0
+[ 3163.223750] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][CSI0][D0][VC2] IN size 0x0 format 0x0
+[ 3163.223753] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][CSI0][D0][VC3] IN size 0x0 format 0x0
+[ 3163.223756] [4:WNC-CameraSenso:19209] [@]OTF0 -> IMG_LC0
+[ 3163.223760] [4:WNC-CameraSenso:19209] [@]CSI0 -> OTF0 [VC0-3] ON
+[ 3163.223763] [4:WNC-CameraSenso:19209] [@]OTF0 -> WDMA0 ON
+[ 3163.223769] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][CSI0][D0][VC0] DMA CH0 VC0 OUT size 1632x1224 format 0x2b SBWC disable
+[ 3163.223773] [4:WNC-CameraSenso:19209] [@][WRN]csi_hw_s_config_dma:372:[VC1] invalid data format (00)
+[ 3163.223779] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][CSI0][D0][VC1] DMA CH0 VC1 OUT size 0x0 format 0x0 SBWC disable
+[ 3163.223782] [4:WNC-CameraSenso:19209] [@][WRN]csi_hw_s_config_dma:372:[VC2] invalid data format (00)
+[ 3163.223786] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][CSI0][D0][VC2] DMA CH0 VC2 OUT size 0x0 format 0x0 SBWC disable
+[ 3163.223789] [4:WNC-CameraSenso:19209] [@][WRN]csi_hw_s_config_dma:372:[VC3] invalid data format (00)
+[ 3163.223792] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][CSI0][D0][VC3] DMA CH0 VC3 OUT size 0x0 format 0x0 SBWC disable
+[ 3163.223803] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][DVFS] scenario - [FRONT_SINGLE_FASTAE_PHOTO_FHD120]
+[ 3163.223807] [4:WNC-CameraSenso:19209] [@][DVFS] static scenario(65)-[front_single_fastae_FAST_LAUNCH]
+[ 3163.223810] [4:WNC-CameraSenso:19209] [@][DVFS] is_set_dvfs_by_path[CAM(1:533)][ISP(1:533)][INT_CAM(1:533)][MIF(1:2730)][ICPU(0:1200)]
+[ 3163.223821] [4:WNC-CameraSenso:19209] [@][DVFS] [HPG(1, 0),CPU(),THROTT_CTRL(0)]
+[ 3163.223825] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][RSC] LIC taa_sram([0]1632, [1]0, [2]0, [3]0, [sum]1632)
+[ 3163.224279] [4:WNC-CameraSenso:19209] [@][is_sensor_peri_s_stream] mcu join time E
+[ 3163.224282] [4:WNC-CameraSenso:19209] [@][is_sensor_peri_s_stream] mcu join time X
+[ 3163.224285] [4:WNC-CameraSenso:19209] [@]is_vendor_set_mipi_clock: [pos:1]change mipi clock [6] : [1443], [1]
+[ 3163.226137] [4:WNC-CameraSenso:19209] [@]sensor_imx616_cis_stream_on
+[ 3163.227154] [2:     icpu-debug:19201] [ICPU-FW] [3163.203537][0][K][DICO:-I] HicPutBuf[436]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF start. bufferType: 0, bufferIndex: 0, bufferSize: 266240, bufferAddrDva: 0xfa600000
+[ 3163.227168] [2:     icpu-debug:19201] [ICPU-FW] [3163.203596][0][K][DICO:-I] HicPutBuf[599]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF end
+[ 3163.227175] [2:     icpu-debug:19201] [ICPU-FW] [3163.205075][0][K][DICO:-I] HicPutBuf[436]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF start. bufferType: 0, bufferIndex: 1, bufferSize: 643072, bufferAddrDva: 0xfa500000
+[ 3163.227181] [2:     icpu-debug:19201] [ICPU-FW] [3163.205189][0][K][DICO:-I] HicPutBuf[599]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF end
+[ 3163.227187] [2:     icpu-debug:19201] [ICPU-FW] [3163.206589][0][K][DICO:-I] HicPutBuf[436]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF start. bufferType: 0, bufferIndex: 2, bufferSize: 6275072, bufferAddrDva: 0xf9000000
+[ 3163.227193] [2:     icpu-debug:19201] [ICPU-FW] [3163.206914][0][K][DICO:-I] HicPutBuf[599]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF end
+[ 3163.227200] [2:     icpu-debug:19201] [ICPU-FW] [3163.207713][0][K][DICO:-I] HicStart[617]: [ICPU][S0][M0][P1] PABLO_HIC_START start. sensorInfoDva: 0xfa82f000
+[ 3163.227206] [2:     icpu-debug:19201] [ICPU-FW] [3163.207842][0][K][DICO:-I] HicStart[683]: [ICPU][S0][M0][P1] setfileBuffer(0xfa50000c) is valid. ApplyTune is started.
+[ 3163.227212] [2:     icpu-debug:19201] [ICPU-FW] [3163.207856][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[0]: 468789980
+[ 3163.227217] [2:     icpu-debug:19201] [ICPU-FW] [3163.207870][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[1]: 468789980
+[ 3163.227223] [2:     icpu-debug:19201] [ICPU-FW] [3163.207883][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[2]: 468789980
+[ 3163.227228] [2:     icpu-debug:19201] [ICPU-FW] [3163.207897][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[3]: 468789980
+[ 3163.227234] [2:     icpu-debug:19201] [ICPU-FW] [3163.207910][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[4]: 468789980
+[ 3163.227239] [2:     icpu-debug:19201] [ICPU-FW] [3163.207924][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[5]: 468789980
+[ 3163.227245] [2:     icpu-debug:19201] [ICPU-FW] [3163.207937][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[6]: 468789980
+[ 3163.227250] [2:     icpu-debug:19201] [ICPU-FW] [3163.207950][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[7]: 468789980
+[ 3163.227256] [2:     icpu-debug:19201] [ICPU-FW] [3163.207964][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[8]: 468789980
+[ 3163.227261] [2:     icpu-debug:19201] [ICPU-FW] [3163.207978][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[9]: 468789980
+[ 3163.227267] [2:     icpu-debug:19201] [ICPU-FW] [3163.212198][0][K][DICO:-I] HicStart[717]: [ICPU][S0][M0][S0] calData from module is loaded
+[ 3163.227272] [2:     icpu-debug:19201] [ICPU-FW] [3163.212897][0][K][DICO:-I] HicStart[781]: [ICPU][S0][M0][P1] PABLO_HIC_START end
+[ 3163.227277] [2:     icpu-debug:19201] [ICPU-FW] [3163.219249][0][K][DICO:-E] SetEffectMode[2037]: Error!! - Invalid effectMode
+[ 3163.227282] [2:     icpu-debug:19201] [ICPU-FW] [3163.219260][0][K][DICO:-E] updateCtl[78]: SetEffectMode fail
+[ 3163.227287] [2:     icpu-debug:19201] [ICPU-FW] [3163.219270][0][K][DICO:-E] SetIso[1374]:  Invalid iso mode: 0
+[ 3163.227291] [2:     icpu-debug:19201] [ICPU-FW] [3163.219492][0][K][S0][F000001] :Error!! - [SetFocusMode]
+[ 3163.227296] [2:     icpu-debug:19201] [ICPU-FW] [3163.219547][0][K][S0][F000001] :Error!! - [SetFocusMode]
+[ 3163.227301] [2:     icpu-debug:19201] [ICPU-FW] [3163.219565][0][K][DICO:-E] updateCtl[50]: [S0][HW0] Invalid edge mode 0
+[ 3163.227306] [2:     icpu-debug:19201] [ICPU-FW] [3163.219587][0][K][DICO:-E] updateCtl[49]: [S0][HW0] Invalid noiseReduction mode 0
+[ 3163.228501] [4:WNC-CameraSenso:19209] [@][MOD:D:1] sensor_imx616_cis_wait_streamon, sensor_fcount(1), (wait_limit(1) < time_out(250))
+[ 3163.230541] [4:WNC-CameraSenso:19209] [@][MOD:D:1] sensor_imx616_cis_wait_streamon wait_stream_on done, sensor_fcount(1), (wait_limit(1) < time_out(250))
+[ 3163.230546] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][SS1] SNR checking...
+[ 3163.237102] I[1:android.hardwar: 1389] [@][0:IMX616_P][CSI0][D0][F1] VC0 off 
+[ 3163.245698] I[3:      swapper/3:    0] [@]get_sensor_applied_seamless_mode [1][2][IMX616] SS_DBG LN2[0] LN4[0] 12bit[0] AEB[0] RM[0,0]
+[ 3163.247260] [2:     icpu-debug:19201] [ICPU-FW] 
+[ 3163.247285] [2:     icpu-debug:19201] [ICPU-FW] 
+[ 3163.247290] [2:     icpu-debug:19201] [ICPU-FW] [3163.239462][0][K][DIC
+[ 3163.267728] [4:     icpu-debug:19201] [ICPU-FW] [3163.248052][0][K][DICO:-E] SetEffectMode[2037]: Error!! - Invalid effectMode
+[ 3163.267752] [4:     icpu-debug:19201] [ICPU-FW] [3163.248062][0][K][DICO:-E] updateCtl[78]: SetEffectMode fail
+[ 3163.267760] [4:     icpu-debug:19201] [ICPU-FW] [3163.248074][0][K][DICO:-E] SetIso[1374]:  Invalid iso mode: 0
+[ 3163.267767] [4:     icpu-debug:19201] [ICPU-FW] [3163.248170][0][K][DICO:-E] updateCtl[50]: [S0][HW0] Invalid edge mode 0
+[ 3163.267775] [4:     icpu-debug:19201] [ICPU-FW] [3163.248185][0][K][DICO:-E] updateCtl[49]: [S0][HW0] Invalid noiseReduction mode 0
+[ 3163.267783] [4:     icpu-debug:19201] [ICPU-FW] [3163.256642][0][K][DICO:-E] SetEffectMode[2037]: Error!! - Invalid effectMode
+[ 3163.267790] [4:     icpu-debug:19201] [ICPU-FW] [3163.256653][0][K][DICO:-E] updateCtl[78]: SetEffectMode fail
+[ 3163.267794] [4:     icpu-debug:19201] [ICPU-FW] [3163.256762][0][K][DICO:-E] updateCtl[50]: [S0][HW0] Invalid edge mode 0
+[ 3163.267808] [4:     icpu-debug:19201] [ICPU-FW] [3163.256777][0][K][DICO:-E] updateCtl[49]: [S0][HW0] Invalid noiseReduction mode 0
+[ 3163.267814] [4:     icpu-debug:19201] [ICPU-FW] [3163.265212][0][K][DICO:-E] SetEffectMode[2037]: Error!! - Invalid effectMode
+[ 3163.267818] [4:     icpu-debug:19201] [ICPU-FW] [3163.265222][0][K][DICO:-E] updateCtl[78]: SetEffectMode fail
+[ 3163.267822] [4:     icpu-debug:19201] [ICPU-FW] [3163.265234][0][K][DICO:-E] SetIso[1374]:  Invalid iso mode: 0
+[ 3163.267826] [4:     icpu-debug:19201] [ICPU-FW] [3163.265333][0][K][DICO:-E] updateCtl[50]: [S0][HW0] Invalid edge mode 0
+[ 3163.267830] [4:     icpu-debug:19201] [ICPU-FW] [3163.265348][0][K][DICO:-E] updateCtl[49]: [S0][HW0] Invalid noiseReduction mode 0
+[ 3163.275378] [1:    kworker/1:2:18939] [@][DVFS] is_set_dvfs_by_path[CSIS(3:400)]
+[ 3163.287576] [3:     icpu-debug:19201] [ICPU-FW] [3163.273529][0][K][DICO:-E] SetEffectMode[2037]: Error!! - Invalid effectMode
+[ 3163.287609] [3:     icpu-debug:19201] [ICPU-FW] [3163.273540][0][K][DICO:-E] updateCtl[78]: SetEffectMode fail
+[ 3163.287616] [3:     icpu-debug:19201] [ICPU-FW] [3163.273551][0][K][DICO:-E] SetIso[1374]:  Invalid iso mode: 0
+[ 3163.287624] [3:     icpu-debug:19201] [ICPU-FW] [3163.273649][0][K][DICO:-E] updateCtl[50]: [S0][HW0] Invalid edge mode 0
+[ 3163.287631] [3:     icpu-debug:19201] [ICPU-FW] [3163.273665][0][K][DICO:-E] updateCtl[49]: [S0][HW0] Invalid noiseReduction mode 0
+[ 3163.287639] [3:     icpu-debug:19201] [ICPU-FW] [3163.281824][0][K][DICO:-E] SetEffectMode[2037]: Error!! - Invalid effectMode
+[ 3163.287646] [3:     icpu-debug:19201] [ICPU-FW] [3163.281835][0][K][DICO:-E] updateCtl[78]: SetEffectMode fail
+[ 3163.287653] [3:     icpu-debug:19201] [ICPU-FW] [3163.281846][0][K][DICO:-E] SetIso[1374]:  Invalid iso mode: 0
+[ 3163.287660] [3:     icpu-debug:19201] [ICPU-FW] [3163.281943][0][K][DICO:-E] updateCtl[50]: [S0][HW0] Invalid edge mode 0
+[ 3163.287667] [3:     icpu-debug:19201] [ICPU-FW] [3163.281959][0][K][DICO:-E] updateCtl[49]: [S0][HW0] Invalid noiseReduction mode 0
+[ 3163.287838] I[1:    lowpool[61]:18163] [@][0:IMX616_P][CSI0][D0]  GP15(res 2, rcnt 0, scnt 7) fcount 7 pcount 12
+[ 3163.287865] I[1:    lowpool[61]:18163] [@][0:IMX616_P][CSI0][D0] GP13(res 1, rcnt 0, scnt 0)
+[ 3163.287876] I[1:    lowpool[61]:18163] [@][0:IMX616_P][CSI0][D0] GP4(res 1, rcnt 0, scnt 0)
+[ 3163.288168] [4:WNC-CameraSenso:19209] [@]sensor_imx616_cis_stream_off done frame_count(7)
+[ 3163.290070] I[0:      swapper/0:    0] [@][0:IMX616_P][HW:CSTAT0]config_lock: INTERNAL_SHOT [F:8](7) count(0)
+[ 3163.297436] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][ISC:D] stream off ready
+[ 3163.297453] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:PDP0]is_hw_pdp_sensor_stop
+[ 3163.297462] [4:WNC-CameraSenso:19209] [@][HW:CSI0]
+[ 3163.297467] [4:WNC-CameraSenso:19209] [@][0][F:6] shot[    0.000000], fs[c2][ 3163.279474], fe[c1][ 3163.286574], dma[c0][    0.000000]
+[ 3163.297479] [4:WNC-CameraSenso:19209] [@][1][F:7] shot[    0.000000], fs[c1][ 3163.287796], fe[c0][ 3163.294895], dma[c0][    0.000000]
+[ 3163.297487] [4:WNC-CameraSenso:19209] [@][2][F:5] shot[    0.000000], fs[c0][ 3163.271153], fe[c2][ 3163.278245], dma[c0][    0.000000]
+[ 3163.297494] [4:WNC-CameraSenso:19209] [@][HW:PDP0]fs(7), cl(0), fe(7), dma(0)
+[ 3163.297500] [4:WNC-CameraSenso:19209] [@][HW][0][F:6] shot[ 3163.273423], fs[c1][ 3163.279472], fe[c1][ 3163.279472], dma[c0][    0.000000] (0) 
+[ 3163.297509] [4:WNC-CameraSenso:19209] [@][HW][1][F:7] shot[ 3163.281734], fs[c2][ 3163.287797], fe[c2][ 3163.287797], dma[c0][    0.000000] (0) 
+[ 3163.297517] [4:WNC-CameraSenso:19209] [@][HW][2][F:8] shot[ 3163.290095], fs[c3][ 3163.271153], fe[c3][ 3163.271153], dma[c0][    0.000000] (0) 
+[ 3163.297525] [4:WNC-CameraSenso:19209] [@][HW:CSTAT0]fs(7), cl(7), fe(7), dma(0)
+[ 3163.297531] [4:WNC-CameraSenso:19209] [@][HW][0][F:6] shot[ 3163.273422], fs[c3][ 3163.279513], fe[c2][ 3163.286943], dma[c0][    0.000000] (0) 
+[ 3163.297538] [4:WNC-CameraSenso:19209] [@][HW][1][F:7] shot[ 3163.281734], fs[c0][ 3163.287855], fe[c2][ 3163.295257], dma[c0][    0.000000] (0) 
+[ 3163.297545] [4:WNC-CameraSenso:19209] [@][HW][2][F:8] shot[ 3163.290095], fs[c2][ 3163.271230], fe[c0][ 3163.278613], dma[c0][    0.000000] (0) 
+[ 3163.297552] [4:WNC-CameraSenso:19209] [@][HW][EXT0][F:7] fs[c0][ 3163.287808], fe[c1][ 3163.294905]
+[ 3163.297560] [4:WNC-CameraSenso:19209] [@][HW:LME0]fs(0), cl(0), fe(0), dma(0)
+[ 3163.297565] [4:WNC-CameraSenso:19209] [@][HW][0][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297573] [4:WNC-CameraSenso:19209] [@][HW][1][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297580] [4:WNC-CameraSenso:19209] [@][HW][2][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297588] [4:WNC-CameraSenso:19209] [@][HW:YUVP0]fs(0), cl(0), fe(0), dma(0)
+[ 3163.297593] [4:WNC-CameraSenso:19209] [@][HW][0][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297600] [4:WNC-CameraSenso:19209] [@][HW][1][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297606] [4:WNC-CameraSenso:19209] [@][HW][2][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297614] [4:WNC-CameraSenso:19209] [@][HW:MCS0]fs(0), cl(0), fe(0), dma(0)
+[ 3163.297619] [4:WNC-CameraSenso:19209] [@][HW][0][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297626] [4:WNC-CameraSenso:19209] [@][HW][1][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297633] [4:WNC-CameraSenso:19209] [@][HW][2][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297641] [4:WNC-CameraSenso:19209] [@][HW:BYRP0]fs(0), cl(0), fe(0), dma(0)
+[ 3163.297646] [4:WNC-CameraSenso:19209] [@][HW][0][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297653] [4:WNC-CameraSenso:19209] [@][HW][1][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297660] [4:WNC-CameraSenso:19209] [@][HW][2][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297668] [4:WNC-CameraSenso:19209] [@][HW:RGBP0]fs(0), cl(0), fe(0), dma(0)
+[ 3163.297672] [4:WNC-CameraSenso:19209] [@][HW][0][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297679] [4:WNC-CameraSenso:19209] [@][HW][1][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297686] [4:WNC-CameraSenso:19209] [@][HW][2][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297694] [4:WNC-CameraSenso:19209] [@][HW:MCFP0]fs(0), cl(0), fe(0), dma(0)
+[ 3163.297698] [4:WNC-CameraSenso:19209] [@][HW][0][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297705] [4:WNC-CameraSenso:19209] [@][HW][1][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297712] [4:WNC-CameraSenso:19209] [@][HW][2][F:0] shot[    0.000000], fs[c0][    0.000000], fe[c0][    0.000000], dma[c0][    0.000000] (0) 
+[ 3163.297719] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][HW:PDP0]hw_sensor_stop: done[P:0x8854482]
+[ 3163.297727] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][RSC] LIC taa_sram([0]0, [1]0, [2]0, [3]0, [sum]0)
+[ 3163.297738] [4:WNC-CameraSenso:19209] [@][DVFS] static scenario(0)-[default_]
+[ 3163.297744] [4:WNC-CameraSenso:19209] [@][DVFS] is_set_dvfs_by_path[CSIS(1:533)]
+[ 3163.298419] [4:WNC-CameraSenso:19209] [@]OTF0 -> WDMA0 OFF
+[ 3163.298432] [4:WNC-CameraSenso:19209] [@]CSI0 -> OTF0 [VC0-3] OFF
+[ 3163.298465] [4:WNC-CameraSenso:19209] [@]is_camif_wdma_put: ch(mod0, dma0)
+[ 3163.298471] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][CSI0][D0] stream off done
+[ 3163.298510] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][FRT:D] is_sensor_front_stop():0
+[ 3163.298516] [4:WNC-CameraSenso:19209] [@][0:IMX616_P][SS1:D] instant off(fcount : 0, time : 60ms)
+[ 3163.299390] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][V02][WRN]is_vidioc_streamoff:536:streamoff: queued buffer is not empty(R0, P0, C5)
+[ 3163.299411] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:SS1]is_itf_process_off_wrap: fstop 1
+[ 3163.299419] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:CSTAT0]is_hw_cstat_disable: Vvalid(0)
+[ 3163.299423] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:CSTAT0]is_hw_cstat_s_global_enable: enable(0), fro_en(0)
+[ 3163.299431] [6:WNC-EarlySensor:19136] [@][HW][CSTAT] Disable COREX done
+[ 3163.299438] [6:WNC-EarlySensor:19136] [@][ADT][CFI0][F0] flush_buf (FREE5 PROCESS0)
+[ 3163.299441] [6:WNC-EarlySensor:19136] [@][ADT][CSI0][F0] flush_buf (FREE4 PROCESS1)
+[ 3163.299445] [6:WNC-EarlySensor:19136] [@][ADT][CSI0][F0]drop process frame[F0]
+[ 3163.299450] [6:WNC-EarlySensor:19136] [@][ADT][AF0][F0] flush_buf (FREE1 PROCESS0)
+[ 3163.299452] [6:WNC-EarlySensor:19136] [@][ADT][PRE0][F0] flush_buf (FREE1 PROCESS1)
+[ 3163.299455] [6:WNC-EarlySensor:19136] [@][ADT][PRE0][F0]drop process frame[F8]
+[ 3163.299459] [6:WNC-EarlySensor:19136] [@][ADT][AE0][F0] flush_buf (FREE1 PROCESS1)
+[ 3163.299461] [6:WNC-EarlySensor:19136] [@][ADT][AE0][F0]drop process frame[F8]
+[ 3163.299465] [6:WNC-EarlySensor:19136] [@][ADT][AWB0][F0] flush_buf (FREE1 PROCESS1)
+[ 3163.299467] [6:WNC-EarlySensor:19136] [@][ADT][AWB0][F0]drop process frame[F8]
+[ 3163.299471] [6:WNC-EarlySensor:19136] [@][ADT][HST0][F0] flush_buf (FREE1 PROCESS1)
+[ 3163.299473] [6:WNC-EarlySensor:19136] [@][ADT][HST0][F0]drop process frame[F8]
+[ 3163.299477] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:CSTAT0]del timer
+[ 3163.299480] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:CSTAT0]frame manager queued count (Wait_Done: 0)(Configure: 1)(Request: 0)
+[ 3163.299485] [6:WNC-EarlySensor:19136] [@][HW]frame info: Configure(queued count: 1) [F:8][T:1][C:0x2]
+[ 3163.299491] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:CSTAT0]SHOT_NDONE [E15][F:8]
+[ 3163.299495] [6:WNC-EarlySensor:19136] [@][HW][WRN]1356:flushed a frame in Free, queued count: 0 
+[ 3163.299500] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:PDP0]disable: Vvalid(0)
+[ 3163.299507] [6:WNC-EarlySensor:19136] [@][HW][PDP]pdp_hw_s_corex_init:disable COREX done
+[ 3163.299513] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:PDP0]del timer
+[ 3163.299515] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:PDP0]frame manager queued count (Wait_Done: 0)(Configure: 0)(Request: 0)
+[ 3163.299520] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:SS1] sensor fcount: 8, fcount: 0
+[ 3163.300064] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][BAK:D] is_sensor_back_stop():0
+[ 3163.300484] [5:WNC-SensorHWPro:19208] [@][0:IMX616_P][V02][ERR]pablo_video_dqbuf:146:queue(0x0) is not streaming
+[ 3163.300497] [5:WNC-SensorHWPro:19208] [@][0:IMX616_P][ERR]is_vidioc_dqbuf:461:failure in dqbuf video op: -22
+[ 3163.300634] [5:WNC-SensorHWPro:19208] [@][0:IMX616_P][V02][ERR]pablo_video_dqbuf:146:queue(0x0) is not streaming
+[ 3163.300641] [5:WNC-SensorHWPro:19208] [@][0:IMX616_P][ERR]is_vidioc_dqbuf:461:failure in dqbuf video op: -22
+[ 3163.300698] [5:WNC-SensorHWPro:19208] [@][0:IMX616_P][V02][ERR]pablo_video_dqbuf:146:queue(0x0) is not streaming
+[ 3163.300704] [5:WNC-SensorHWPro:19208] [@][0:IMX616_P][ERR]is_vidioc_dqbuf:461:failure in dqbuf video op: -22
+[ 3163.300757] [5:WNC-SensorHWPro:19208] [@][0:IMX616_P][V02][ERR]pablo_video_dqbuf:146:queue(0x0) is not streaming
+[ 3163.300762] [5:WNC-SensorHWPro:19208] [@][0:IMX616_P][ERR]is_vidioc_dqbuf:461:failure in dqbuf video op: -22
+[ 3163.300812] [5:WNC-SensorHWPro:19208] [@][0:IMX616_P][V02][ERR]pablo_video_dqbuf:146:queue(0x0) is not streaming
+[ 3163.300818] [5:WNC-SensorHWPro:19208] [@][0:IMX616_P][ERR]is_vidioc_dqbuf:461:failure in dqbuf video op: -22
+[ 3163.301737] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:LME]is_itf_process_off_wrap: fstop 0
+[ 3163.301749] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:LME0]lme_disable: Vvalid(0)
+[ 3163.301756] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:LME]is_ischain_group_stop, group->scount: 0 (0)
+[ 3163.302069] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:BYRP]is_itf_process_off_wrap: fstop 0
+[ 3163.302079] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:MCS0]mcsc_disable: Vvalid(0)
+[ 3163.302085] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:MCS0]hw_mcsc_clear_interrupt
+[ 3163.302094] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:MCS0][OUT:0]hw_mcsc_disable: clear_wdma_addr
+[ 3163.302104] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:MCS0][OUT:1]hw_mcsc_disable: clear_wdma_addr
+[ 3163.302112] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:MCS0][OUT:2]hw_mcsc_disable: clear_wdma_addr
+[ 3163.302119] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:MCS0]mcsc_disable: done
+[ 3163.302124] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:YUVP0]yuvp_disable: Vvalid(0)
+[ 3163.302131] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:MCFP0]mcfp_disable: Vvalid(0)
+[ 3163.302138] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:RGBP0]rgbp_disable: Vvalid(0)
+[ 3163.302141] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][HW:BYRP0]byrp_disable: Vvalid(0)
+[ 3163.302146] [6:WNC-EarlySensor:19136] [@][0:IMX616_P][G:BYRP]is_ischain_group_stop, group->scount: 0 (0)
+[ 3163.304484] [4:WNC-CreateSenso:19139] [@][RSC] Cluster BIG minfreq : 0MHz  maxfreq : 0MHz
+[ 3163.304506] [4:WNC-CreateSenso:19139] [@][RSC] Cluster MID minfreq : 0MHz  maxfreq : 0MHz
+[ 3163.304516] [4:WNC-CreateSenso:19139] [@][RSC] Cluster LIT minfreq : 0MHz  maxfreq : 0MHz
+[ 3163.305272] [5:WNC-StartStream:19140] [@][0:IMX616_P][SS1:D] framerate: req@30fps, cur@30fps
+[ 3163.305293] [5:WNC-StartStream:19140] [@][0:IMX616_P]sensor size : 3264 x 2448 (0x0CC00990)
+[ 3163.305319] [5:WNC-StartStream:19140] [@][0:IMX616_P]try to find sensor mode(3264x2448@30) ex_mode(0:0) hw_format(0x2b)
+[ 3163.305327] [5:WNC-StartStream:19140] [@][0:IMX616_P]sensor mode(3264x2448@30) ex_mode(0) = 0 (lane:4)
+[ 3163.305349] [5:WNC-StartStream:19140] [@][0:IMX616_P][V02][V:SS1]pixelformat(pBAA) bit(10) size(32x64) flag(0x0)
+[ 3163.305879] [5:WNC-StartStream:19140] [@][0:IMX616_P][V10][V:CSTAT0]pixelformat(pBAA) bit(10) size(32x64) flag(0x1)
+[ 3163.306003] [5:WNC-StartStream:19140] [@][0:IMX616_P][V70][S_CTRL][DVFS] value(1), common(1), vendor(0)
+[ 3163.306010] [5:WNC-StartStream:19140] [@][0:IMX616_P][V70][S_CTRL][DVFS] rec_width(0), rec_height(0)
+[ 3163.306036] [5:WNC-StartStream:19140] [@][0:IMX616_P][V70][V:LME]pixelformat(GREY) bit(8) size(1008x756) flag(0x0)
+[ 3163.306566] [5:WNC-StartStream:19140] [@][0:IMX616_P][V70][S_CTRL] setfile(0), scenario(0)
+[ 3163.306584] [5:WNC-StartStream:19140] [@][0:IMX616_P]G_CTRL: V4L2_CID_IS_END_OF_STREAM (0)
+[ 3163.306664] [5:WNC-StartStream:19140] [@][0:IMX616_P][V20][S_CTRL][DVFS] value(1), common(1), vendor(0)
+[ 3163.306669] [5:WNC-StartStream:19140] [@][0:IMX616_P][V20][S_CTRL][DVFS] rec_width(0), rec_height(0)
+[ 3163.306694] [5:WNC-StartStream:19140] [@][0:IMX616_P][V20][V:BYRP]pixelformat(pBAA) bit(10) size(3264x2448) flag(0x2)
+[ 3163.307285] [1:     icpu-debug:19201] [ICPU-FW] [3163.299574][0][K][DICO:-I] HicStop[794]: [ICPU][S0][M0][P1] PABLO_HIC_STOP start. aebSuspend : 0
+[ 3163.307314] [1:     icpu-debug:19201] [ICPU-FW] [3163.299890][0][K][DICO:-I] HicStop[814]: [ICPU][S0][M0][P1] PABLO_HIC_STOP end
+[ 3163.307334] [5:WNC-StartStream:19140] [@][0:IMX616_P][V20][S_CTRL] setfile(73), scenario(0)
+[ 3163.307575] [5:WNC-StartStream:19140] [@][0:IMX616_P][V20][S_CTRL] max yuv buffer size: 2880 x 2160 (0x0B400870)
+[ 3163.307632] [5:WNC-StartStream:19140] [@][0:IMX616_P][V02]opening hint(1)
+[ 3163.307833] [5:WNC-StartStream:19140] [@][0:IMX616_P][V20][S_CTRL] max buffer size: 4864 x 3648 (0x13000E40)
+[ 3163.307852] [5:WNC-StartStream:19140] [@]sensor_module_s_ctrl bayer order = 1, sensor id = 121
+[ 3163.307911] [5:WNC-StartStream:19140] [@][0:IMX616_P][G:BYRP]bufs: 64, init : 0, asyn: 1, skip: 0, sync : 0
+[ 3163.308586] [5:WNC-StartStream:19140] [@][0:IMX616_P][G:LME]bufs: 64, init : 0, asyn: 1, skip: 0, sync : 0
+[ 3163.309595] [5:WNC-StartStream:19140] [@][WRN]check_valid_fd:141:fd is same(idx: 0)
+[ 3163.309691] [5:WNC-StartStream:19140] [@][0:IMX616_P][ADT]send_msg_put_buf: type(RTA), idx(0), dva(0x00000000fa600000), kva(0x0000000095918422), size(0x41000)
+[ 3163.309744] [5:    kworker/5:2:17274] [@][sensor_imx616_cis_mode_change] mode=0, mode change setting start
+[ 3163.310344] I[3:      swapper/3:    0] cpif: LNK-RX(506): f8 ec fa 01 f6 01 e2 00 07 06 03 7b 22 63 64 6d ...
+[ 3163.310804] [5:WNC-StartStream:19140] [@][WRN]check_valid_fd:141:fd is same(idx: 1)
+[ 3163.310867] [5:WNC-StartStream:19140] [@][0:IMX616_P][ADT]send_msg_put_buf: type(RTA), idx(1), dva(0x00000000fa500000), kva(0x0000000079e0e839), size(0x9d000)
+[ 3163.311968] [5:WNC-StartStream:19140] [@][WRN]check_valid_fd:141:fd is same(idx: 2)
+[ 3163.312124] [5:WNC-StartStream:19140] [@][0:IMX616_P][ADT]send_msg_put_buf: type(RTA), idx(2), dva(0x00000000f9000000), kva(0x00000000ffe8e8ad), size(0x5fc000)
+[ 3163.313556] [5:WNC-StartStream:19140] [@][0:IMX616_P][ADT]send_msg_start: dva(0xfa82b000) kva(000000007eb9fba1)
+[ 3163.318339] [5:    kworker/5:2:17274] [@][sensor_imx616_cis_mode_change] X
+[ 3163.318355] [5:    kworker/5:2:17274] [@][0] mode setting work done!
+[ 3163.319677] [5:WNC-StartStream:19140] [@][0:IMX616_P][G:SS1]bufs: 64, init : 1, asyn: 1, skip: 1, sync : 2
+[ 3163.319695] [5:WNC-StartStream:19140] [@][0:IMX616_P] =GRP CFG===============
+[ 3163.319700] [5:WNC-StartStream:19140] [@][0:IMX616_P][G:SS1] SRC02:3264x2448
+[ 3163.319707] [5:WNC-StartStream:19140] [@][0:IMX616_P][G:SS1] CAP 2:1632x1224
+[ 3163.319713] [5:WNC-StartStream:19140] [@][0:IMX616_P][G:PDP0] SRC140:3264x2448
+[ 3163.319721] [5:WNC-StartStream:19140] [@][0:IMX616_P][G:CSTAT0] SRC10:3264x2448
+[ 3163.319727] [5:WNC-StartStream:19140] [@][0:IMX616_P][G:LME] SRC70:1008x0756
+[ 3163.319733] [5:WNC-StartStream:19140] [@][0:IMX616_P][G:BYRP] SRC20:3264x2448
+[ 3163.319740] [5:WNC-StartStream:19140] [@][0:IMX616_P][G:RGBP] SRC30:3264x2448
+[ 3163.319747] [5:WNC-StartStream:19140] [@][0:IMX616_P][G:MCFP] SRC40:3264x2448
+[ 3163.319752] [5:WNC-StartStream:19140] [@][0:IMX616_P][G:YUVP] SRC50:3264x2448
+[ 3163.319755] [5:WNC-StartStream:19140] [@][0:IMX616_P][G:MCS] SRC60:3264x2448
+[ 3163.319758] [5:WNC-StartStream:19140] [@] =======================
+[ 3163.319762] [5:WNC-StartStream:19140] [@][0:IMX616_P][ISC:D] mono sensor(0)
+[ 3163.319765] [5:WNC-StartStream:19140] [@][0:IMX616_P]try to find sensor mode(3264x2448@30) ex_mode(0:0) hw_format(0x2b)
+[ 3163.319769] [5:WNC-StartStream:19140] [@][0:IMX616_P]sensor mode(3264x2448@30) ex_mode(0) = 0 (lane:4)
+[ 3163.319774] [5:WNC-StartStream:19140] [@][0:IMX616_P][ISC:D] binning(2000)
+[ 3163.319777] [5:WNC-StartStream:19140] [@][0:IMX616_P]try to find sensor mode(3264x2448@30) ex_mode(0:0) hw_format(0x2b)
+[ 3163.319780] [5:WNC-StartStream:19140] [@][0:IMX616_P]sensor mode(3264x2448@30) ex_mode(0) = 0 (lane:4)
+[ 3163.319796] [5:WNC-StartStream:19140] [@][0:IMX616_P][G:SS1]is_itf_process_on_wrap
+[ 3163.319803] [5:WNC-StartStream:19140] [@][HW][PDP] SW reset
+[ 3163.319806] [5:WNC-StartStream:19140] [@][HW][PDP] use v5.32.0
+[ 3163.319810] [5:WNC-StartStream:19140] [@][0:IMX616_P][HW:PDP0]first enterance pdp ch0
+[ 3163.319815] [5:WNC-StartStream:19140] [@][0:IMX616_P][HW:CSTAT0]reset
+[ 3163.319819] [5:WNC-StartStream:19140] [@][HW][CSTAT] SW reset
+[ 3163.319822] [5:WNC-StartStream:19140] [@][HW][CSTAT] Core init
+[ 3163.319834] [5:WNC-StartStream:19140] [@][0:IMX616_P][HW:YUVP0]reset
+[ 3163.321135] [5:WNC-StartStream:19140] [@][0:IMX616_P][HW:MCS0]hw_mcsc_reset: out_en[0x7]
+[ 3163.321146] [5:WNC-StartStream:19140] [@][0:IMX616_P][HW:MCS0][OUT:0]set output clear
+[ 3163.321151] [5:WNC-StartStream:19140] [@][0:IMX616_P][HW:MCS0][OUT:1]set output clear
+[ 3163.321154] [5:WNC-StartStream:19140] [@][0:IMX616_P][HW:MCS0][OUT:2]set output clear
+[ 3163.321157] [5:WNC-StartStream:19140] [@][0:IMX616_P][HW:MCS0]hw_mcsc_clear_interrupt
+[ 3163.321161] [5:WNC-StartStream:19140] [@][0:IMX616_P][HW:BYRP0]reset
+[ 3163.321715] [5:WNC-StartStream:19140] [@][0:IMX616_P][HW:RGBP0]reset
+[ 3163.322883] [5:WNC-StartStream:19140] [@][0:IMX616_P][HW:MCFP0]reset
+[ 3163.322891] [5:WNC-StartStream:19140] [@][MCPF]mcfp_hw_s_reset done.
+[ 3163.322897] [5:WNC-StartStream:19140] [@][MCPF]mcfp_hw_s_cmdq_init done.
+[ 3163.322902] [5:WNC-StartStream:19140] [@][MCPF]mcfp_hw_s_cmdq_enable done. enable(1)
+[ 3163.322906] [5:WNC-StartStream:19140] [@][0:IMX616_P][HW:MCFP0]clear interrupt
+[ 3163.322911] [5:WNC-StartStream:19140] [@][0:IMX616_P][ISC:D] is_ischain_start(73):0
+[ 3163.322917] [5:WNC-StartStream:19140] [@][0:IMX616_P][SS1:D] is_sensor_back_start(3264x2448, 0)
+[ 3163.323961] [7:  WNC-DnsResult:19198] [@][0:IMX616_P][V02][VENDOR] s_ctrl transient action(0)
+[ 3163.325408] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][HW:CSTAT0][WRN]2556:Same chain (curr:0, next:0)
+[ 3163.325427] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][HW:CSTAT0]change_chain done (map: L(0x8854482) P(0x8854482))
+[ 3163.325432] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][HW:PDP0][WRN]1842:Same chain (curr:0, next:0)
+[ 3163.325444] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][HW:PDP0]change_chain done (map: L(0x8854482) P(0x8854482))
+[ 3163.325447] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][G:SS1]is_itf_change_chain_wrap: success (next_id: 0)
+[ 3163.325457] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][G:SS1]is_group_set_hw_map: hw_map[0x8854482]
+[ 3163.325737] [3:          G:SS1:19167] [@]is_camif_wdma_get: ch(mod0, dma0) hint 65535
+[ 3163.325763] [3:          G:SS1:19167] [@][0:IMX616_P][G:PDP0][F8] setfile change at shot(73 -> 73)
+[ 3163.325772] [3:          G:SS1:19167] [@][0:IMX616_P][HW]apply_setfile: hw_map (0x8854482)
+[ 3163.325786] [3:          G:SS1:19167] [@][0:IMX616_P][HW:MCS0]setfile (0/1) scenario (73)
+[ 3163.325798] [3:          G:SS1:19167] [@][0:IMX616_P][ISC:D] is_itf_chg_setfile(73)
+[ 3163.325805] [3:          G:SS1:19167] [@]frame count(8), vendor_transientAction(0), remainIntentCount(3)
+[ 3163.325829] [3:          G:SS1:19167] [@][0:IMX616_P][PXS][F8]in_crop[0, 0, 3264, 2448]
+[ 3163.325837] [3:          G:SS1:19167] [@][0:IMX616_P][PXS][F8]ot_crop[0, 0, 3264, 2448]
+[ 3163.325848] [3:          G:SS1:19167] [@][0:IMX616_P][V:SS1][F8] OTF in bcrop[0, 0, 3264, 2448]
+[ 3163.325866] [3:          G:SS1:19167] [@][0:IMX616_P][HW:PDP0]grp_shot [F:8][dva:0x0000000fe7ecf000]
+[ 3163.325881] [3:          G:SS1:19167] [@][0:IMX616_P][HW:PDP0]OTF start [F:8]
+[ 3163.326561] [7:WNC-CameraSenso:19221] [@][0:IMX616_P] Sensor Stream On : (cnt:0, noblk:0, standby:0)
+[ 3163.327172] [6:     icpu-debug:19201] [ICPU-FW] [3163.309719][0][K][DICO:-I] HicPutBuf[436]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF start. bufferType: 0, bufferIndex: 0, bufferSize: 266240, bufferAddrDva: 0xfa600000
+[ 3163.327183] [6:     icpu-debug:19201] [ICPU-FW] [3163.309735][0][K][DICO:-I] HicPutBuf[599]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF end
+[ 3163.327189] [6:     icpu-debug:19201] [ICPU-FW] [3163.310895][0][K][DICO:-I] HicPutBuf[436]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF start. bufferType: 0, bufferIndex: 1, bufferSize: 643072, bufferAddrDva: 0xfa500000
+[ 3163.327194] [6:     icpu-debug:19201] [ICPU-FW] [3163.310910][0][K][DICO:-I] HicPutBuf[599]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF end
+[ 3163.327199] [6:     icpu-debug:19201] [ICPU-FW] [3163.312133][0][K][DICO:-I] HicPutBuf[436]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF start. bufferType: 0, bufferIndex: 2, bufferSize: 6275072, bufferAddrDva: 0xf9000000
+[ 3163.327202] [6:     icpu-debug:19201] [ICPU-FW] [3163.312147][0][K][DICO:-I] HicPutBuf[599]: [ICPU][S0][M0][P1] PABLO_HIC_PUT_BUF end
+[ 3163.327205] [6:     icpu-debug:19201] [ICPU-FW] [3163.313595][0][K][DICO:-I] HicStart[617]: [ICPU][S0][M0][P1] PABLO_HIC_START start. sensorInfoDva: 0xfa82b000
+[ 3163.327208] [6:     icpu-debug:19201] [ICPU-FW] [3163.313734][0][K][DICO:-I] HicStart[683]: [ICPU][S0][M0][P1] setfileBuffer(0xfa50000c) is valid. ApplyTune is started.
+[ 3163.327211] [6:     icpu-debug:19201] [ICPU-FW] [3163.313748][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[0]: 468843157
+[ 3163.327213] [6:     icpu-debug:19201] [ICPU-FW] [3163.313762][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[1]: 468843157
+[ 3163.327216] [6:     icpu-debug:19201] [ICPU-FW] [3163.313775][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[2]: 468843157
+[ 3163.327218] [6:     icpu-debug:19201] [ICPU-FW] [3163.313789][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[3]: 468843157
+[ 3163.327221] [6:     icpu-debug:19201] [ICPU-FW] [3163.313802][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[4]: 468843157
+[ 3163.327223] [6:     icpu-debug:19201] [ICPU-FW] [3163.313816][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[5]: 468843157
+[ 3163.327226] [6:     icpu-debug:19201] [ICPU-FW] [3163.313829][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[6]: 468843157
+[ 3163.327228] [6:     icpu-debug:19201] [ICPU-FW] [3163.313843][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[7]: 468843157
+[ 3163.327231] [6:     icpu-debug:19201] [ICPU-FW] [3163.313856][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[8]: 468843157
+[ 3163.327233] [6:     icpu-debug:19201] [ICPU-FW] [3163.313870][0][K][DICO:-I] HicStart[687]: [ICPU][S0][M0][P1] setfileBufferUpdatedTime[9]: 468843157
+[ 3163.327235] [6:     icpu-debug:19201] [ICPU-FW] [3163.318561][0][K][DICO:-I] HicStart[717]: [ICPU][S0][M0][S0] calData from module is loaded
+[ 3163.327238] [6:     icpu-debug:19201] [ICPU-FW] [3163.319247][0][K][DICO:-I] HicStart[781]: [ICPU][S0][M0][P1] PABLO_HIC_START end
+[ 3163.327240] [6:     icpu-debug:19201] [ICPU-FW] [3163.326189][0][K][S0][F000008] :Error!! - [SetFocusMode]
+[ 3163.331260] [1:    kworker/1:2:18939] [@][DVFS] is_set_dvfs_by_path[CSIS(1:533)]
+[ 3163.331354] I[1:DefaultDispatch:27959] [@][0:IMX616_P][HW:CSTAT0][F:8] CSTAT cgras/luma_shading sensor_center(3264 x 2448)
+[ 3163.331369] I[1:DefaultDispatch:27959] [@][0:IMX616_P][HW:CSTAT0][F:8] CSTAT lmeds_bypass(0), lmeds0(816 x 612)
+[ 3163.331377] I[1:DefaultDispatch:27959] [@][0:IMX616_P][HW:CSTAT0][F:8] CSTAT lmeds1(544 x 400)
+[ 3163.331384] I[1:DefaultDispatch:27959] [@][0:IMX616_P][HW:CSTAT0][F:8] CSTAT drcclct_bypass(1), drc_grid(0 x 0)
+[ 3163.331391] I[1:DefaultDispatch:27959] [@][0:IMX616_P][HW:CSTAT0][F:8] CSTAT cdafmw bypass(1), grid(0 x 0)
+[ 3163.331416] I[1:DefaultDispatch:27959] [@][HW][CSTAT] Disable COREX done
+[ 3163.331444] I[1:DefaultDispatch:27959] [@][0:IMX616_P][HW:CSTAT0]init_config: OTF_IN size 3264x2448 lic_mode 0
+[ 3163.331623] I[1:DefaultDispatch:27959] [@][0:IMX616_P][HW:CSTAT0]vvalid(31886+0->31886), cinrow(21886us/0%), vblank(1447->1447), frame(33333): 
+[ 3163.331635] I[1:DefaultDispatch:27959] [@][0:IMX616_P][HW:CSTAT0]is_hw_cstat_s_global_enable: enable(1), fro_en(0)
+[ 3163.331756] I[1:DefaultDispatch:27959] [@][HW][CSTAT] Enable COREX done
+[ 3163.331756] I[3:      swapper/3:    0] [@][0:IMX616_P][HW:CSTAT0][INT1] Ignore ISR before HW config 0x100000 0x0
+[ 3163.331782] I[1:DefaultDispatch:27959] [@][0:IMX616_P][HW:PDP0][NS]CSI(0) --> PDP(0)
+[ 3163.331789] I[1:DefaultDispatch:27959] [@][0:IMX616_P][HW:PDP0][WRN]1147:[F8]iq_set is NOT configured.
+[ 3163.331847] I[1:DefaultDispatch:27959] [@][HW][PDP]pdp_hw_s_corex_init:done
+[ 3163.331857] I[1:DefaultDispatch:27959] [@][HW][PDP]pdp_hw_s_corex_start:done
+[ 3163.331865] I[1:DefaultDispatch:27959] [@][0:IMX616_P][HW:PDP0] disabled as PD mode 5 IMG_VC 0 AF_VC 0 INT1 0x0 INT2 0x0
+[ 3163.331932] [3:          G:SS1:19167] [@][0:IMX616_P][V:S1V0][F8]WDMA sbwc_type: 0 -> 1
+[ 3163.331952] [3:          G:SS1:19167] [@][0:IMX616_P][DVFS] scenario - [FRONT_SINGLE_NORMAL_PHOTO_FHD30]
+[ 3163.331963] [3:          G:SS1:19167] [@][DVFS] static scenario(50)-[front_single_photo_]
+[ 3163.331969] [3:          G:SS1:19167] [@][DVFS] is_set_dvfs_by_path[CSIS(2:444)]
+[ 3163.332795] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][ISC:D] stream on OK ready(scnt: 1, qcnt: 4, init: 1, asyn: 1, skip: 1)
+[ 3163.332836] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][CSI0][D0][WRN]csi_dma_attach:116: DMA is already attached.
+[ 3163.332845] [7:WNC-CameraSenso:19221] [@]is_vendor_select_mipi_by_rf_cell_infos: cell number 1
+[ 3163.332848] [7:WNC-CameraSenso:19221] [@]is_vendor_select_mipi_by_rf_cell_infos: searching rf channel s [3,118,9285]
+[ 3163.332855] [7:WNC-CameraSenso:19221] [@]is_vendor_select_mipi_by_rf_cell_infos: searching result : [0x30076,(9281-9285)]-> 0 : [70], 1 : [0], 2 : [70], 3 : [0], 
+[ 3163.332860] [7:WNC-CameraSenso:19221] [@]is_vendor_select_mipi_by_rf_cell_infos: [Pos:1, mode:2x2BIN_4:3_30FPS] final result: [910], [1], mipi ratings result : 0 : [70], 1 : [0], 2 : [70], 3 : [0], 
+[ 3163.332864] [7:WNC-CameraSenso:19221] [@]is_vendor_update_mipi_info - [pos:1]update mipi rate : [910], [1]
+[ 3163.332871] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][CSI0][D0] fro batch_num (otf:1, dma:1)
+[ 3163.332922] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][CSI0][D0] dma_num(1), potf(0), hw_fcount(0)
+[ 3163.333418] [7:WNC-CameraSenso:19221] [@] settle=0, speed(910Mbps), lane(4)
+[ 3163.333428] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][CSI0][D0][VC0] IN size 3264x2448 format 0x2b
+[ 3163.333432] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][CSI0][D0][VC1] IN size 0x0 format 0x0
+[ 3163.333436] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][CSI0][D0][VC2] IN size 0x0 format 0x0
+[ 3163.333440] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][CSI0][D0][VC3] IN size 0x0 format 0x0
+[ 3163.333444] [7:WNC-CameraSenso:19221] [@]OTF0 -> IMG_LC0
+[ 3163.333449] [7:WNC-CameraSenso:19221] [@]CSI0 -> OTF0 [VC0-3] ON
+[ 3163.333453] [7:WNC-CameraSenso:19221] [@]OTF0 -> WDMA0 ON
+[ 3163.333463] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][CSI0][D0][VC0] DMA CH0 VC0 OUT size 3264x2448 format 0x2b SBWC lossless
+[ 3163.333468] [7:WNC-CameraSenso:19221] [@][WRN]csi_hw_s_config_dma:372:[VC1] invalid data format (00)
+[ 3163.333474] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][CSI0][D0][VC1] DMA CH0 VC1 OUT size 0x0 format 0x0 SBWC lossless
+[ 3163.333478] [7:WNC-CameraSenso:19221] [@][WRN]csi_hw_s_config_dma:372:[VC2] invalid data format (00)
+[ 3163.333482] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][CSI0][D0][VC2] DMA CH0 VC2 OUT size 0x0 format 0x0 SBWC lossless
+[ 3163.333487] [7:WNC-CameraSenso:19221] [@][WRN]csi_hw_s_config_dma:372:[VC3] invalid data format (00)
+[ 3163.333491] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][CSI0][D0][VC3] DMA CH0 VC3 OUT size 0x0 format 0x0 SBWC lossless
+[ 3163.333503] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][DVFS] scenario - [FRONT_SINGLE_NORMAL_PHOTO_FHD30]
+[ 3163.333510] [7:WNC-CameraSenso:19221] [@][DVFS] static scenario(50)-[front_single_photo_FAST_LAUNCH]
+[ 3163.333513] [7:WNC-CameraSenso:19221] [@][DVFS] is_set_dvfs_by_path[CAM(1:533)][ISP(1:533)][INT_CAM(1:533)][MIF(1:2730)][ICPU(0:1200)]
+[ 3163.333527] [7:WNC-CameraSenso:19221] [@][DVFS] [HPG(1, 0),CPU(),THROTT_CTRL(0)]
+[ 3163.333532] [7:WNC-CameraSenso:19221] [@][0:IMX616_P][RSC] LIC taa_sram([0]3264, [1]0, [2]0, [3]0, [sum]3264)
+[ 3163.334083] [7:WNC-CameraSenso:19221] [@][is_sensor_peri_s_stream] join time E
+[ 3163.334089] [7:WNC-CameraSenso:19221] [@][is_sensor_peri_s_stream] join time X
+[ 3163.334091] [7:WNC-CameraSenso:19221] [@][is_sensor_peri_s_stream] mcu join time E
+[ 3163.334094] [7:WNC-CameraSenso:19221] [@][is_sensor_peri_s_stream] mcu join time X
+[ 3163.334097] [7:WNC-CameraSenso:19221] [@]is_vendor_set_mipi_clock: [pos:1]change mipi clock [0] : [910], [1]
+[ 3163.336073] [7:WNC-CameraSenso:19221] [@]sensor_imx616_cis_stream_on
+[ 3163.338436] [7:WNC-CameraSenso:19221] [@][MOD:D:1] sensor_imx616_cis_wait_streamon, sensor_fcount(255), (wait_limit(1) < time_out(250))
+[ 3163.340682] [7:WNC-CameraSenso:19221] [@][MOD:D:1] sensor_imx616_cis_wait_streamon, sensor_fcount(1), (wait_limit(2) < time_out(250))
+[ 3163.342747] [7:WNC-CameraSenso:19221] [@][MOD:D:1] sensor_imx616_cis_wait_streamon wait_stream_on done, sensor_fcount(1), (wait_limit(2) < time_out(250))
+[ 3163.387272] [3:    kworker/3:0:16166] [@][DVFS] is_set_dvfs_by_path[CSIS(3:400)]
+[ 3163.389395] I[0:ArsSensorStream:16252] [@][0:IMX616_P][CSI0][D0][F8] VC0 off 
+[ 3163.389579] [3:          G:SS1:19167] [@]frame count(9), vendor_transientAction(0), remainIntentCount(2)
+[ 3163.440180] [3:          G:SS1:19167] [@]frame count(10), vendor_transientAction(0), remainIntentCount(1)
+[ 3163.443258] [3:    kworker/3:0:16166] [@][DVFS] is_set_dvfs_by_path[CSIS(4:333)]
+[ 3163.490705] [3:          G:SS1:19167] [@][0:IMX616_P][V:SS1][F11] OTF in bcrop[70, 52, 3122, 2342]
+[ 3163.490750] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_FDPIG][F11] WDMA enable: 0 -> 1
+[ 3163.490767] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_FDPIG][F11] WDMA format: 0 -> 4
+[ 3163.490780] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_FDPIG][F11] WDMA bitwidth: 0 -> 32
+[ 3163.490792] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_FDPIG][F11] WDMA incrop[0, 0, 1560, 1170]
+[ 3163.490809] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_DRC][F11] WDMA enable: 0 -> 1
+[ 3163.490821] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_DRC][F11] WDMA format: 0 -> 9
+[ 3163.490832] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_DRC][F11] WDMA bitwidth: 0 -> 8
+[ 3163.490843] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_DRC][F11] WDMA incrop[0, 0, 1024, 256]
+[ 3163.490857] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_DRC][F11] WDMA otcrop[0, 0, 1024, 256]
+[ 3163.490871] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_LMEDS0][F11] WDMA enable: 0 -> 1
+[ 3163.490883] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_LMEDS0][F11] WDMA format: 0 -> 9
+[ 3163.490894] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_LMEDS0][F11] WDMA bitwidth: 0 -> 8
+[ 3163.490905] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_LMEDS0][F11] WDMA incrop[0, 0, 1664, 1248]
+[ 3163.490919] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_LMEDS0][F11] WDMA otcrop[0, 0, 1664, 1248]
+[ 3163.499787] [3:    kworker/3:0:16166] [@][DVFS] is_set_dvfs_by_path[CSIS(5:267)]
+[ 3163.512800] I[2:      swapper/2:    0] [@][0:IMX616_P][V:S1V0][F11] WDMA enable: 0 -> 1
+[ 3163.514024] I[1:      swapper/1:    0] [@][0:IMX616_P][HW:CSTAT0][F:11] CSTAT drcclct_bypass(0), drc_grid(250 x 196)
+[ 3163.541168] I[0:ArsSensorStream:16252] [@][0:IMX616_P][CSI0][D0][F11] VC0 on 
+[ 3163.541823] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_LMEDS1][F12] WDMA enable: 0 -> 1
+[ 3163.542025] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_LMEDS1][F12] WDMA format: 0 -> 9
+[ 3163.542046] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_LMEDS1][F12] WDMA bitwidth: 0 -> 8
+[ 3163.542060] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_LMEDS1][F12] WDMA incrop[0, 0, 1008, 756]
+[ 3163.542075] [3:          G:SS1:19167] [@][0:IMX616_P][V:CSTAT0_LMEDS1][F12] WDMA otcrop[0, 0, 1008, 756]
+[ 3163.555278] [3:    kworker/3:0:16166] [@][DVFS] is_set_dvfs_by_path[CSIS(6:200)]
+[ 3163.590368] [1:android.hardwar: 1345] [SHUB]     shub_batch_ioctl(  48) : cmd = 0x8008fc04, sensor_type = 4
+[ 3163.590410] [1:android.hardwar: 1345] [SHUB]         batch_sensor( 363) : CHANGE RATE gyro_sensor, 4(10, 0)
+[ 3163.590431] [1:android.hardwar: 1345] [SHUB]    comm_to_sensorhub( 127) : cmd 2 type 4 subcmd 0 send_buf_len 8 ts 3208063796788
+[ 3163.590899] [1:android.hardwar: 1345] [SHUB]    comm_to_sensorhub( 127) : cmd 4 type 4 subcmd 25 send_buf_len 0 ts 3208064266281
+[ 3163.591328] [3:   WNC-Monitor1:19122] [@]IS_SYNC 14
+[ 3163.591623] [0:irq/117-119f000:  167] [SHUB]    parsing_meta_data( 588) : what : 1, sensor : 4
+[ 3163.591694] [0:irq/117-119f000:  167] [SHUB] [M] #fc 1
+[ 3163.591694] [0:irq/117-119f000:  167] #fc 0
+[ 3163.591694] [0:irq/117-119f000:  167] ##agr 4 0 0 (-1 -1)
+[ 3163.591694] [0:irq/117-119f000:  167] INIT BDR 4
+[ 3163.591694] [0:irq/117-119f000:  167] skip gyro odr!!
+[ 3163.591694] [0:irq/117-119f000:  167] #c 4,80>8
+[ 3163.593544] [0:         G:BYRP:19190] [@][0:IMX616_P][V:BYRP][F11] RDMA enable: 0 -> 1
+[ 3163.593562] [0:         G:BYRP:19190] [@][0:IMX616_P][V:BYRP][F11]RDMA format: 0 -> 5
+[ 3163.593570] [0:         G:BYRP:19190] [@][0:IMX616_P][V:BYRP][F11]RDMA bitwidth: 0 -> 10
+[ 3163.593590] [0:         G:BYRP:19190] [@][0:IMX616_P][V:BYRP][F11]RDMA sbwc_type: 0 -> 1
+[ 3163.593598] [0:         G:BYRP:19190] [@][0:IMX616_P][V:BYRP][F11]RDMA incrop[70, 52, 3122, 2342]
+[ 3163.593616] [0:         G:BYRP:19190] [@][0:IMX616_P][V:RGBP][F11]OTF incrop[70, 52, 3122, 2342]
+[ 3163.593631] [0:         G:BYRP:19190] [@][0:IMX616_P][V:RGBP][F11]OTF otcrop[0, 0, 1472, 1104]
+[ 3163.593644] [0:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP][F11]OTF incrop[0, 0, 1472, 1104]
+[ 3163.593653] [0:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP][F11]OTF otcrop[0, 0, 1472, 1104]
+[ 3163.593663] [0:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP_YUV][F11] WDMA enable: 0 -> 1
+[ 3163.593672] [0:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP_YUV][F11]WDMA format: 0 -> 2
+[ 3163.593680] [0:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP_YUV][F11]WDMA bitwidth: 0 -> 10
+[ 3163.593688] [0:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP_YUV][F11]WDMA sbwc_type: 0 -> 7
+[ 3163.593695] [0:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP_YUV][F11]WDMA otcrop[0, 0, 1472, 1104]
+[ 3163.593707] [0:         G:BYRP:19190] [@][0:IMX616_P][V:YUVP][F11] OTF incrop[0, 0, 1472, 1104]
+[ 3163.593717] [0:         G:BYRP:19190] [@][0:IMX616_P][V:BYRP][F11]RDMA bitwidth: 0 -> 10
+[ 3163.593724] [0:         G:BYRP:19190] [@][0:IMX616_P][V:BYRP][F11]RDMA format: 0 -> 5
+[ 3163.593732] [0:         G:BYRP:19190] [@][0:IMX616_P][V:YUVP_DRC][F11] RDMA enable: 0 -> 1
+[ 3163.593740] [0:         G:BYRP:19190] [@][0:IMX616_P][V:YUVP_DRC][F11]RDMA incrop[0, 0, 1024, 256]
+[ 3163.593749] [0:         G:BYRP:19190] [@][0:IMX616_P][V:YUVP_CLAHE][F11] RDMA enable: 0 -> 1
+[ 3163.593756] [0:         G:BYRP:19190] [@][0:IMX616_P][V:YUVP_CLAHE][F11]RDMA incrop[0, 0, 2048, 144]
+[ 3163.593765] [0:         G:BYRP:19190] [@][0:IMX616_P][V:YUVP_SVHIST][F11] WDMA enable: 0 -> 1
+[ 3163.593773] [0:         G:BYRP:19190] [@][0:IMX616_P][V:YUVP_SVHIST][F11]WDMA format: 0 -> 9
+[ 3163.593780] [0:         G:BYRP:19190] [@][0:IMX616_P][V:YUVP_SVHIST][F11]WDMA bitwidth: 0 -> 8
+[ 3163.593787] [0:         G:BYRP:19190] [@][0:IMX616_P][V:YUVP_SVHIST][F11][64] WDMA otcrop[0, 0, 2048, 144]
+[ 3163.593800] [0:         G:BYRP:19190] [@][0:IMX616_P][V:BYRP][MCS][F11] OTF enable: 0 -> 1
+[ 3163.593808] [0:         G:BYRP:19190] [@][0:IMX616_P][V:BYRP][MCS][F11] OTF incrop[0, 0, 1472, 1104]
+[ 3163.593819] [0:         G:BYRP:19190] [@][0:IMX616_P][V:MCSC_P0][F11] WDMA enable: 0 -> 3
+[ 3163.593826] [0:         G:BYRP:19190] [@][0:IMX616_P][V:MCSC_P0][F11]WDMA incrop[0, 0, 1472, 1104] otcrop[0, 0, 320, 240]
+[ 3163.593837] [0:         G:BYRP:19190] [@][0:IMX616_P][V:MCSC_P0][F11]WDMA format: 0 -> 3
+[ 3163.593844] [0:         G:BYRP:19190] [@][0:IMX616_P][V:MCSC_P0][F11]WDMA bitwidth: 0 -> 8
+[ 3163.593864] [0:         G:BYRP:19190] [@][DVFS] is_set_dvfs_by_path[CAM(6:200)]->[(3:400)][ISP(6:200)]->[(3:400)][INT_CAM(4:267)]->[(0:666)][MIF(8:1014)]->[(4:2093)][ICPU(1:800)]
+[ 3163.598237] [0:         G:BYRP:19190] [@][DVFS] [HPG(1, 0),CPU(),THROTT_CTRL(0)]
+[ 3163.598488] [0:         G:BYRP:19190] [@][0:IMX616_P][HW:YUVP0][F:11] TNR mode is changed (0 -> 1)
+[ 3163.598622] [0:         G:BYRP:19190] [@][0:IMX616_P][HW:YUVP0]idx 0, clahe_bypass(1), svhist_bypass(0)
+[ 3163.598728] [0:         G:BYRP:19190] [@][0:IMX616_P][HW:MCFP0][F:11] TNR mode is changed (0 -> 1)
+[ 3163.598753] [0:         G:BYRP:19190] [@][0:IMX616_P][HW:MCFP0][F:11] MCFP mixer enable: 0 -> 1
+[ 3163.598759] [0:         G:BYRP:19190] [@][0:IMX616_P][HW:MCFP0][F:11] MCFP geomatch bypass: 0 -> 1
+[ 3163.598766] [0:         G:BYRP:19190] [@][0:IMX616_P][HW:MCFP0][F:11] MCFP img bit: 0 -> 10
+[ 3163.598773] [0:         G:BYRP:19190] [@][0:IMX616_P][HW:MCFP0][F:11] MCFP wgt bit: 0 -> 8
+[ 3163.610606] [1:         G:BYRP:19190] [@][0:IMX616_P][MCFP_PY] pablo_internal_subdev_alloc (size: 2880x2160, bpp: 10, num_batch: 1, num_buffers: 1, total: 15603840)
+[ 3163.612199] [1:         G:BYRP:19190] [@][0:IMX616_P][MCFP_PW] pablo_internal_subdev_alloc (size: 2880x2160, bpp: 8, num_batch: 1, num_buffers: 1, total: 1560960)
+[ 3163.625889] [1:         G:BYRP:19190] [@][0:IMX616_P][MCFP_CY] pablo_internal_subdev_alloc (size: 2880x2160, bpp: 10, num_batch: 1, num_buffers: 1, total: 15603840)
+[ 3163.627589] [1:         G:BYRP:19190] [@][0:IMX616_P][MCFP_CW] pablo_internal_subdev_alloc (size: 2880x2160, bpp: 8, num_batch: 1, num_buffers: 1, total: 1560960)
+[ 3163.627757] [1:         G:BYRP:19190] [@][0:IMX616_P][HW:RGBP0][F:11] TNR mode is changed (0 -> 1)
+[ 3163.631177] [5:          G:LME:19189] [@][0:IMX616_P][V:LME][F12] DMA enable: 0 -> 1
+[ 3163.631192] [5:          G:LME:19189] [@][0:IMX616_P][V:LME_SAD][F12] DMA enable: 0 -> 1
+[ 3163.631197] [5:          G:LME:19189] [@][0:IMX616_P][V:LME_PURE][F12] DMA enable: 0 -> 1
+[ 3163.631207] [5:          G:LME:19189] [@][DVFS] is_set_dvfs_by_path[CAM(6:200)]->[(3:400)][ISP(6:200)]->[(3:400)][INT_CAM(4:267)]->[(0:666)][MIF(8:1014)]->[(4:2093)][ICPU(1:800)]
+[ 3163.631234] [5:          G:LME:19189] [@][DVFS] [HPG(1, 0),CPU(),THROTT_CTRL(0)]
+[ 3163.631267] [5:          G:LME:19189] [@][0:IMX616_P][HW:LME0][F:12] LME in size changed: 0x0  -> 544x400
+[ 3163.631271] [5:          G:LME:19189] [@][0:IMX616_P][HW:LME0][F:12] LME first_frame changed: 0 -> 1
+[ 3163.638360] [2:         G:BYRP:19190] [@][0:IMX616_P][HW:YUVP0]idx 1, clahe_bypass(0), svhist_bypass(1)
+[ 3163.648752] [2:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP_MV][F12] RDMA enable: 0 -> 1
+[ 3163.648788] [2:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP_MV][F12]RDMA format: 0 -> 9
+[ 3163.648800] [2:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP_MV][F12]RDMA bitwidth: 0 -> 8
+[ 3163.648810] [2:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP_MV][F12]RDMA incrop[0, 0, 512, 160]
+[ 3163.648823] [2:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP_MVMIXER][F12] RDMA enable: 0 -> 1
+[ 3163.648833] [2:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP_MVMIXER][F12]RDMA format: 0 -> 9
+[ 3163.648843] [2:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP_MVMIXER][F12]RDMA bitwidth: 0 -> 8
+[ 3163.648853] [2:         G:BYRP:19190] [@][0:IMX616_P][V:MCFP_MVMIXER][F12]RDMA incrop[0, 0, 512, 160]
+[ 3163.649175] [2:         G:BYRP:19190] [@][0:IMX616_P][HW:YUVP0][F:12] TNR mode is changed (1 -> 0)
+[ 3163.649331] [2:         G:BYRP:19190] [@][0:IMX616_P][HW:YUVP0]idx 0, clahe_bypass(1), svhist_bypass(0)
+[ 3163.649475] [2:         G:BYRP:19190] [@][0:IMX616_P][HW:MCFP0][F:12] TNR mode is changed (1 -> 0)
+[ 3163.649512] [2:         G:BYRP:19190] [@][0:IMX616_P][HW:MCFP0][F:12] MCFP geomatch enable: 0 -> 1
+[ 3163.649520] [2:         G:BYRP:19190] [@][0:IMX616_P][HW:MCFP0][F:12] MCFP mode changed: 0 -> 1
+[ 3163.649790] [2:         G:BYRP:19190] [@][0:IMX616_P][HW:RGBP0][F:12] TNR mode is changed (1 -> 0)
+[ 3163.660245] [3:         G:BYRP:19190] [@][0:IMX616_P][HW:YUVP0]idx 1, clahe_bypass(0), svhist_bypass(1)
+[ 3163.681860] [5:          G:LME:19189] [@][0:IMX616_P][V:LME_PREV][F13] DMA enable: 0 -> 1
+[ 3163.695788] [3:         G:BYRP:19190] [@][0:IMX616_P][HW:MCFP0][F:13] MCFP mode changed: 1 -> 2
+[ 3163.695810] [3:         G:BYRP:19190] [@][0:IMX616_P][HW:MCFP0][F:13] MCFP geomatch bypass: 1 -> 0
+[ 3163.706883] [0:irq/117-119f000:  167] [SHUB] [M] #->Lux:11,m:1,b:54,ch0:1822.92,ch1:188.46,lc0min:1822.92,lc1min:151.91,sc0del:448.25,sc1del:36.55,ac(thd:13,cnt:0,amp:0.00,lux:13),m1lux:11
+[ 3163.750207] [0:       wificond: 1540] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 3163.752116] [0:WNC-CameraThrea:19123] [@][0:IMX616_P][V02]closing hint(0)
+[ 3163.754205] [0:WNC-CameraThrea:19123] [@][0:IMX616_P] Sensor Stream Off : (cnt:0, noblk:0, standby:0)
+[ 3163.754605] [0:WNC-CameraThrea:19123] [@]sensor_imx616_cis_stream_off done frame_count(8)
+[ 3163.779175] [1:WNC-CameraThrea:19123] [@][is_sensor_peri_s_stream] join time E
+[ 3163.779206] [1:WNC-CameraThrea:19123] [@][is_sensor_peri_s_stream] join time X
+[ 3163.779223] [1:WNC-CameraThrea:19123] [@][0:IMX616_P][ISC:D] stream off ready
+[ 3163.779238] [1:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:PDP0]is_hw_pdp_sensor_stop
+[ 3163.779252] [1:WNC-CameraThrea:19123] [@][HW:CSI0]
+[ 3163.779261] [1:WNC-CameraThrea:19123] [@][0][F:15] shot[    0.000000], fs[c2][ 3163.743502], fe[c1][ 3163.775637], dma[c0][    0.000000]
+[ 3163.779279] [1:WNC-CameraThrea:19123] [@][1][F:13] shot[    0.000000], fs[c0][ 3163.642330], fe[c1][ 3163.674440], dma[c0][    0.000000]
+[ 3163.779295] [1:WNC-CameraThrea:19123] [@][2][F:14] shot[    0.000000], fs[c3][ 3163.692911], fe[c0][ 3163.725036], dma[c0][    0.000000]
+[ 3163.779310] [1:WNC-CameraThrea:19123] [@][HW:PDP0]fs(15), cl(7), fe(15), dma(7)
+[ 3163.779321] [1:WNC-CameraThrea:19123] [@][HW][0][F:15] shot[ 3163.715063], fs[c1][ 3163.743502], fe[c1][ 3163.743502], dma[c0][    0.000000] (0) 
+[ 3163.779339] [1:WNC-CameraThrea:19123] [@][HW][1][F:16] shot[ 3163.765659], fs[c1][ 3163.642329], fe[c1][ 3163.642329], dma[c0][    0.000000] (0) 
+[ 3163.779356] [1:WNC-CameraThrea:19123] [@][HW][2][F:14] shot[ 3163.664460], fs[c2][ 3163.692911], fe[c2][ 3163.692911], dma[c0][    0.000000] (0) 
+[ 3163.779374] [1:WNC-CameraThrea:19123] [@][HW:CSTAT0]fs(15), cl(15), fe(15), dma(7)
+[ 3163.779384] [1:WNC-CameraThrea:19123] [@][HW][0][F:15] shot[ 3163.715062], fs[c3][ 3163.743575], fe[c2][ 3163.776522], dma[c0][    0.000000] (0) 
+[ 3163.779401] [1:WNC-CameraThrea:19123] [@][HW][1][F:16] shot[ 3163.765658], fs[c3][ 3163.642395], fe[c1][ 3163.675296], dma[c0][    0.000000] (0) 
+[ 3163.779418] [1:WNC-CameraThrea:19123] [@][HW][2][F:14] shot[ 3163.664460], fs[c1][ 3163.692981], fe[c3][ 3163.725898], dma[c0][    0.000000] (0) 
+[ 3163.779434] [1:WNC-CameraThrea:19123] [@][HW][EXT0][F:15] fs[c3][ 3163.743501], fe[c1][ 3163.775657]
+[ 3163.779451] [1:WNC-CameraThrea:19123] [@][HW:LME0]fs(14), cl(13), fe(14), dma(13)
+[ 3163.779462] [1:WNC-CameraThrea:19123] [@][HW][0][F:12] shot[ 3163.631247], fs[c1][ 3163.631325], fe[c0][ 3163.631823], dma[c0][    0.000000] (0) 
+[ 3163.779479] [1:WNC-CameraThrea:19123] [@][HW][1][F:13] shot[ 3163.681896], fs[c3][ 3163.681985], fe[c1][ 3163.682686], dma[c0][    0.000000] (0) 
+[ 3163.779496] [1:WNC-CameraThrea:19123] [@][HW][2][F:14] shot[ 3163.730746], fs[c0][ 3163.730819], fe[c2][ 3163.731340], dma[c0][    0.000000] (0) 
+[ 3163.779514] [1:WNC-CameraThrea:19123] [@][HW:YUVP0]fs(14), cl(13), fe(14), dma(13)
+[ 3163.779525] [1:WNC-CameraThrea:19123] [@][HW][0][F:12] shot[ 3163.660226], fs[c1][ 3163.660810], fe[c1][ 3163.670383], dma[c0][    0.000000] (0) 
+[ 3163.779542] [1:WNC-CameraThrea:19123] [@][HW][1][F:13] shot[ 3163.695510], fs[c1][ 3163.696270], fe[c2][ 3163.705849], dma[c0][    0.000000] (0) 
+[ 3163.779559] [1:WNC-CameraThrea:19123] [@][HW][2][F:14] shot[ 3163.746558], fs[c1][ 3163.747599], fe[c3][ 3163.757175], dma[c0][    0.000000] (0) 
+[ 3163.779577] [1:WNC-CameraThrea:19123] [@][HW:MCS0]fs(14), cl(13), fe(14), dma(13)
+[ 3163.779588] [1:WNC-CameraThrea:19123] [@][HW][0][F:12] shot[ 3163.660008], fs[c1][ 3163.660920], fe[c1][ 3163.670394], dma[c0][    0.000000] (0) 
+[ 3163.779605] [1:WNC-CameraThrea:19123] [@][HW][1][F:13] shot[ 3163.695318], fs[c1][ 3163.696382], fe[c0][ 3163.705859], dma[c0][    0.000000] (0) 
+[ 3163.779622] [1:WNC-CameraThrea:19123] [@][HW][2][F:14] shot[ 3163.746298], fs[c1][ 3163.747707], fe[c1][ 3163.757184], dma[c0][    0.000000] (0) 
+[ 3163.779640] [1:WNC-CameraThrea:19123] [@][HW:BYRP0]fs(14), cl(13), fe(14), dma(13)
+[ 3163.779651] [1:WNC-CameraThrea:19123] [@][HW][0][F:12] shot[ 3163.660608], fs[c1][ 3163.660709], fe[c1][ 3163.670324], dma[c0][    0.000000] (0) 
+[ 3163.779667] [1:WNC-CameraThrea:19123] [@][HW][1][F:13] shot[ 3163.696034], fs[c1][ 3163.696168], fe[c3][ 3163.705795], dma[c0][    0.000000] (0) 
+[ 3163.779684] [1:WNC-CameraThrea:19123] [@][HW][2][F:14] shot[ 3163.747318], fs[c0][ 3163.747501], fe[c0][ 3163.757117], dma[c0][    0.000000] (0) 
+[ 3163.779702] [1:WNC-CameraThrea:19123] [@][HW:RGBP0]fs(14), cl(13), fe(14), dma(13)
+[ 3163.779713] [1:WNC-CameraThrea:19123] [@][HW][0][F:12] shot[ 3163.660525], fs[c1][ 3163.660743], fe[c0][ 3163.670341], dma[c0][    0.000000] (0) 
+[ 3163.779730] [1:WNC-CameraThrea:19123] [@][HW][1][F:13] shot[ 3163.695949], fs[c1][ 3163.696204], fe[c0][ 3163.705806], dma[c0][    0.000000] (0) 
+[ 3163.779747] [1:WNC-CameraThrea:19123] [@][HW][2][F:14] shot[ 3163.747210], fs[c0][ 3163.747527], fe[c2][ 3163.757127], dma[c0][    0.000000] (0) 
+[ 3163.779765] [1:WNC-CameraThrea:19123] [@][HW:MCFP0]fs(14), cl(13), fe(14), dma(13)
+[ 3163.779775] [1:WNC-CameraThrea:19123] [@][HW][0][F:12] shot[ 3163.660371], fs[c1][ 3163.660768], fe[c1][ 3163.670348], dma[c0][    0.000000] (0) 
+[ 3163.779792] [1:WNC-CameraThrea:19123] [@][HW][1][F:13] shot[ 3163.695768], fs[c1][ 3163.696228], fe[c3][ 3163.705808], dma[c0][    0.000000] (0) 
+[ 3163.779809] [1:WNC-CameraThrea:19123] [@][HW][2][F:14] shot[ 3163.746915], fs[c0][ 3163.747551], fe[c1][ 3163.757139], dma[c0][    0.000000] (0) 
+[ 3163.779827] [1:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:PDP0]hw_sensor_stop: done[P:0x8854482]
+[ 3163.779843] [1:WNC-CameraThrea:19123] [@][0:IMX616_P][RSC] LIC taa_sram([0]0, [1]0, [2]0, [3]0, [sum]0)
+[ 3163.779864] [1:WNC-CameraThrea:19123] [@][DVFS] static scenario(0)-[default_]
+[ 3163.779876] [1:WNC-CameraThrea:19123] [@][DVFS] is_set_dvfs_by_path[CSIS(1:533)]
+[ 3163.780659] [1:WNC-CameraThrea:19123] [@]OTF0 -> WDMA0 OFF
+[ 3163.780697] [1:WNC-CameraThrea:19123] [@]CSI0 -> OTF0 [VC0-3] OFF
+[ 3163.780766] [1:WNC-CameraThrea:19123] [@]is_camif_wdma_put: ch(mod0, dma0)
+[ 3163.780783] [1:WNC-CameraThrea:19123] [@][0:IMX616_P][CSI0][D0] stream off done
+[ 3163.780839] [1:WNC-CameraThrea:19123] [@][0:IMX616_P][FRT:D] is_sensor_front_stop():0
+[ 3163.781430] [1:WNC-CameraThrea:19123] [@][0:IMX616_P][V02][WRN]is_vidioc_streamoff:536:streamoff: queued buffer is not empty(R3, P1, C0)
+[ 3163.781481] [1:WNC-CameraThrea:19123] [@][0:IMX616_P][WRN]wait_req_frame_before_stop:1405: front is stopped, forcely trigger(pc 15)
+[ 3163.781547] [1:WNC-CameraThrea:19123] [@][0:IMX616_P][G:SS1][WRN]wait_req_frame_before_stop:1427: 3 reqs waiting1...(pc 15) smp_resource(1)
+[ 3163.781593] [2:          G:SS1:19167] [@][0:IMX616_P][G:SS1][WRN]is_group_shot:2268: cancel by fstop3
+[ 3163.781652] [2:          G:SS1:19167] [@][0:IMX616_P][G:SS1][F0][ERR] CANCEL(i9)(R2, P1, C1)
+[ 3163.781684] [2:          G:SS1:19167] [@][0:IMX616_P][G:SS1][WRN]is_group_shot:2161: cancel by fstop1
+[ 3163.781709] [2:          G:SS1:19167] [@][0:IMX616_P][G:SS1][F0][ERR] CANCEL(i10)(R1, P1, C2)
+[ 3163.781729] [2:          G:SS1:19167] [@][0:IMX616_P][G:SS1][WRN]is_group_shot:2161: cancel by fstop1
+[ 3163.781752] [2:          G:SS1:19167] [@][0:IMX616_P][G:SS1][F0][ERR] CANCEL(i11)(R0, P1, C3)
+[ 3163.782782] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][G:SS1]is_itf_process_off_wrap: fstop 1
+[ 3163.782821] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:CSTAT0]is_hw_cstat_disable: Vvalid(0)
+[ 3163.782837] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:CSTAT0]is_hw_cstat_s_global_enable: enable(0), fro_en(0)
+[ 3163.782857] [3:WNC-CameraThrea:19123] [@][HW][CSTAT] Disable COREX done
+[ 3163.782877] [3:WNC-CameraThrea:19123] [@][ADT][CFI0][F0] flush_buf (FREE5 PROCESS0)
+[ 3163.782888] [3:WNC-CameraThrea:19123] [@][ADT][CSI0][F0] flush_buf (FREE4 PROCESS1)
+[ 3163.782900] [3:WNC-CameraThrea:19123] [@][ADT][CSI0][F0]drop process frame[F0]
+[ 3163.782919] [3:WNC-CameraThrea:19123] [@][ADT][AF0][F0] flush_buf (FREE1 PROCESS0)
+[ 3163.782927] [3:WNC-CameraThrea:19123] [@][ADT][PRE0][F0] flush_buf (FREE1 PROCESS1)
+[ 3163.782939] [3:WNC-CameraThrea:19123] [@][ADT][PRE0][F0]drop process frame[F16]
+[ 3163.782956] [3:WNC-CameraThrea:19123] [@][ADT][AE0][F0] flush_buf (FREE1 PROCESS1)
+[ 3163.782963] [3:WNC-CameraThrea:19123] [@][ADT][AE0][F0]drop process frame[F16]
+[ 3163.782981] [3:WNC-CameraThrea:19123] [@][ADT][AWB0][F0] flush_buf (FREE1 PROCESS1)
+[ 3163.782987] [3:WNC-CameraThrea:19123] [@][ADT][AWB0][F0]drop process frame[F16]
+[ 3163.783005] [3:WNC-CameraThrea:19123] [@][ADT][HST0][F0] flush_buf (FREE1 PROCESS1)
+[ 3163.783012] [3:WNC-CameraThrea:19123] [@][ADT][HST0][F0]drop process frame[F16]
+[ 3163.783031] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:CSTAT0]del timer
+[ 3163.783043] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:CSTAT0]frame manager queued count (Wait_Done: 0)(Configure: 1)(Request: 0)
+[ 3163.783062] [3:WNC-CameraThrea:19123] [@][HW]frame info: Configure(queued count: 1) [F:16][T:2][C:0x2]
+[ 3163.783247] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:CSTAT0]SHOT_NDONE [E15][F:16]
+[ 3163.783280] [3:WNC-CameraThrea:19123] [@][HW][WRN]1356:flushed a frame in Free, queued count: 0 
+[ 3163.783304] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:PDP0]disable: Vvalid(0)
+[ 3163.783325] [3:WNC-CameraThrea:19123] [@][HW][PDP]pdp_hw_s_corex_init:disable COREX done
+[ 3163.783321] [0:  kworker/u17:0:16235] [@][0:IMX616_P][G:SS1][F16][ERR] NDONE(8, E15)
+[ 3163.783345] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:PDP0]del timer
+[ 3163.783367] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:PDP0]frame manager queued count (Wait_Done: 0)(Configure: 0)(Request: 0)
+[ 3163.783390] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][G:SS1] sensor fcount: 16, fcount: 7
+[ 3163.784493] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][BAK:D] is_sensor_back_stop():0
+[ 3163.786301] [1:WNC-SensorHWPro:19220] [@][0:IMX616_P][V02][ERR]pablo_video_dqbuf:146:queue(0x0) is not streaming
+[ 3163.786343] [1:WNC-SensorHWPro:19220] [@][0:IMX616_P][ERR]is_vidioc_dqbuf:461:failure in dqbuf video op: -22
+[ 3163.786771] [1:WNC-SensorHWPro:19220] [@][0:IMX616_P][V02][ERR]pablo_video_dqbuf:146:queue(0x0) is not streaming
+[ 3163.786808] [1:WNC-SensorHWPro:19220] [@][0:IMX616_P][ERR]is_vidioc_dqbuf:461:failure in dqbuf video op: -22
+[ 3163.787192] [1:WNC-SensorHWPro:19220] [@][0:IMX616_P][V02][ERR]pablo_video_dqbuf:146:queue(0x0) is not streaming
+[ 3163.787228] [1:WNC-SensorHWPro:19220] [@][0:IMX616_P][ERR]is_vidioc_dqbuf:461:failure in dqbuf video op: -22
+[ 3163.787679] [1:WNC-SensorHWPro:19220] [@][0:IMX616_P][V02][ERR]pablo_video_dqbuf:146:queue(0x0) is not streaming
+[ 3163.787710] [1:WNC-SensorHWPro:19220] [@][0:IMX616_P][ERR]is_vidioc_dqbuf:461:failure in dqbuf video op: -22
+[ 3163.797979] [1:android.hardwar: 1345] [SHUB]     shub_batch_ioctl(  48) : cmd = 0x8008fc04, sensor_type = 4
+[ 3163.798021] [1:android.hardwar: 1345] [SHUB]         batch_sensor( 363) : CHANGE RATE gyro_sensor, 4(100, 0)
+[ 3163.798044] [1:android.hardwar: 1345] [SHUB]    comm_to_sensorhub( 127) : cmd 2 type 4 subcmd 0 send_buf_len 8 ts 3208271409015
+[ 3163.799330] [1:     icpu-debug:19201] [ICPU-FW] [3163.783492][0][K][DICO:-I] HicStop[794]: [ICPU][S0][M0][P1] PABLO_HIC_STOP start. aebSuspend : 0
+[ 3163.799363] [1:     icpu-debug:19201] [ICPU-FW] [3163.783961][0][K][DICO:-I] HicStop[814]: [ICPU][S0][M0][P1] PABLO_HIC_STOP end
+[ 3163.799655] [2:WNC-CameraThrea:19123] [@][0:IMX616_P][G:LME]is_itf_process_off_wrap: fstop 0
+[ 3163.799695] [2:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:LME0]lme_disable: Vvalid(0)
+[ 3163.799711] [2:WNC-CameraThrea:19123] [@][0:IMX616_P][G:LME]is_ischain_group_stop, group->scount: 3 (0)
+[ 3163.802200] [0:irq/117-119f000:  167] [SHUB] [M] #fc 1
+[ 3163.802200] [0:irq/117-119f000:  167] #fc 0
+[ 3163.802200] [0:irq/117-119f000:  167] ##agr 4 0 0 (-1 -1)
+[ 3163.802200] [0:irq/117-119f000:  167] INIT BDR 4
+[ 3163.802200] [0:irq/117-119f000:  167] skip gyro odr!!
+[ 3163.802200] [0:irq/117-119f000:  167] #c 4,8>80
+[ 3163.802502] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][G:BYRP]is_itf_process_off_wrap: fstop 0
+[ 3163.802537] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:MCS0]mcsc_disable: Vvalid(0)
+[ 3163.802549] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:MCS0]hw_mcsc_clear_interrupt
+[ 3163.802568] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:MCS0][OUT:0]hw_mcsc_disable: clear_wdma_addr
+[ 3163.802592] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:MCS0][OUT:1]hw_mcsc_disable: clear_wdma_addr
+[ 3163.802612] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:MCS0][OUT:2]hw_mcsc_disable: clear_wdma_addr
+[ 3163.802628] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:MCS0]mcsc_disable: done
+[ 3163.802640] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:YUVP0]yuvp_disable: Vvalid(0)
+[ 3163.802654] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:MCFP0]mcfp_disable: Vvalid(0)
+[ 3163.805352] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][MCFP_PY] pablo_internal_subdev_free (size: 2880x2160, bpp: 10, num_batch: 1, num_buffers: 1)
+[ 3163.805677] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][MCFP_PW] pablo_internal_subdev_free (size: 2880x2160, bpp: 8, num_batch: 1, num_buffers: 1)
+[ 3163.808200] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][MCFP_CY] pablo_internal_subdev_free (size: 2880x2160, bpp: 10, num_batch: 1, num_buffers: 1)
+[ 3163.808488] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][MCFP_CW] pablo_internal_subdev_free (size: 2880x2160, bpp: 8, num_batch: 1, num_buffers: 1)
+[ 3163.808513] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:RGBP0]rgbp_disable: Vvalid(0)
+[ 3163.808526] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][HW:BYRP0]byrp_disable: Vvalid(0)
+[ 3163.808544] [3:WNC-CameraThrea:19123] [@][0:IMX616_P][G:BYRP]is_ischain_group_stop, group->scount: 6 (0)
+[ 3163.815059] [5:WNC-ScenarioAsy:19132] [@][RSC] Cluster BIG minfreq : 0MHz  maxfreq : 0MHz
+[ 3163.815119] [5:WNC-ScenarioAsy:19132] [@][RSC] Cluster MID minfreq : 0MHz  maxfreq : 0MHz
+[ 3163.815131] [5:WNC-ScenarioAsy:19132] [@][RSC] Cluster LIT minfreq : 0MHz  maxfreq : 0MHz
+[ 3163.847314] [2:android.hardwar: 1345] [SHUB] REMOVE sensor : gyro_sensor, type 4
+[ 3163.847359] [2:android.hardwar: 1345] [SHUB]    comm_to_sensorhub( 127) : cmd 1 type 4 subcmd 0 send_buf_len 4 ts 3208320724484
+[ 3163.848786] [2:android.hardwar: 1345] [SHUB]     shub_batch_ioctl(  48) : cmd = 0x8008fc1b, sensor_type = 27
+[ 3163.850348] [0:irq/117-119f000:  167] [SHUB] [M] #fc 1
+[ 3163.850348] [0:irq/117-119f000:  167] ##agr 4 0 0 (-1 -1)
+[ 3163.850348] [0:irq/117-119f000:  167] INIT BDR 4
+[ 3163.850348] [0:irq/117-119f000:  167] skip gyro odr!!
+[ 3163.850348] [0:irq/117-119f000:  167] #r 4,2,0
+[ 3163.884826] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:CSTAT0][WRN]is_group_stop:1568:already group stop
+[ 3163.884849] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:CSTAT0]is_ischain_group_stop, group->scount: 0 (0)
+[ 3163.885079] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][V:CSTAT0]is_video_close(open count: 7, ref. cont: 0): 0
+[ 3163.885137] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:PDP0][WRN]is_group_stop:1568:already group stop
+[ 3163.885145] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:PDP0]is_ischain_group_stop, group->scount: 0 (0)
+[ 3163.885235] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][V:PDP0]is_video_close(open count: 6, ref. cont: 0): 0
+[ 3163.885270] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][WRN]is_sensor_front_stop:3573:already front stop
+[ 3163.885278] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][FRT:D] is_sensor_front_stop():0
+[ 3163.885283] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][WRN]is_sensor_back_stop:3312:already back stop
+[ 3163.885287] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][BAK:D] is_sensor_back_stop():0
+[ 3163.885502] [5:WNC-DeviceNodeG:19165] [MOD:IMX616] sensor_module_deinit
+[ 3163.885522] [5:WNC-DeviceNodeG:19165] [@][CSI DMA TOP] csi_hw_dma_common_reset: 0
+[ 3163.885529] [5:WNC-DeviceNodeG:19165] [@][0:IMX616][P1:S0:GS1]: pin_ctrl start
+[ 3163.885532] [5:WNC-DeviceNodeG:19165] [@][0:IMX616][IMX616] pin_ctrl(sen_rst low, val(0), delay(1000), act(1), pin(65))
+[ 3163.886562] [5:WNC-DeviceNodeG:19165] [@][0:IMX616][IMX616] pin_ctrl(off_i2c, val(0), delay(0), act(6), pin(-1))
+[ 3163.886566] [5:WNC-DeviceNodeG:19165] [@]is_ixc_pin_control[109] cis ixc config(0), position(1), scenario(0)
+[ 3163.886599] [5:WNC-DeviceNodeG:19165] [@][0:IMX616] shared rsc (act(7), pin(-1), val(0), nm(MCLK), active(cur: 0, target: 0))
+[ 3163.886603] [5:WNC-DeviceNodeG:19165] [@][0:IMX616][IMX616] pin_ctrl(MCLK, val(0), delay(0), act(7), pin(-1))
+[ 3163.886622] [5:WNC-DeviceNodeG:19165] [@][0:IMX616][IMX616] pin_ctrl(pin, val(0), delay(0), act(4), pin(0))
+[ 3163.886627] [5:WNC-DeviceNodeG:19165] [@][0:IMX616][IMX616] pin_ctrl(pin, val(1), delay(0), act(4), pin(0))
+[ 3163.886632] [5:WNC-DeviceNodeG:19165] [@][0:IMX616][IMX616] pin_ctrl(pin, val(0), delay(0), act(4), pin(0))
+[ 3163.886635] [5:WNC-DeviceNodeG:19165] [@][0:IMX616][IMX616] pin_ctrl(VDDD_FRONT_1P05, val(0), delay(1000), act(5), pin(-1))
+[ 3163.889432] [2:WNC-DeviceNodeG:19165] [@][0:IMX616] shared rsc (act(5), pin(-1), val(0), nm(VDDA_COMMON_2P8_V), active(cur: 0, target: 0))
+[ 3163.889460] [2:WNC-DeviceNodeG:19165] [@][0:IMX616][IMX616] pin_ctrl(VDDA_COMMON_2P8_V, val(0), delay(2000), act(5), pin(-1))
+[ 3163.894578] [0:WNC-DeviceNodeG:19165] [@][0:IMX616] shared rsc (act(5), pin(-1), val(0), nm(VDDIO_COMMON_1P8), active(cur: 0, target: 0))
+[ 3163.894613] [0:WNC-DeviceNodeG:19165] [@][0:IMX616][IMX616] pin_ctrl(VDDIO_COMMON_1P8, val(0), delay(1000), act(5), pin(-1))
+[ 3163.898600] [2:WNC-DeviceNodeG:19165] [@][0:IMX616][P1:S0:GS1]: pin_ctrl end
+[ 3163.898656] [2:WNC-DeviceNodeG:19165] [@][0:IMX616_P][SS1:D] is_sensor_runtime_suspend():0
+[ 3163.898676] [2:WNC-DeviceNodeG:19165] [@][RSC] rsctype: 1, rsccount: device[0], core[1]
+[ 3163.898684] [2:WNC-DeviceNodeG:19165] [@][0:IMX616_P][SS1:D] is_sensor_close():0
+[ 3163.898920] [2:WNC-DeviceNodeG:19165] [@][0:IMX616_P][V:SS1]is_video_close(ref. cont: 0): 0
+[ 3163.899131] [2:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:LME][WRN]is_group_stop:1568:already group stop
+[ 3163.899158] [2:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:LME]is_ischain_group_stop, group->scount: 3 (0)
+[ 3163.899700] [4:WNC-DeviceNodeG:19165] [@][0:IMX616_P][V:LME]is_video_close(open count: 5, ref. cont: 0): 0
+[ 3163.900061] [4:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:MCS][WRN]is_group_stop:1568:already group stop
+[ 3163.900077] [4:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:MCS]is_ischain_group_stop, group->scount: 0 (0)
+[ 3163.900184] [4:WNC-DeviceNodeG:19165] [@][0:IMX616_P][V:MCSC]is_video_close(open count: 4, ref. cont: 0): 0
+[ 3163.900252] [4:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:YUVP][WRN]is_group_stop:1568:already group stop
+[ 3163.900264] [4:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:YUVP]is_ischain_group_stop, group->scount: 0 (0)
+[ 3163.900431] [4:WNC-DeviceNodeG:19165] [@][0:IMX616_P][V:YUVP]is_video_close(open count: 3, ref. cont: 0): 0
+[ 3163.900524] [4:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:MCFP][WRN]is_group_stop:1568:already group stop
+[ 3163.900541] [4:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:MCFP]is_ischain_group_stop, group->scount: 0 (0)
+[ 3163.900756] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][V:MCFP]is_video_close(open count: 2, ref. cont: 0): 0
+[ 3163.900864] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:RGBP][WRN]is_group_stop:1568:already group stop
+[ 3163.900889] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:RGBP]is_ischain_group_stop, group->scount: 0 (0)
+[ 3163.901058] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][V:RGBP]is_video_close(open count: 1, ref. cont: 0): 0
+[ 3163.901164] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:BYRP][WRN]is_group_stop:1568:already group stop
+[ 3163.901179] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][G:BYRP]is_ischain_group_stop, group->scount: 6 (0)
+[ 3163.901188] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW]delete_setfile: hw_map (0x8854482)
+[ 3163.901545] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][PDST] pablo_internal_subdev_free (size: 320x299, bpp: 8, num_batch: 1, num_buffers: 8)
+[ 3163.901752] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][LME_MBMV0] pablo_internal_subdev_free (size: 104x78, bpp: 16, num_batch: 1, num_buffers: 1)
+[ 3163.901831] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][LME_MBMV1] pablo_internal_subdev_free (size: 104x78, bpp: 16, num_batch: 1, num_buffers: 1)
+[ 3163.901877] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:PDP0]close. rsccnt 1
+[ 3163.901886] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:PDP0]frame manager queued count (Wait_Done: 0)(Configure: 0)(Request: 0)
+[ 3163.901896] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:PDP0][ERR]is_hw_pdp_close:1427:flush remaining notifiers...
+[ 3163.901989] [5:WNC-DeviceNodeG:19165] [@][HW][PDP] SW reset
+[ 3163.901996] [5:WNC-DeviceNodeG:19165] [@][HW][PDP] idle status before disable (idle 1 int1 0x3CF8100)
+[ 3163.902005] [5:WNC-DeviceNodeG:19165] [@][HW][PDP]pdp_hw_s_corex_init:disable COREX done
+[ 3163.902012] [5:WNC-DeviceNodeG:19165] [@][HW][PDP] idle status after disable (idle 1 int1 0x3CF8100)
+[ 3163.902018] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:PDP0]final finished pdp ch0
+[ 3163.902023] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:PDP0] is unregistered
+[ 3163.902029] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:CSTAT0]close. rsccnt 1
+[ 3163.902035] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:CSTAT0]frame manager queued count (Wait_Done: 0)(Configure: 0)(Request: 0)
+[ 3163.902229] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][CFI] pablo_internal_subdev_free (size: 43332x1, bpp: 8, num_batch: 1, num_buffers: 5)
+[ 3163.902364] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][CSI] pablo_internal_subdev_free (size: 1056x1, bpp: 8, num_batch: 1, num_buffers: 5)
+[ 3163.902419] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][AF] pablo_internal_subdev_free (size: 211x1, bpp: 32, num_batch: 1, num_buffers: 1)
+[ 3163.902540] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][PRE] pablo_internal_subdev_free (size: 98304x1, bpp: 8, num_batch: 1, num_buffers: 2)
+[ 3163.902689] [4:WNC-DeviceNodeG:19165] [@][0:IMX616_P][AE] pablo_internal_subdev_free (size: 65536x1, bpp: 8, num_batch: 1, num_buffers: 2)
+[ 3163.902912] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][AWB] pablo_internal_subdev_free (size: 65536x1, bpp: 8, num_batch: 1, num_buffers: 2)
+[ 3163.903047] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HST] pablo_internal_subdev_free (size: 5120x1, bpp: 8, num_batch: 1, num_buffers: 2)
+[ 3163.903234] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][AFM] pablo_internal_subdev_free (size: 13680x1, bpp: 8, num_batch: 1, num_buffers: 2)
+[ 3163.903413] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:CSTAT0]reset
+[ 3163.903425] [5:WNC-DeviceNodeG:19165] [@][HW][CSTAT] SW reset
+[ 3163.903433] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:LME0]close. rsccnt 1
+[ 3163.903440] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:LME0]frame manager queued count (Wait_Done: 0)(Configure: 0)(Request: 0)
+[ 3163.903459] [5:WNC-DeviceNodeG:19165] [@][HW][LME] idle status before disable (idle:1, int1:0x0)
+[ 3163.903466] [5:WNC-DeviceNodeG:19165] [@][HW][LME] idle status after disable (idle:1, int1:0x0)
+[ 3163.903472] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:LME0]final finished lme
+[ 3163.903616] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:YUVP0]close. rsccnt 1
+[ 3163.903623] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:YUVP0]frame manager queued count (Wait_Done: 0)(Configure: 0)(Request: 0)
+[ 3163.903633] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:YUVP0]reset
+[ 3163.903647] [5:WNC-DeviceNodeG:19165] [@][HW][YUVP] idle status before disable (idle:1, int1:0x0)
+[ 3163.903655] [5:WNC-DeviceNodeG:19165] [@][HW][YUVP] idle status after disable (idle:1, int1:0x0)
+[ 3163.903660] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:YUVP0]final finished yuvp
+[ 3163.903796] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:MCS0]close. rsccnt 1
+[ 3163.903803] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:MCS0]frame manager queued count (Wait_Done: 0)(Configure: 0)(Request: 0)
+[ 3163.903813] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:MCS0]hw_mcsc_reset: out_en[0x7]
+[ 3163.903829] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:MCS0][OUT:0]set output clear
+[ 3163.903839] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:MCS0][OUT:1]set output clear
+[ 3163.903846] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:MCS0][OUT:2]set output clear
+[ 3163.903972] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:BYRP0]close. rsccnt 1
+[ 3163.903980] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:BYRP0]frame manager queued count (Wait_Done: 0)(Configure: 0)(Request: 0)
+[ 3163.903988] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:BYRP0]reset
+[ 3163.903999] [5:WNC-DeviceNodeG:19165] [@][HW][BYRP] idle status before disable (idle: 1, int0: 0x0, int1: 0x0)
+[ 3163.904006] [5:WNC-DeviceNodeG:19165] [@][HW][BYRP] idle status after disable (idle: 1, int0: 0x0, int1: 0x0)
+[ 3163.904012] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:BYRP0]final finished byrp
+[ 3163.904124] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:RGBP0]close. rsccnt 1
+[ 3163.904131] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:RGBP0]frame manager queued count (Wait_Done: 0)(Configure: 0)(Request: 0)
+[ 3163.904140] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:RGBP0]reset
+[ 3163.904150] [5:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:RGBP0]final finished rgbp
+[ 3163.904277] [6:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:MCFP0]close. rsccnt 1
+[ 3163.904299] [6:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:MCFP0]frame manager queued count (Wait_Done: 0)(Configure: 0)(Request: 0)
+[ 3163.904330] [6:WNC-DeviceNodeG:19165] [@][MCPF]mcfp_hw_s_reset done.
+[ 3163.904343] [6:WNC-DeviceNodeG:19165] [@][MCPF]idle status before disable (idle:1, int:0x0, 0x0)
+[ 3163.904356] [6:WNC-DeviceNodeG:19165] [@][MCPF]idle status after disable (idle:1, int:0x0, 0x0)
+[ 3163.904366] [6:WNC-DeviceNodeG:19165] [@][0:IMX616_P][HW:MCFP0]final finished mcfp
+[ 3163.904572] [6:WNC-DeviceNodeG:19165] [@]is_itf_close_wrap: done: hw_map[RSC:0]
+[ 3163.907309] [4:           ESAR: 1663] cpif: LNK-TX(15): f8 eb 0f 00 0b 00 fc 00 0a 10 05 00 04 00 10
+[ 3163.919129] [3:WNC-DeviceNodeG:19165] [@][ICPU-HW-V2_0]__wait_wfi_state_timeout:210: wait ICPU_CPU_WFI_STATUS for 10 ms
+[ 3163.919445] [2:WNC-DeviceNodeG:19165] [@][ICPU-FIRMWARE]__free_firmware_mem:89: free firmware mem name(heap), size(0x3600000)
+[ 3163.926987] [3:WNC-DeviceNodeG:19165] [@][ICPU-FIRMWARE]__free_firmware_mem:89: free firmware mem name(log), size(0x110000)
+[ 3163.927326] [0:WNC-DeviceNodeG:19165] [@][ICPU-CORE]pablo_icpu_power_down:201: pm_runtime_put_sync: E
+[ 3163.927655] [2:WNC-DeviceNodeG:19165] [@][ICPU-CORE]pablo_icpu_power_down:205: pm_runtime_put_sync: X
+[ 3163.927688] [2:WNC-DeviceNodeG:19165] [@][ICPU-MBOX]pablo_icpu_mbox_tx_shutdown:260: done
+[ 3163.927696] [2:WNC-DeviceNodeG:19165] [@][ICPU-CORE]pablo_icpu_free_mbox_chan:381: free mbox channel done
+[ 3163.927727] [2:WNC-DeviceNodeG:19165] [@][ICPU-MBOX]pablo_icpu_mbox_rx_shutdown:278: done
+[ 3163.927735] [2:WNC-DeviceNodeG:19165] [@][ICPU-CORE]pablo_icpu_free_mbox_chan:381: free mbox channel done
+[ 3163.927750] [2:WNC-DeviceNodeG:19165] [@][ICPU-MBOX]pablo_icpu_mbox_rx_shutdown:278: done
+[ 3163.927757] [2:WNC-DeviceNodeG:19165] [@][ICPU-CORE]pablo_icpu_free_mbox_chan:381: free mbox channel done
+[ 3163.927771] [2:WNC-DeviceNodeG:19165] [@][ICPU-MBOX]pablo_icpu_mbox_rx_shutdown:278: done
+[ 3163.927777] [2:WNC-DeviceNodeG:19165] [@][ICPU-CORE]pablo_icpu_free_mbox_chan:381: free mbox channel done
+[ 3163.927791] [2:WNC-DeviceNodeG:19165] [@][ICPU-MBOX]pablo_icpu_mbox_rx_shutdown:278: done
+[ 3163.927798] [2:WNC-DeviceNodeG:19165] [@][ICPU-CORE]pablo_icpu_free_mbox_chan:381: free mbox channel done
+[ 3163.927812] [2:WNC-DeviceNodeG:19165] [@][ICPU-MBOX]pablo_icpu_mbox_rx_shutdown:278: done
+[ 3163.927818] [2:WNC-DeviceNodeG:19165] [@][ICPU-CORE]pablo_icpu_free_mbox_chan:381: free mbox channel done
+[ 3163.927852] [2:WNC-DeviceNodeG:19165] [@][ADT][CSC0][F0]drop process frame[F0]
+[ 3163.927866] [2:WNC-DeviceNodeG:19165] [@][ADT][CSC0][F0]drop process frame[F1]
+[ 3163.927873] [2:WNC-DeviceNodeG:19165] [@][ADT][CSC0][F0]drop process frame[F2]
+[ 3163.927880] [2:WNC-DeviceNodeG:19165] [@][ADT][CSC0][F0]drop process frame[F3]
+[ 3163.927886] [2:WNC-DeviceNodeG:19165] [@][ADT][CSC0][F0]drop process frame[F4]
+[ 3163.927893] [2:WNC-DeviceNodeG:19165] [@][ADT][CSC0][F0]drop process frame[F5]
+[ 3163.927899] [2:WNC-DeviceNodeG:19165] [@][ADT][CSC0][F0]drop process frame[F6]
+[ 3163.927906] [2:WNC-DeviceNodeG:19165] [@][ADT][CSC0][F0]drop process frame[F7]
+[ 3163.928038] [2:WNC-DeviceNodeG:19165] [@][0:IMX616_P][CSC] pablo_internal_subdev_free (size: 404x1, bpp: 8, num_batch: 1, num_buffers: 8)
+[ 3163.928122] [2:WNC-DeviceNodeG:19165] [@][ERR]pablo_crta_bufmgr_close:310:crta_bufmgr_LAF is not open
+[ 3163.928143] [2:WNC-DeviceNodeG:19165] [@][0:IMX616_P][MEM] free setfile_imx616.bin
+[ 3163.928275] [2:WNC-DeviceNodeG:19165] [@]is_ischain_runtime_suspend_post
+[ 3163.928285] [2:WNC-DeviceNodeG:19165] [@]is_hw_ischain_disable: complete
+[ 3163.928296] [2:WNC-DeviceNodeG:19165] [@]FIMC_IS runtime suspend in
+[ 3163.928322] [2:WNC-DeviceNodeG:19165] [@][RSC] is_remove_dvfs[CSIS(1:533)][CAM(1:533)][ISP(1:533)]
+[ 3163.929918] [0:irq/117-119f000:  167] [SHUB] [M] AR-417,752,4001 2
+[ 3163.930145] [0:WNC-FaceDetectP:19129] npu rcnt = 0
+[ 3163.930355] [1:WNC-DeviceNodeG:19165] [INT_CAM(1:533)][MIF(1:2730)][ICPU(0:1200)]
+[ 3163.934101] [0:WNC-DeviceNodeG:19165] [@]FIMC_IS runtime suspend out
+[ 3163.934617] [4:WNC-ImageRtaPre:19130] pablo-gdc 12d00000.gdc_l: gdc close refcnt = 1
+[ 3163.934847] [4:WNC-ImageRtaPre:19130] pablo-gdc 12d00000.gdc_l: X
+[ 3163.935615] [0:WNC-DeviceNodeG:19165] [@][0:IMX616_P]is_ischain_power(0):0
+[ 3163.935638] [0:WNC-DeviceNodeG:19165] [@][RSC] is_resourcemgr_deinit_secure_mem done
+[ 3163.935726] [0:WNC-DeviceNodeG:19165] [@]call bts_del_scenario (6:camera_default)
+[ 3163.938214] [3:WNC-DeviceNodeG:19165] bcm_info: exynos_bcm_dbg_run_ctrl: bcm_run(0)
+[ 3163.938230] [3:WNC-DeviceNodeG:19165] bcm_info: exynos_bcm_dbg_stop
+[ 3163.938240] [3:WNC-DeviceNodeG:19165] [@]ois_factory_resource_clean ois power count = 0, shaking power count = 0
+[ 3163.938269] [3:WNC-DeviceNodeG:19165] [@]hw_bigdata_debug_info: [R1:Y,0,0,0,0,0,0] [R2:Y,0,0,0,0,0,0] [R3:Y,0,0,0,0,0,0] [R4:N,0,0,0,0,0,0] [F1:Y,0,0,0,0,0,0] [F2:N,0,0,0,0,0,0]
+[ 3163.938286] [3:WNC-DeviceNodeG:19165] [@][RSC] rsctype: 6, rsccount: device[0], core[0]
+[ 3163.938296] [3:WNC-DeviceNodeG:19165] [@][0:IMX616_P][ISC:D] is_ischain_close():0
+[ 3163.938649] [3:WNC-DeviceNodeG:19165] [@][0:][V:BYRP]is_video_close(open count: 0, ref. cont: 0): 0
+[ 3164.105606] I[0:      Thread-73:17081] show_cod: 7 callbacks suppressed
+[ 3164.105669] I[0:      Thread-73:17081] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 3164.106146] I[0:DefaultDispatch:10956] wlbt: wlan0: - show_cod: BP: G-COD: 2 NETDEV-COD: 2 AC-COD: [BE:2 BK:0 VI:0 VO:0]
+[ 3164.170036] I[0:DefaultDispatch:10956] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3164.197903] [2:     SDHMS:u3.e: 5617] dummy 6-003b: s2mf301_get_avgcurrent: avg current (1178)mA
+[ 3164.217997] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_vbat: vbat (3932)
+[ 3164.224621] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_current: current (996)mA
+[ 3164.679021] [1:            iod:  581] !@   8,0 r 911495 24941488 w 403390 8949424 d 64740 4880184 f 8668 36083 iot 186560 246250 th 0 0 0 pt 0 inp 0 0 3164.670 
+[ 3164.753566] [2:       wificond: 1540] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 3164.901459] [0:  kworker/u16:7:15475] [SHUB] accelerometer_sensor(1) : 299, 677, 4086 (3209373473203) (10ms, 5000ms)
+[ 3164.901572] [0:  kworker/u16:7:15475] [SHUB] sig_motion_sensor(17) : 1ms, 0ms(1837253848828)
+[ 3164.901605] [0:  kworker/u16:7:15475] [SHUB] step_cnt_sensor(19) : 0 1(3017404740546) (200ms, 0ms)
+[ 3164.901635] [0:  kworker/u16:7:15475] [SHUB] device_orientation(27) : 20ms, 0ms(3206758102148)
+[ 3164.901666] [0:  kworker/u16:7:15475] [SHUB] auto_brightness(37) : 11, 0, 54 (3209238169492) (200ms, 0ms)
+[ 3164.901698] [0:  kworker/u16:7:15475] [SHUB] flip_cover_detector(42) : 0, 0, -2, -26, -24, -24, 0, 0, 0 / 0, 0, 0, 0 (110620221640) (240ms, 0ms)
+[ 3164.901743] [0:  kworker/u16:7:15475] [SHUB] light_seamless_sensor(55) : 10ms, 0ms(3010025229257)
+[ 3164.901770] [0:  kworker/u16:7:15475] [SHUB] pedometer(3), last event ts = (0)
+[ 3164.901797] [0:  kworker/u16:7:15475] [SHUB] activity tracker(26), last event ts = (0)
+[ 3164.901821] [0:  kworker/u16:7:15475] [SHUB] slocation(55), last event ts = (0)
+[ 3164.901845] [0:  kworker/u16:7:15475] [SHUB] change location trigger(61), last event ts = (0)
+[ 3164.901866] [0:  kworker/u16:7:15475] [SHUB] free fall detection(62), last event ts = (0)
+[ 3164.901901] [0:  kworker/u16:7:15475] [SHUB]      debug_work_func( 130) :  (2026/12/18 01:13:41) FW(0):25090800, Sensor state: 0xf41c7cda4f4036, En: 0x800421080a0002, Reset cnt: 0[0 : C 0(0, 0), N 0, 0, 0], Cal result : [M:P, P:N]
+[ 3165.131936] [2: wpa_supplicant: 2415] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 3165.217784] [2:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_vbat: vbat (3932)
+[ 3165.220947] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_current: current (1177)mA
+[ 3165.259600] [0:irq/117-119f000:  167] [SHUB] [M] AR-173,716,4063 2
+[ 3165.476164] I[0:DefaultDispatch: 5650] show_cod: 7 callbacks suppressed
+[ 3165.476224] I[0:DefaultDispatch: 5650] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 3165.478189] I[0:DefaultDispatch:13046] wlbt: wlan0: - show_cod: BP: G-COD: 2 NETDEV-COD: 2 AC-COD: [BE:2 BK:0 VI:0 VO:0]
+[ 3165.478385] I[0:DefaultDispatch:13046] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 3165.638284] [1:  kworker/u16:1:14870] dummy 6-003b: s2mf301_get_vbat: vbat (3932)
+[ 3165.649816] [3:  kworker/u16:1:14870] dummy 6-003b: s2mf301_get_avgvbat: avgvbat (3929 : 0xdf, 0x3e)
+[ 3165.649911] [3:  kworker/u16:1:14870] dummy 6-003b: s2mf301_get_ocv: soc (4732) soc_arr[TABLE_SIZE-1] (-97) ocv_arr[TABLE_SIZE-1) (31141)
+[ 3165.649945] [3:  kworker/u16:1:14870] dummy 6-003b: s2mf301_get_ocv: soc (4732), ocv (38639)
+[ 3165.651370] [3:  kworker/u16:1:14870] dummy 6-003b: s2mf301_get_current: current (1243)mA
+[ 3165.653215] [3:  kworker/u16:1:14870] dummy 6-003b: s2mf301_get_avgcurrent: avg current (1186)mA
+[ 3165.662165] [1:  kworker/u16:1:14870] dummy 6-003b: s2mf301_runtime_reset_wa: OTP 52(56) 53(30), current 52(56) 53(30), 0x1F(00), 0x1E(03)
+[ 3165.664475] [0:  kworker/u16:1:14870] dummy 6-003b: s2mf301_get_avgcurrent: avg current (1186)mA
+[ 3165.669044] [0:  kworker/u16:1:14870] dummy 6-003b: s2mf301_get_avgvbat: avgvbat (3929 : 0xdf, 0x3e)
+[ 3165.670079] [1:  kworker/u16:1:14870] dummy 6-003b: s2mf301_get_vbat: vbat (3932)
+[ 3165.671435] [1:  kworker/u16:1:14870] dummy 6-003b: s2mf301_get_current: current (1243)mA
+[ 3165.671495] [1:  kworker/u16:1:14870] s2mf301_get_compen_soc: temperature from battery: 352
+[ 3165.678140] [2:  kworker/u16:1:14870] s2mf301_temperature_compensation: saved UI SOC = 47, data[1] = 0x00, data[0] = 0x2f
+[ 3165.678192] [2:  kworker/u16:1:14870] dummy 6-003b: s2mf301_get_compen_soc: current_soc (4686), compen_soc (4738), previous_soc (4732), FG_mode(CC_MODE)
+[ 3165.679780] [0:  kworker/u16:1:14870] dummy 6-003b: s2mf301_fg_set_mode: UI SOC=47, scaled_soc=477, is_charging=1, avg_vbat=3929, float_voltage=4372, avg_current=1186, 0x4A=0x10
+[ 3165.679836] [0:  kworker/u16:1:14870] s2mf301_get_rawsoc: info.soc = 4738, mode = 0
+[ 3165.683937] [3:  kworker/u16:1:14870] s2mf301_get_rawsoc: Chg_stat = 1, SOC_M = 4686, avbVBAT = 3929, avgCURR = 1186, avgTEMP = 352
+[ 3165.683987] [3:  kworker/u16:1:14870] s2mf301_get_rawsoc: VM = 0, SOCr = 0, SOC_R = 4738 
+[ 3165.684886] [3:  kworker/u16:1:14870] s2mf301_get_soh: original batcap = 16384, soh = 100
+[ 3165.687898] [3:  kworker/u16:1:14870] s2mf301_get_remaining_cap: fcc = 5122, remaining_cap = 2426
+[ 3165.687941] [3:  kworker/u16:1:14870] s2mf301_get_rawsoc: Learning_start = 0, C1_count = 0/10, C2_count = 0/10, BATCAP_OCV_new = 0 
+[ 3165.687962] [3:  kworker/u16:1:14870] s2mf301_get_rawsoc: SOH = 100, CAP_CC = 2400, FCC = 5122, RM = 2426
+[ 3165.688523] [3:  kworker/u16:1:14870] dummy 6-003b: s2mf301_fg_get_scaled_capacity: capacity_max(990) scaled capacity(47.7), raw_soc(47.3)
+[ 3165.688595] [3:  kworker/u16:1:14870] sec_bat_get_battery_info:Vnow(3932mV),Vavg(3929mV),Inow(1243mA),Iavg(1186mA),Isysavg(0mA),Imax(1450mA),Ichg(3150mA),SOC(47%),Tbat(352),Tusb(361),Tchg(388),Twpc(0),Tblkt(0),Tlrp(374),Tdchg(388)
+[ 3165.688858] [3:  kworker/u16:1:14870] get_cc_cv_time: cap: 4900, soc:  477, T:   6521, avg: 1186, cv soc:  930, i:    5, val: 1450, minimum:1
+[ 3165.688897] [3:  kworker/u16:1:14870] sec_calc_ttf: time to 95 percent
+[ 3165.688918] [3:  kworker/u16:1:14870] get_cc_cv_time: cap: 4900, soc:  950, T:    617, avg: 1186, cv soc:  950, i:    6, val: 1450, minimum:0
+[ 3165.688957] [3:  kworker/u16:1:14870] sec-battery samsung_mobile_device:battery: sec_bat_calc_time_to_full: T:  5964| 5964 sec, passed time:   131, current: 1450
+[ 3165.690949] [3:  kworker/u16:1:14870] [DEBUG] s2mf301_get_charging_health: S2MF301_CHG_STATUS0 0xbb
+[ 3165.691005] [3:  kworker/u16:1:14870] sec_bat_thermal_check: co_c3: 0, c3_c2: 50, c2_c1: 150, c1_no: 180, no_wa: 420, wa_ov: 500, tz(NORMAL)
+[ 3165.691041] [3:  kworker/u16:1:14870] sec_usb_conn_gap_check: thm1_temp(361), thm2_temp(388), gap(0)
+[ 3165.691077] [3:  kworker/u16:1:14870] sec-battery samsung_mobile_device:battery: sec_bat_fullcharged_check: Charging Mode : Normal
+[ 3165.691197] [3:  kworker/u16:1:14870] sec_bat_set_current_event: current event before(0x8000), after(0x8000)
+[ 3165.691274] [3:  kworker/u16:1:14870] sec_bat_check_pdic_temp: chg_limit(0)
+[ 3165.691298] [3:  kworker/u16:1:14870] sec_bat_check_lrp_step: st1(385), st2(395), recv_st1(375), recv_st2(385), lrp(374)
+[ 3165.691326] [3:  kworker/u16:1:14870] sec_bat_check_lrp_temp: cable_type(19), lrp_step(0), lrp(374)
+[ 3165.691349] [3:  kworker/u16:1:14870] sec_bat_check_temp_ctrl_by_cable: ct : PDIC
+[ 3165.697277] [0:irq/117-119f000:  167] [SHUB] [M] #->Lux:12,m:1,b:54,ch0:1692.71,ch1:146.88,lc0min:1692.71,lc1min:108.51,sc0del:408.79,sc1del:38.37,ac(thd:13,cnt:0,amp:0.00,lux:13),m1lux:12
+[ 3165.723532] [2:  kworker/u16:1:14870] s2mf301_test_read: 0x05:0x00, 0x06:0x00, 0x07:0x00, 0x08:0xa8, 0x09:0xc9, 0x0a:0xfe, 0x0b:0xc0, 0x0c:0xf9, 0x0d:0xff, 0x0e:0xff, 0x0f:0xff, 0x10:0xbb, 0x11:0x11, 0x12:0x02, 0x13:0x00, 0x14:0x00, 0x15:0x08, 0x16:0x80, 0x17:0x0f, 0x18:0x03, 0x19:0x20, 0x1a:0x39, 0x1b:0x1b, 0x1c:0x13, 0x1d:0x1b, 0x1e:0x00, 0x1f:0x76, 0x20:0x78, 0x21:0x45, 0x22:0x64, 0x23:0x08, 0x24:0x3e, 0x25:0xeb, 0x26:0x2a, 0x27:0x00, 0x28:0x13, 0x29:0x05, 0x2a:0x1a, 0x2b:0xb4, 0x2c:0x77, 0x2d:0x0d, 0x2e:0x14, 0x2f:0x00, 0x30:0x00, 0x31:0x00, 0x32:0x00, 0x33:0x00, 0x34:0x00, 0x35:0x00, 0x36:0x04, 0x37:0x00, 0x38:0x00, 0x39:0x00, 0x3a:0x00, 0x3b:0x00, 0x3c:0x00, 0x3d:0x04, 
+[ 3165.723692] [2:  kworker/u16:1:14870] sm5461-charger 6-0063: sm5461_chg_get_property: psp=1091
+[ 3165.723730] [2:  kworker/u16:1:14870] psy_chg_get_ext_direct_charger_chg_status: CHARGER_STATUS(NO_CHARGING)
+[ 3165.723764] [2:  kworker/u16:1:14870] [PASS-THROUGH]:sb_pt_monitor: end - step = None
+[ 3165.751802] [2:  kworker/u16:1:14870] [FG]s2mf301_fg_test_read: 0x0e:0x08, 0x0f:0x50, 0x10:0x01, 0x11:0x0c, 0x12:0x00, 0x13:0x00, 0x14:0x67, 0x15:0x00, 0x1a:0xcc, 0x1b:0x00, 0x1e:0x03, 0x1f:0x00, 0x24:0x00, 0x25:0x50, 0x26:0x00, 0x27:0x00, 0x28:0x23, 0x29:0x00, 0x40:0x08, 0x41:0x20, 0x43:0xc0, 0x44:0x06, 0x45:0x88, 0x48:0x04, 0x49:0x00, 0x4a:0x10, 0x4b:0x03, 0x50:0xfe, 0x51:0x27, 0x52:0x56, 0x53:0x30, 0x58:0x1e, 0x59:0x82, 0x5a:0xf7, 0x5b:0xdf, 0x5c:0x12, 0x67:0x43, 0x68:0x70, 0x69:0x60, 0x70:0x01, 0x71:0x7f, 0x72:0x05, 0x73:0x7f, 0x7b:0x06, 0x88:0x08, 0x89:0x50, 0x8e:0x00, 0x8f:0x00, 0x90:0xdc, 0x91:0x4e, 
+[ 3165.751917] [2:  kworker/u16:1:14870] sec_bat_monitor_work: Status(Charging), mode(Normal), Health(Good), Cable(PDIC, PDIC, 0, 1), rp(3), HV(PDIC_FIXED), flash(0), mst(0), lcd(1), slate(0), store(0), siop_level(100), sleep_mode(0), Cycle(582, 73)
+[ 3165.752033] [2:  kworker/u16:1:14870] sec-battery samsung_mobile_device:battery: sec_bat_set_polling: Polling time 10/30 sec.
+[ 3165.754788] [2:    kworker/2:0:19098] dummy 6-003b: s2mf301_get_current: current (1243)mA
+[ 3165.755889] [2:    kworker/2:0:19098] dummy 6-003b: s2mf301_get_avgcurrent: avg current (1186)mA
+[ 3165.761840] [1:vendor.samsung.: 1371] dummy 6-003b: s2mf301_get_current: current (1243)mA
+[ 3165.762081] [2:vendor.samsung.: 1404] sm5461-charger 6-0063: sm5461_chg_get_property: psp=1091
+[ 3165.762122] [2:vendor.samsung.: 1404] psy_chg_get_ext_direct_charger_chg_status: CHARGER_STATUS(NO_CHARGING)
+[ 3165.762897] [0:       wificond: 1540] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 3165.763583] [1:vendor.samsung.: 1371] dummy 6-003b: s2mf301_get_avgcurrent: avg current (1186)mA
+[ 3165.767795] [1:vendor.samsung.: 1371] dummy 6-003b: s2mf301_get_current: current (1243)mA
+[ 3165.768225] [1:vendor.samsung.: 1371] sec_bat_show_attrs : HV_CHARGER_STATUS(1), max_charger_power(7250), pd_max charge power(15000)
+[ 3165.768909] [1:vendor.samsung.: 1371] healthd: efs_buf: 0 8 270 5000 5000 4 0 582 5578 0 23 0 0 0 0 5408 467 222 640 216 0 0 475 219 467 222 640 216 0 0 475 219 0 86 0 0 0 0 0 98 0 0 0 1 5000 5000 0 0 4 0 0 0 0 0 0 39 382 329 0 0 486 344 386 330 382 329 0 0 486 344 386 330 0 0 0 0 0 0 0 0 0 0 27 27
+[ 3165.769654] [0:vendor.samsung.: 1404] !@new_battery_dump : 3932,1243,1450,3150,47,352,361,388,0,0,374,388,0,Charging,NO_CHARGING,Normal,Good,PDIC,0,Normal,0,0,9420,0
+[ 3165.772171] [3:vendor.samsung.: 1371] healthd: battery l=47 v=3932 t=35.2 h=2 st=2 c=1243 fc=5000000 o=19 ca=1186 ct=1 hv=1 misc=0x10010000 sce=0x8000 tx=0x0 chg=u
+[ 3165.776198] [3:vendor.samsung.: 1371] sec-battery samsung_mobile_device:battery: sec_bat_store_attrs: LRP(373)
+[ 3166.222798] [2:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_vbat: vbat (3932)
+[ 3166.226848] [2:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_current: current (1243)mA
+[ 3166.588299] [0:irq/117-119f000:  167] [SHUB] [M] AR-82,718,4021 2
+[ 3166.682180] [3:            iod:  581] !@   8,0 r 911505 24941528 w 403543 8950188 d 64740 4880184 f 8681 36088 iot 186628 246298 th 0 0 0 pt 0 inp 0 0 3166.674 
+[ 3166.683066] [3:            iod:  581] !@ Read_top(KB): providers.media(6731) 92 f2fs_ckpt-254:7(3382) 40 kworker/2:4H(16509) 8 
+[ 3166.683571] [3:            iod:  581] !@ Write_top(KB): f2fs_ckpt-254:7(3382) 284 kworker/u16:7(15475) 32 vendor.samsung.(1371) 8 
+[ 3166.745110] I[0:DefaultDispatch: 5764] show_cod: 12 callbacks suppressed
+[ 3166.745161] I[0:DefaultDispatch: 5764] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 3166.775738] [2:       wificond: 1540] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 3166.776260] I[0:      swapper/0:    0] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3166.776862] I[0:      swapper/0:    0] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3167.228394] [0:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_vbat: vbat (3932)
+[ 3167.231243] [0:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_current: current (1218)mA
+[ 3167.438098] [1:      watchdogd:  550] s3c2410-wdt 10050000.watchdog_cl0: Watchdog cluster 0 keepalive!, old_wtcnt = d5ef, wtcnt = fff5
+[ 3167.440578] [0:      watchdogd:  550] s2mpu15-rtc s2mpu15-rtc: s2m_rtc_read_time: 2026-12-18 01:13:43(0x20)AM
+[ 3167.440695] [0:      watchdogd:  550] Watchdog: secdbg_wdd_ping_handler RTC 2026-12-18 01:13:44 UTC
+[ 3167.686889] [0:irq/117-119f000:  167] [SHUB] [M] #->Lux:11,m:1,b:54,ch0:1779.51,ch1:158.89,lc0min:1779.51,lc1min:130.21,sc0del:519.10,sc1del:28.68,ac(thd:13,cnt:0,amp:0.00,lux:14),m1lux:12
+[ 3167.775371] I[0:  kworker/u16:1:14870] show_cod: 10 callbacks suppressed
+[ 3167.775433] I[0:  kworker/u16:1:14870] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3167.775600] I[0:  kworker/u16:1:14870] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3167.781677] [2:       wificond: 1540] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 3167.909410] [0:irq/117-119f000:  167] [SHUB] [M] AR-92,669,4091 2
+[ 3168.162056] [2: wpa_supplicant: 2415] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 3168.187796] [0:irq/117-119f000:  167] [SHUB] [M] SLocAR_Type:1, dist1 0 dist2 0.000000, s-Dist 25.000000
+[ 3168.187796] [0:irq/117-119f000:  167] 
+[ 3168.200277] I[0:      swapper/0:    0] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 3168.226027] [0:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_vbat: vbat (3946)
+[ 3168.229491] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_current: current (1218)mA
+[ 3168.787855] [0:       wificond: 1540] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 3168.885102] [1:android.hardwar: 1345] [SHUB]     shub_batch_ioctl(  48) : cmd = 0x8008fc01, sensor_type = 1
+[ 3168.885178] [1:android.hardwar: 1345] [SHUB]         batch_sensor( 363) : CHANGE RATE accelerometer_sensor, 1(10, 20)
+[ 3168.885197] [1:android.hardwar: 1345] [SHUB]    comm_to_sensorhub( 127) : cmd 2 type 1 subcmd 0 send_buf_len 8 ts 3213358562960
+[ 3168.885692] [1:android.hardwar: 1345] [SHUB]    comm_to_sensorhub( 127) : cmd 4 type 1 subcmd 25 send_buf_len 0 ts 3213359060265
+[ 3168.885863] [0:irq/117-119f000:  167] [SHUB]    parsing_meta_data( 588) : what : 1, sensor : 1
+[ 3169.042475] I[0:DefaultDispatch:10956] show_cod: 9 callbacks suppressed
+[ 3169.042533] I[0:DefaultDispatch:10956] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 3169.064511] I[0:    ksoftirqd/0:   13] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3169.064699] I[0:    ksoftirqd/0:   13] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3169.229417] [2:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_vbat: vbat (3946)
+[ 3169.235056] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_current: current (1208)mA
+[ 3169.238423] [0:irq/117-119f000:  167] [SHUB] [M] AR-70,764,4107 2
+[ 3169.676053] [0:irq/117-119f000:  167] [SHUB] [M] #->Lux:11,m:1,b:54,ch0:1692.71,ch1:188.81,lc0min:1692.71,lc1min:151.91,sc0del:523.39,sc1del:36.90,ac(thd:13,cnt:0,amp:0.00,lux:14),m1lux:9
+[ 3169.795975] [2:       wificond: 1540] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 3170.019955] [2:  kworker/u16:1:14870] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 255 subcmd 3 send_buf_len 0 ts 3214493311163
+[ 3170.233933] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_vbat: vbat (3946)
+[ 3170.238612] [2:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_current: current (1238)mA
+[ 3170.480235] I[0:      swapper/0:    0] show_cod: 7 callbacks suppressed
+[ 3170.480297] I[0:      swapper/0:    0] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 3170.501918] I[0:DefaultDispatch: 5764] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3170.502592] I[0:DefaultDispatch: 5764] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3170.566805] [0:irq/117-119f000:  167] [SHUB] [M] AR-128,740,3963 2
+[ 3170.788888] [5:    kworker/5:2:17274] PM: Pending Wakeup Sources: hip4_wake_lock_tx usb_notify dwc3-otg 148c0000.drmdsim 14940000.drmdecon 
+[ 3170.789501] [5:    kworker/5:2:17274] exynos_tmu_get_curr_temp_all: 40,41,39,40,39,41
+[ 3170.791684] [2:  kworker/u16:1:14870] [SHUB] accelerometer_sensor(1) : 120, 757, 4149 (3215262099648) (10ms, 20ms)
+[ 3170.791778] [2:  kworker/u16:1:14870] [SHUB] sig_motion_sensor(17) : 1ms, 0ms(1837253848828)
+[ 3170.791809] [2:  kworker/u16:1:14870] [SHUB] step_cnt_sensor(19) : 0 1(3017404740546) (200ms, 0ms)
+[ 3170.791840] [2:  kworker/u16:1:14870] [SHUB] device_orientation(27) : 20ms, 0ms(3206758102148)
+[ 3170.791872] [2:  kworker/u16:1:14870] [SHUB] auto_brightness(37) : 11, 0, 54 (3214927841484) (200ms, 0ms)
+[ 3170.791905] [2:  kworker/u16:1:14870] [SHUB] flip_cover_detector(42) : 0, 0, -2, -26, -24, -24, 0, 0, 0 / 0, 0, 0, 0 (110620221640) (240ms, 0ms)
+[ 3170.791948] [2:  kworker/u16:1:14870] [SHUB] light_seamless_sensor(55) : 10ms, 0ms(3010025229257)
+[ 3170.791978] [2:  kworker/u16:1:14870] [SHUB] pedometer(3), last event ts = (0)
+[ 3170.792005] [2:  kworker/u16:1:14870] [SHUB] activity tracker(26), last event ts = (0)
+[ 3170.792030] [2:  kworker/u16:1:14870] [SHUB] slocation(55), last event ts = (0)
+[ 3170.792054] [2:  kworker/u16:1:14870] [SHUB] change location trigger(61), last event ts = (0)
+[ 3170.792077] [2:  kworker/u16:1:14870] [SHUB] free fall detection(62), last event ts = (0)
+[ 3170.792114] [2:  kworker/u16:1:14870] [SHUB]      debug_work_func( 130) :  (2026/12/18 01:13:47) FW(0):25090800, Sensor state: 0xf41c7cda4f4036, En: 0x800421080a0002, Reset cnt: 0[0 : C 0(0, 0), N 0, 0, 0], Cal result : [M:P, P:N]
+[ 3170.802576] [1:       wificond: 1540] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 3170.994442] I[3: .NET TP Worker:18776] cpif: LNK-RX(506): f8 ec fa 01 f6 01 e3 00 07 06 03 7b 22 63 64 6d ...
+[ 3171.187912] [2: wpa_supplicant: 2415] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 3171.234956] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_vbat: vbat (3946)
+[ 3171.238322] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_current: current (1236)mA
+[ 3171.665074] [0:irq/117-119f000:  167] [SHUB] [M] #->Lux:11,m:1,b:54,ch0:1779.51,ch1:161.70,lc0min:1779.51,lc1min:130.21,sc0del:424.54,sc1del:31.49,ac(thd:13,cnt:0,amp:0.00,lux:13),m1lux:12
+[ 3171.812715] [2:  kworker/u16:9:15477] fps_el7xx_work_func_debug: ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: EL721
+[ 3171.813070] [0:       wificond: 1540] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 3171.888103] [0:irq/117-119f000:  167] [SHUB] [M] AR-283,804,3867 2
+[ 3171.913902] I[0:      swapper/0:    0] show_cod: 5 callbacks suppressed
+[ 3171.913957] I[0:      swapper/0:    0] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 3171.934043] I[0:DefaultDispatch:13046] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3171.934532] I[0:DefaultDispatch:13046] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3172.174908] [1:android.hardwar: 1345] [SHUB]     shub_batch_ioctl(  48) : cmd = 0x8008fc01, sensor_type = 1
+[ 3172.175009] [1:android.hardwar: 1345] [SHUB]         batch_sensor( 363) : CHANGE RATE accelerometer_sensor, 1(10, 5000)
+[ 3172.175035] [1:android.hardwar: 1345] [SHUB]    comm_to_sensorhub( 127) : cmd 2 type 1 subcmd 0 send_buf_len 8 ts 3216648397062
+[ 3172.232314] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_vbat: vbat (3944)
+[ 3172.233636] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_current: current (1171)mA
+[ 3172.237914] [2:android.hardwar: 1345] [SHUB]     shub_batch_ioctl(  48) : cmd = 0x8008fc01, sensor_type = 1
+[ 3172.237948] [2:android.hardwar: 1345] [SHUB]         batch_sensor( 363) : CHANGE RATE accelerometer_sensor, 1(10, 20)
+[ 3172.237964] [2:android.hardwar: 1345] [SHUB]    comm_to_sensorhub( 127) : cmd 2 type 1 subcmd 0 send_buf_len 8 ts 3216711330890
+[ 3172.238456] [2:android.hardwar: 1345] [SHUB]    comm_to_sensorhub( 127) : cmd 4 type 1 subcmd 25 send_buf_len 0 ts 3216711821984
+[ 3172.238636] [0:irq/117-119f000:  167] [SHUB]    parsing_meta_data( 588) : what : 1, sensor : 1
+[ 3172.693184] [3:            iod:  581] !@   8,0 r 911505 24941528 w 403546 8950216 d 65560 4921160 f 8681 36088 iot 186872 246573 th 0 0 0 pt 0 inp 0 0 3172.685 
+[ 3172.829703] [2:       wificond: 1540] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 3173.207574] I[0:      swapper/0:    0] show_cod: 9 callbacks suppressed
+[ 3173.207631] I[0:      swapper/0:    0] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 3173.218906] [0:irq/117-119f000:  167] [SHUB] [M] AR-383,511,4000 2
+[ 3173.230735] I[0:DefaultDispatch: 5764] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3173.230867] I[0:DefaultDispatch: 5764] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3173.236591] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_vbat: vbat (3944)
+[ 3173.243484] [0:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_current: current (1217)mA
+[ 3173.553725] I[3:      swapper/3:    0] cpif: LNK-RX(506): f8 ec fa 01 f6 01 e4 00 07 06 03 7b 22 63 64 6d ...
+[ 3173.655395] [0:irq/117-119f000:  167] [SHUB] [M] #->Lux:9,m:1,b:54,ch0:1649.31,ch1:185.00,lc0min:1649.31,lc1min:151.91,sc0del:448.77,sc1del:33.09,ac(thd:13,cnt:0,amp:0.00,lux:13),m1lux:9
+[ 3173.753223] [3:        kauditd:   64] audit: type=1400 audit(1797556430.650:3140): avc:  denied  { read } for  pid=19240 comm="cat" name="panic_on_warn" dev="proc" ino=430744 scontext=u:r:shell:s0 tcontext=u:object_r:proc:s0 tclass=file permissive=1
+[ 3173.753292] [3:        kauditd:   64] audit: type=1400 audit(1797556430.650:3141): avc:  denied  { open } for  pid=19240 comm="cat" path="/proc/sys/kernel/panic_on_warn" dev="proc" ino=430744 scontext=u:r:shell:s0 tcontext=u:object_r:proc:s0 tclass=file permissive=1
+[ 3173.835657] [1:       wificond: 1540] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 3174.205566] [1: wpa_supplicant: 2415] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 3174.236317] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_vbat: vbat (3944)
+[ 3174.238526] [1:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_current: current (1198)mA
+[ 3174.243261] [2:     SDHMS:u3.e: 5617] dummy 6-003b: s2mf301_get_avgcurrent: avg current (1202)mA
+[ 3174.546696] [0:irq/117-119f000:  167] [SHUB] [M] AR-182,459,4379 2
+[ 3174.585157] I[0:      swapper/0:    0] show_cod: 9 callbacks suppressed
+[ 3174.585199] I[0:      swapper/0:    0] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 3174.605581] I[0:    ksoftirqd/0:   13] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3174.606243] I[0:    ksoftirqd/0:   13] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3174.694644] [0:            iod:  581] !@   8,0 r 911523 24941748 w 403546 8950216 d 65560 4921160 f 8681 36088 iot 186880 246587 th 0 0 0 pt 0 inp 0 0 3174.686 
+[ 3174.695051] [0:            iod:  581] !@ Read_top(KB): adbd(3828) 140 ls(19246) 48 getprop(19232) 32 
+[ 3174.695256] [0:            iod:  581] !@ Write_top(KB): kworker/u16:7(15475) 28 
+[ 3174.845431] [2:       wificond: 1540] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 3175.237753] [0:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_vbat: vbat (3944)
+[ 3175.240108] [0:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_current: current (1185)mA
+[ 3175.537108] [1:android.hardwar: 1345] [SHUB]     shub_batch_ioctl(  48) : cmd = 0x8008fc01, sensor_type = 1
+[ 3175.537178] [1:android.hardwar: 1345] [SHUB]         batch_sensor( 363) : CHANGE RATE accelerometer_sensor, 1(10, 5000)
+[ 3175.537199] [1:android.hardwar: 1345] [SHUB]    comm_to_sensorhub( 127) : cmd 2 type 1 subcmd 0 send_buf_len 8 ts 3220010563234
+[ 3175.580254] [2:android.hardwar: 1345] [SHUB]     shub_batch_ioctl(  48) : cmd = 0x8008fc01, sensor_type = 1
+[ 3175.580303] [2:android.hardwar: 1345] [SHUB]         batch_sensor( 363) : CHANGE RATE accelerometer_sensor, 1(10, 20)
+[ 3175.580320] [2:android.hardwar: 1345] [SHUB]    comm_to_sensorhub( 127) : cmd 2 type 1 subcmd 0 send_buf_len 8 ts 3220053684992
+[ 3175.580764] [2:android.hardwar: 1345] [SHUB]    comm_to_sensorhub( 127) : cmd 4 type 1 subcmd 25 send_buf_len 0 ts 3220054131281
+[ 3175.581331] [0:irq/117-119f000:  167] [SHUB]    parsing_meta_data( 588) : what : 1, sensor : 1
+[ 3175.645260] [0:irq/117-119f000:  167] [SHUB] [M] #->Lux:11,m:1,b:54,ch0:1714.41,ch1:159.80,lc0min:1714.41,lc1min:130.21,sc0del:506.39,sc1del:29.59,ac(thd:13,cnt:0,amp:0.00,lux:13),m1lux:11
+[ 3175.753066] [2:  kworker/u16:9:15477] dummy 6-003b: s2mf301_get_vbat: vbat (3947)
+[ 3175.755417] [3:  kworker/u16:9:15477] dummy 6-003b: s2mf301_get_avgvbat: avgvbat (3933 : 0xf0, 0x3e)
+[ 3175.755462] [3:  kworker/u16:9:15477] dummy 6-003b: s2mf301_get_ocv: soc (4738) soc_arr[TABLE_SIZE-1] (-97) ocv_arr[TABLE_SIZE-1) (31141)
+[ 3175.755472] [3:  kworker/u16:9:15477] dummy 6-003b: s2mf301_get_ocv: soc (4738), ocv (38643)
+[ 3175.755898] [0:  kworker/u16:9:15477] dummy 6-003b: s2mf301_get_current: current (1169)mA
+[ 3175.756343] [1:  kworker/u16:9:15477] dummy 6-003b: s2mf301_get_avgcurrent: avg current (1196)mA
+[ 3175.764482] [1:  kworker/u16:9:15477] dummy 6-003b: s2mf301_runtime_reset_wa: OTP 52(56) 53(30), current 52(56) 53(30), 0x1F(00), 0x1E(03)
+[ 3175.766086] [0:  kworker/u16:9:15477] dummy 6-003b: s2mf301_get_avgcurrent: avg current (1196)mA
+[ 3175.769526] [0:  kworker/u16:9:15477] dummy 6-003b: s2mf301_get_avgvbat: avgvbat (3933 : 0xf0, 0x3e)
+[ 3175.770191] [0:  kworker/u16:9:15477] dummy 6-003b: s2mf301_get_vbat: vbat (3947)
+[ 3175.770833] [0:  kworker/u16:9:15477] dummy 6-003b: s2mf301_get_current: current (1169)mA
+[ 3175.770878] [0:  kworker/u16:9:15477] s2mf301_get_compen_soc: temperature from battery: 352
+[ 3175.776274] [3:  kworker/u16:9:15477] s2mf301_temperature_compensation: saved UI SOC = 47, data[1] = 0x00, data[0] = 0x2f
+[ 3175.776320] [3:  kworker/u16:9:15477] dummy 6-003b: s2mf301_get_compen_soc: current_soc (4693), compen_soc (4746), previous_soc (4738), FG_mode(CC_MODE)
+[ 3175.777275] [0:  kworker/u16:9:15477] dummy 6-003b: s2mf301_fg_set_mode: UI SOC=47, scaled_soc=477, is_charging=1, avg_vbat=3933, float_voltage=4372, avg_current=1196, 0x4A=0x10
+[ 3175.777324] [0:  kworker/u16:9:15477] s2mf301_get_rawsoc: info.soc = 4746, mode = 0
+[ 3175.780683] [2:  kworker/u16:9:15477] s2mf301_get_rawsoc: Chg_stat = 1, SOC_M = 4693, avbVBAT = 3933, avgCURR = 1196, avgTEMP = 352
+[ 3175.780731] [2:  kworker/u16:9:15477] s2mf301_get_rawsoc: VM = 0, SOCr = 0, SOC_R = 4746 
+[ 3175.781935] [3:  kworker/u16:9:15477] s2mf301_get_soh: original batcap = 16384, soh = 100
+[ 3175.784521] [0:  kworker/u16:9:15477] s2mf301_get_remaining_cap: fcc = 5122, remaining_cap = 2430
+[ 3175.784549] [0:  kworker/u16:9:15477] s2mf301_get_rawsoc: Learning_start = 0, C1_count = 0/10, C2_count = 0/10, BATCAP_OCV_new = 0 
+[ 3175.784564] [0:  kworker/u16:9:15477] s2mf301_get_rawsoc: SOH = 100, CAP_CC = 2404, FCC = 5122, RM = 2430
+[ 3175.784904] [0:  kworker/u16:9:15477] dummy 6-003b: s2mf301_fg_get_scaled_capacity: capacity_max(990) scaled capacity(47.8), raw_soc(47.4)
+[ 3175.784953] [0:  kworker/u16:9:15477] sec_bat_get_battery_info:Vnow(3947mV),Vavg(3933mV),Inow(1169mA),Iavg(1196mA),Isysavg(0mA),Imax(1450mA),Ichg(3150mA),SOC(47%),Tbat(352),Tusb(361),Tchg(386),Twpc(0),Tblkt(0),Tlrp(373),Tdchg(386)
+[ 3175.785086] [0:  kworker/u16:9:15477] get_cc_cv_time: cap: 4900, soc:  478, T:   6510, avg: 1196, cv soc:  930, i:    5, val: 1450, minimum:1
+[ 3175.785112] [0:  kworker/u16:9:15477] sec_calc_ttf: time to 95 percent
+[ 3175.785126] [0:  kworker/u16:9:15477] get_cc_cv_time: cap: 4900, soc:  950, T:    617, avg: 1196, cv soc:  950, i:    6, val: 1450, minimum:0
+[ 3175.785153] [0:  kworker/u16:9:15477] sec-battery samsung_mobile_device:battery: sec_bat_calc_time_to_full: T:  5953| 5953 sec, passed time:   162, current: 1450
+[ 3175.786298] [0:  kworker/u16:9:15477] [DEBUG] s2mf301_get_charging_health: S2MF301_CHG_STATUS0 0xbb
+[ 3175.803523] [3:  kworker/u16:9:15477] s2mf301_test_read: 0x05:0x00, 0x06:0x00, 0x07:0x00, 0x08:0xa8, 0x09:0xc9, 0x0a:0xfe, 0x0b:0xc0, 0x0c:0xf9, 0x0d:0xff, 0x0e:0xff, 0x0f:0xff, 0x10:0xbb, 0x11:0x11, 0x12:0x02, 0x13:0x00, 0x14:0x00, 0x15:0x08, 0x16:0x80, 0x17:0x0f, 0x18:0x03, 0x19:0x20, 0x1a:0x39, 0x1b:0x1b, 0x1c:0x13, 0x1d:0x1b, 0x1e:0x00, 0x1f:0x76, 0x20:0x78, 0x21:0x45, 0x22:0x64, 0x23:0x08, 0x24:0x3e, 0x25:0xeb, 0x26:0x2a, 0x27:0x00, 0x28:0x13, 0x29:0x05, 0x2a:0x1a, 0x2b:0xb4, 0x2c:0x77, 0x2d:0x0d, 0x2e:0x14, 0x2f:0x00, 0x30:0x00, 0x31:0x00, 0x32:0x00, 0x33:0x00, 0x34:0x00, 0x35:0x00, 0x36:0x04, 0x37:0x00, 0x38:0x00, 0x39:0x00, 0x3a:0x00, 0x3b:0x00, 0x3c:0x00, 0x3d:0x04, 
+[ 3175.803609] [3:  kworker/u16:9:15477] sm5461-charger 6-0063: sm5461_chg_get_property: psp=1091
+[ 3175.803624] [3:  kworker/u16:9:15477] psy_chg_get_ext_direct_charger_chg_status: CHARGER_STATUS(NO_CHARGING)
+[ 3175.803634] [3:  kworker/u16:9:15477] [PASS-THROUGH]:sb_pt_monitor: end - step = None
+[ 3175.815523] [3:  kworker/u16:9:15477] [FG]s2mf301_fg_test_read: 0x0e:0x08, 0x0f:0x50, 0x10:0x01, 0x11:0x0c, 0x12:0x00, 0x13:0x00, 0x14:0x67, 0x15:0x00, 0x1a:0xcc, 0x1b:0x00, 0x1e:0x03, 0x1f:0x00, 0x24:0x00, 0x25:0x50, 0x26:0x00, 0x27:0x00, 0x28:0x23, 0x29:0x00, 0x40:0x08, 0x41:0x20, 0x43:0xc0, 0x44:0x06, 0x45:0x88, 0x48:0x04, 0x49:0x00, 0x4a:0x10, 0x4b:0x03, 0x50:0xfe, 0x51:0x27, 0x52:0x56, 0x53:0x30, 0x58:0x1e, 0x59:0x82, 0x5a:0xf7, 0x5b:0xdf, 0x5c:0x12, 0x67:0x43, 0x68:0x70, 0x69:0x60, 0x70:0x01, 0x71:0x7f, 0x72:0x05, 0x73:0x7f, 0x7b:0x06, 0x88:0x08, 0x89:0x50, 0x8e:0x00, 0x8f:0x00, 0x90:0xdc, 0x91:0x4e, 
+[ 3175.815575] [3:  kworker/u16:9:15477] sec_bat_monitor_work: Status(Charging), mode(Normal), Health(Good), Cable(PDIC, PDIC, 0, 1), rp(3), HV(PDIC_FIXED), flash(0), mst(0), lcd(1), slate(0), store(0), siop_level(100), sleep_mode(0), Cycle(582, 73)
+[ 3175.815624] [3:  kworker/u16:9:15477] sec-battery samsung_mobile_device:battery: sec_bat_set_polling: Polling time 20/30 sec.
+[ 3175.816104] [3:    kworker/3:0:16166] dummy 6-003b: s2mf301_get_current: current (1169)mA
+[ 3175.816489] [3:    kworker/3:0:16166] dummy 6-003b: s2mf301_get_avgcurrent: avg current (1196)mA
+[ 3175.818736] [0:vendor.samsung.: 1404] sm5461-charger 6-0063: sm5461_chg_get_property: psp=1091
+[ 3175.818759] [0:vendor.samsung.: 1404] psy_chg_get_ext_direct_charger_chg_status: CHARGER_STATUS(NO_CHARGING)
+[ 3175.819401] [1:vendor.samsung.: 1371] dummy 6-003b: s2mf301_get_current: current (1169)mA
+[ 3175.820705] [1:vendor.samsung.: 1371] dummy 6-003b: s2mf301_get_avgcurrent: avg current (1196)mA
+[ 3175.822229] [0:vendor.samsung.: 1371] dummy 6-003b: s2mf301_get_current: current (1169)mA
+[ 3175.822452] [0:vendor.samsung.: 1371] sec_bat_show_attrs : HV_CHARGER_STATUS(1), max_charger_power(7250), pd_max charge power(15000)
+[ 3175.822797] [0:vendor.samsung.: 1371] healthd: efs_buf: 0 8 270 5000 5000 4 0 582 5578 0 23 0 0 0 0 5408 467 222 640 216 0 0 475 219 467 222 640 216 0 0 475 219 0 86 0 0 0 0 0 98 0 0 0 1 5000 5000 0 0 4 0 0 0 0 0 0 39 382 329 0 0 486 344 386 330 382 329 0 0 486 344 386 330 0 0 0 0 0 0 0 0 0 0 27 27
+[ 3175.823307] [1:vendor.samsung.: 1404] !@new_battery_dump : 3947,1169,1450,3150,47,352,361,386,0,0,373,386,0,Charging,NO_CHARGING,Normal,Good,PDIC,0,Normal,0,0,9420,0
+[ 3175.824099] [0:vendor.samsung.: 1371] healthd: battery l=47 v=3947 t=35.2 h=2 st=2 c=1169 fc=5000000 o=19 ca=1196 ct=1 hv=1 misc=0x10010000 sce=0x8000 tx=0x0 chg=u
+[ 3175.826072] [3:vendor.samsung.: 1371] sec-battery samsung_mobile_device:battery: sec_bat_store_attrs: LRP(372)
+[ 3175.849842] [2:       wificond: 1540] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 3175.868311] [0:irq/117-119f000:  167] [SHUB] [M] AR-125,773,4141 2
+[ 3175.988017] I[0:android.hardwar: 1389] show_cod: 9 callbacks suppressed
+[ 3175.988057] I[0:android.hardwar: 1389] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 3176.009161] I[0:DefaultDispatch:10956] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3176.009978] I[0:DefaultDispatch:10956] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 3176.238171] [0:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_vbat: vbat (3947)
+[ 3176.240824] [0:BSOHChargingDat:17652] dummy 6-003b: s2mf301_get_current: current (1169)mA
+[ 3176.367971] [2:        kauditd:   64] audit: type=1400 audit(1797556433.266:3142): avc:  denied  { syslog_read } for  pid=19315 comm="dmesg" scontext=u:r:shell:s0 tcontext=u:r:kernel:s0 tclass=system permissive=1
