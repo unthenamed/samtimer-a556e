@@ -1631,9 +1631,17 @@ static void write_umh_script(void)
         "unshare -m sh -c '\n"
         /* Keep this bind mount local to the private namespace: the
          * namespace dies with this worker, so /system/bin/logcat must never
-         * be hijacked again in init's namespace. */
-        "  mount --make-rprivate / 2>/dev/null || { mount --make-private / "
-        "2>/dev/null || echo '[umh] WARN: mount make-private failed'; }\n"
+         * be hijacked again in init's namespace.  Android toybox mount has
+         * no --make-rprivate; -o rprivate is its propagation option, and
+         * the shared check aborts before any bind if isolation failed. */
+        "  mount -o rprivate none / 2>&1 || "
+        "echo \"[umh] mount rprivate failed\"\n"
+        "  if grep -q \" shared:\" /proc/self/mountinfo 2>/dev/null; then\n"
+        "    echo \"[umh] refuse: mount namespace still shared\"\n"
+        "    grep \" shared:\" /proc/self/mountinfo 2>/dev/null | head -3\n"
+        "    exit 12\n"
+        "  fi\n"
+        "  echo \"[umh] mount namespace private\"\n"
         "  mount --bind /data/local/tmp/samtimer/ksud /system/bin/logcat "
         "|| { echo mount_failed; exit 11; }\n"
         "  echo \"[umh] bind mounted kdp\"\n"

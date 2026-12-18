@@ -1,3 +1,0 @@
-[umh] start uid=0 ctx=u:r:kernel:s0 enf=Permissive
-WARN:: syntax error: unmatched '{'
-[umh] outer rc=1

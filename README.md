@@ -133,9 +133,10 @@ crash), so the failed run's kernel log can be pulled.
   `/system/bin/logcat` bind mount into init's namespace, `umh_action.sh`
   unmounts that stale entry first (it would otherwise point at a deleted
   ksud inode and make the next bind fail with `ENOENT`). Inside
-  `unshare -m` it runs `mount --make-rprivate /` *before* binding ksud
-  over `/system/bin/logcat`, so the namespace dies without leaving the
-  system path hijacked.
+  `unshare -m` it sets `mount -o rprivate none /` (Android toybox mount
+  has no `--make-rprivate`) and aborts if any `shared:` mount remains
+  *before* binding ksud over `/system/bin/logcat`, so the namespace dies
+  without leaving the system path hijacked.
 - **No boot-partition writes.** The chain never writes `boot`, `dtbo`,
   `init_boot`, `vendor_boot`, `vbmeta`, or `super`; the LKMs live only in
   RAM. A normal reboot returns to the stock kernel even after a panic.
