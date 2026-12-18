@@ -1,4 +1,0 @@
-[umh] start uid=0 ctx=u:r:kernel:s0 enf=Permissive
-mount: '/data/local/tmp/samtimer/ksud'->'/system/bin/logcat': No such file or directory
-mount_failed
-[umh] outer rc=11

@@ -37,6 +37,8 @@ fi
 	adb $SER shell 'getprop ro.product.device; getprop ro.build.fingerprint; getprop ro.build.version.incremental; getprop ro.boot.slot_suffix' 2>&1
 	echo "== kernel / selinux / panic_on_warn =="
 	adb $SER shell 'uname -a; echo -n "enforce="; cat /sys/fs/selinux/enforce 2>&1; echo; echo -n "panic_on_warn="; cat /proc/sys/kernel/panic_on_warn 2>&1; echo' 2>&1
+	echo "== /system/bin/logcat =="
+	adb $SER shell 'ls -l /system/bin/logcat 2>&1; grep " /system/bin/logcat " /proc/self/mountinfo 2>&1' 2>&1
 	echo "== /proc/modules =="
 	adb $SER shell 'cat /proc/modules 2>&1' 2>&1
 } | tr -d '\r' > "$OUT/device-info.txt"

@@ -129,6 +129,13 @@ crash), so the failed run's kernel log can be pulled.
   kernel (`6.1.162-android14-11`) and firmware
   (`A556EXXUIEZJ1`, `a55x*`); the payload aborts before touching memory on
   any other build.
+- **KDP bind mount stays namespace-local.** If an older build leaked a
+  `/system/bin/logcat` bind mount into init's namespace, `umh_action.sh`
+  unmounts that stale entry first (it would otherwise point at a deleted
+  ksud inode and make the next bind fail with `ENOENT`). Inside
+  `unshare -m` it runs `mount --make-rprivate /` *before* binding ksud
+  over `/system/bin/logcat`, so the namespace dies without leaving the
+  system path hijacked.
 - **No boot-partition writes.** The chain never writes `boot`, `dtbo`,
   `init_boot`, `vendor_boot`, `vbmeta`, or `super`; the LKMs live only in
   RAM. A normal reboot returns to the stock kernel even after a panic.
