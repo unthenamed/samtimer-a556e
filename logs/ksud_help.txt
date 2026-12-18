@@ -1,0 +1,32 @@
+KernelSU Next userspace cli
+
+Usage: logcat <COMMAND>
+
+Commands:
+  module          Manage KernelSU Next modules
+  post-fs-data    Trigger `post-fs-data` event
+  services        Trigger `service` event
+  boot-completed  Trigger `boot-complete` event
+  late-load       Load kernelsu.ko and execute late-load stage scripts
+  insmod          Load a kernel module with kallsyms access
+  install         Install KernelSU Next userspace component to system
+  unload          Unload KernelSU Next kernel module (LKM Only)
+  uninstall       Uninstall KernelSU Next modules and itself(LKM Only)
+  sepolicy        SELinux policy Patch tool
+  profile         Manage App Profiles
+  feature         Manage kernel features
+  boot-patch      Patch boot or init_boot images to apply KernelSU Next
+  boot-restore    Restore boot or init_boot images patched by KernelSU
+  boot-patch-v2   Patch KernelSU into a boot image
+  boot-info       Show boot information
+  debug           For developers
+  kernel          Kernel interface
+  resetprop       Resetprop - Magisk-compatible system property tool
+  initrc          Manage initrc injection
+  soft-reboot     Emulate soft reboot (ksud; zygote)
+  susfs           Susfs management
+  help            Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
