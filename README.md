@@ -13,8 +13,15 @@ fake `work_struct` → `call_usermodehelper` → `ksud` late-load
 (KernelSU-Next LKM), **without** fake-cred/KDP.
 
 Both LKMs (`kernelsu.ko` and `susfs_guard_lkm.ko`) are compiled from this
-same OSS tree and embedded in `assets/ksud`; the late-load path loads
-KernelSU and then SUSFS automatically, in one shot.
+same OSS tree and embedded in `assets/ksud`. On this Samsung device
+(RKP/KDP at EL2) late-load loads **KernelSU only**: the SUSFS guard's LSM
+layers patch `.rodata` (`security_hook_heads` / `selinux_hooks`) through
+fixmap, which EL2 rejects and resets the device. `susfsd::load()` skips the
+guard on Samsung, and the guard's `patch_memory.c` also refuses fixmap
+writes with `-EOPNOTSUPP` so a direct `ksud susfs load` fails cleanly
+instead of rebooting. KernelSU keeps working (kprobe/no-text-patch
+Samsung build); SUSFS kernel hiding stays off until the guard gets a
+non-fixmap fallback.
 
 ## 🎯 Status
 
@@ -22,8 +29,8 @@ KernelSU and then SUSFS automatically, in one shot.
 |-----------|--------|
 | Exploit chain (umhpipe) | ✅ Working (~15s) |
 | Root access | ✅ `uid=0`, `context=u:r:ksu:s0` |
-| SELinux | ✅ Enforcing (restored) |
-| Kernel modules | ✅ `kernelsu` + `susfs_guard_lkm` (auto) |
+| SELinux | ✅ Enforcing (restored by `kernelsu.ko`) |
+| Kernel modules | ✅ `kernelsu` (SUSFS guard skipped on Samsung EL2) |
 | Manager | ✅ `Updates` (`gksglg.xqqehj.rfznpe`) |
 | Persistence | ❌ Per-boot only (reboot = re-run) |
 
@@ -63,7 +70,7 @@ see [`offsets.h`](offsets.h).
 # 1. Push & verify gate
 sh stage.sh gate
 
-# 2. Full chain (root + KernelSU + SUSFS late-load, manager auto-install)
+# 2. Full chain (root + KernelSU late-load, manager auto-install)
 sh stage.sh umhpipe
 
 # 3. Verify
@@ -71,14 +78,15 @@ adb shell 'su -c id; getenforce; cat /proc/modules | grep -E "kernelsu|susfs"'
 # uid=0(root) gid=0(root) context=u:r:ksu:s0
 # Enforcing
 # kernelsu 512000 1 - Live 0x0000000000000000 (O)
-# susfs_guard_lkm 16384 0 - Live 0x0000000000000000 (O)
+# (no susfs_guard_lkm on Samsung: its fixmap .rodata patching is refused)
 ```
 
 `stage.sh` installs `a556e-manager.apk` before running the chain, so the
-kernel sees the manager as soon as the module loads. SUSFS is loaded by
-`ksud late-load` itself; no host-side `ksud susfs load` step is required.
-The manager is signed with its own key; its certificate hash/size are the
-ones compiled into `kernelsu.ko`.
+kernel sees the manager as soon as the module loads. `ksud late-load`
+itself skips the SUSFS guard on Samsung EL2 and simply logs the skip; no
+host-side `ksud susfs load` step is required. The manager is signed with
+its own key; its certificate hash/size are the ones compiled into
+`kernelsu.ko`.
 
 On the first run, open the **Updates** app once and grant superuser
 access; KernelSU keeps its own allowlist, so `su` from the shell (and the
@@ -203,14 +211,14 @@ is the only target.
 uid=0(root) gid=0(root) context=u:r:ksu:s0
 Enforcing
 kernelsu 512000 1 - Live 0x0000000000000000 (O)
-susfs_guard_lkm 16384 0 - Live 0x0000000000000000 (O)
 ```
 
 - **Time**: ~15s (0 zombies, SELinux Enforcing)
 - **Manager**: `Updates` (`gksglg.xqqehj.rfznpe`), v3.2.0-a556e (33569), uapi 5
-- **ksud**: custom, version 33569, spoofed manager defaults
-- **SELinux**: Restored to Enforcing via helper
-- **Modules**: `kernelsu` and `susfs_guard_lkm`, both Live (auto-loaded)
+- **ksud**: custom, version 33571, spoofed manager defaults
+- **SELinux**: Restored to Enforcing by `kernelsu.ko` at end of late-load
+- **Modules**: `kernelsu` Live; `susfs_guard_lkm` intentionally skipped on
+  Samsung EL2 (its fixmap `.rodata` writes would reset the device)
 
 ## ⚠️ Notes
 
@@ -218,11 +226,11 @@ susfs_guard_lkm 16384 0 - Live 0x0000000000000000 (O)
 - **Custom ksud**: embeds both `android14-6.1_kernelsu.ko` and
   `android14-6.1_susfs_guard_lkm.ko`, compiled against the OSS/Kleaf
   kernel; no retail-device module or foreign prebuilt is used
-- **Auto-load**: late-load loads KernelSU then SUSFS in the same run;
-  `stage.sh` installs the manager APK before the chain starts
-- **Banking apps**: SUSFS hiding is automatic; PlayIntegrityFix (and
-  Zygisk/ZygiskNext if needed) is still installed manually as a module
-  from the manager
+- **Late-load**: loads KernelSU; on Samsung it logs a skip for the SUSFS
+  guard instead of writing RKP/KDP-protected `.rodata`, so the device does
+  not reboot; `stage.sh` installs the manager APK before the chain starts
+- **SUSFS status**: kernel-side SUSFS hiding is **not active** on Samsung
+  (guard skipped/fails cleanly); manager/KernelSU modules still work
 - **Kernel exploit**: a failed run can still panic the kernel; reboot
   restores the stock kernel because nothing boot-critical is modified.
   A UAF write during a panic is the remaining low-probability path to
@@ -234,21 +242,22 @@ susfs_guard_lkm 16384 0 - Live 0x0000000000000000 (O)
 Bundled `assets/ksud`:
 
 - built from `unthenamed/KernelSU-Next-Samsung` branch `a556e`
-  (commit `5f7aab8c`, `v3.2.0` + A556E changes), version 33569
-  (30000 + commit count)
-- embeds both modules from our OSS objtree:
+  (`v3.2.0` + A556E changes, including the Samsung SUSFS guard skip and
+  fixmap guard), version 33571 (30000 + commit count)
+- embeds both modules from our OSS objtree (the guard is embedded but
+  skipped on Samsung EL2):
   - `android14-6.1_kernelsu.ko`: 604728 bytes,
-    sha256 `b461ad8b48cddc258dc305cae92605bf5f0445bbab2722dea7d7fd1df636fcb3`
-  - `android14-6.1_susfs_guard_lkm.ko`: 887864 bytes,
-    sha256 `ed845f43fa1e746c62631055bc5f8a63e9a27f83bda29c0dc55a1475f96493c4`
+    sha256 `0f3559ab55a7815e4251663eef9c76820f1236f3a5f35b1aac5d6dcd2072a098`
+  - `android14-6.1_susfs_guard_lkm.ko`: 888856 bytes,
+    sha256 `70e7b2cd77c281865638eb3cb984f24434f9930fbc566720ce432f99e099019d`
 - vermagic for both:
   `6.1.162-android14-11 SMP preempt mod_unload modversions aarch64`
 - Samsung options: `KDP`, `RKP`, `DEFEX`, `NO_PATCH_TEXT`
 - manager identity baked into `kernelsu.ko`: package
   `gksglg.xqqehj.rfznpe`, cert size `0x178`
   (`fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`)
-- ksud sha256:
-  `fc4a5fda6de1b39dbd6d296d2b04464c493e35069add513fb49eab82a4fa86ca`
+- ksud sha256 (4694160 bytes):
+  `0a682b22bc50c6af6f9a7f8ddbf6e255343c757ccc3447b491237d8004e79b0b`
 
 Late-load (also what the exploit chain executes):
 
@@ -256,8 +265,9 @@ Late-load (also what the exploit chain executes):
 /data/local/tmp/samtimer/ksud late-load --allow-shell --kmi android14-6.1
 ```
 
-As soon as `kernelsu.ko` is loaded, the same process loads the SUSFS
-guard LKM. The default manager package is `gksglg.xqqehj.rfznpe`.
+After loading `kernelsu.ko`, the same process tries the SUSFS guard, but
+on Samsung it logs a skip and continues. The default manager package is
+`gksglg.xqqehj.rfznpe`.
 
 ### Manager APK
 
@@ -266,8 +276,8 @@ guard LKM. The default manager package is `gksglg.xqqehj.rfznpe`.
 - package: `gksglg.xqqehj.rfznpe`, launcher label **Updates**
 - versionName `v3.2.0-a556e`, versionCode `33569`, uapi 5
 - minSdk 26, target/compile SDK 36, arm64-v8a only
-- APK sha256:
-  `c9e70e8d468a8efd5e6a0b0f4eafb132cabf9acf3b3f0fa14f5b90cf457ba06a`
+- APK sha256 (7724075 bytes):
+  `36c6b372d80e51f8c4dad2671c2ddbf7fbfe9f27c5cb8dcc031fbedd6352b6d3`
 - `lib/arm64-v8a/libksud.so` is the bundled ksud (re-stripped by AGP)
 - APK certificate size `0x178` (376), sha256
   `fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`
