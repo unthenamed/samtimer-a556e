@@ -1,0 +1,9 @@
+[umh] start uid=0 ctx=u:r:kernel:s0 enf=Permissive
+[umh] mount namespace private
+[umh] bind mounted kdp
+ksud 5f7aab8c (uapi: 5)
+[ksu] begin uid=0 enf=Permissive
+[ksu] ctx=u:r:toolbox:s0
+[ksu] saved previous boot log: /data/local/tmp/samtimer/prev_kmsg.log 
+[ksu] dump_only: previous boot log saved, KSU not loaded
+[umh] outer rc=0
