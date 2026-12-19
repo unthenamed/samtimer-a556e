@@ -1,0 +1,14 @@
+total 4605
+drwx------  4 root   root      3452 2026-12-19 10:00 .
+drwxrwx--x 74 system system    4096 2026-12-19 10:07 ..
+-rw-r--r--  1 root   root         0 2026-12-19 10:00 .samtimer-probe
+drwxrwxrwx  7 root   root      3452 2026-12-18 17:35 ksu
+-rwxr-xr-x  1 root   root   4693608 2026-12-19 10:00 ksud
+drwxr-xr-x  2 root   root      3452 2026-11-24 17:23 modules
+total 4605
+drwx------  4 root   root      3452 2026-12-19 10:00 .
+drwxrwx--x 74 system system    4096 2026-12-19 10:07 ..
+-rw-r--r--  1 root   root         0 2026-12-19 10:09 .samtimer-probe
+drwxrwxrwx  7 root   root      3452 2026-12-18 17:35 ksu
+-rwxr-xr-x  1 root   root   4693608 2026-12-19 10:00 ksud
+drwxr-xr-x  2 root   root      3452 2026-11-24 17:23 modules
