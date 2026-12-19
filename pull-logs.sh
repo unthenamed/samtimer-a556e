@@ -48,17 +48,23 @@ adb $SER shell "ls -la $REMOTE 2>&1" | tr -d '\r' > "$OUT/listing.txt"
 FILES=(
 	umh-kdp.log
 	lateload_trace.log
+	lateload_exit
 	dmesg_after_load.log
 	dmesg_live.log
 	step.log
 	cleanup.ok
+	enforce_orig
 	umh-action.log
 	adb_ls.log
 	df.log
 	tmp_ls.log
 	ksud_help.txt
 	ksud_latehelp.txt
+	ksud_stage_before.txt
+	ksud_stage_after.txt
 	umh_action.sh
+	restore_state.sh
+	run_ts
 	prev_kmsg.log
 	dmesg_root.log
 	pstore_list.txt
@@ -96,10 +102,23 @@ for f in ksu_stage.sh set_ro_blocks.sh; do
 	adb $SER pull "/data/local/tmp/$f" "$OUT/$f" >/dev/null 2>&1 && pulled=$((pulled + 1)) || true
 done
 
+# Per-run archived logs: umh_action.sh rotates previous logs into
+# runs/<previous-run-ts>/ before a new run truncates them.
+if [ "$(adb $SER shell "[ -d $REMOTE/runs ] && echo yes" 2>/dev/null | tr -d '\r')" = yes ]; then
+	rm -rf "$OUT/runs"
+	if adb $SER pull "$REMOTE/runs" "$OUT/runs" >/dev/null 2>&1 && [ -d "$OUT/runs" ]; then
+		pulled=$((pulled + 1))
+	else
+		rm -rf "$OUT/runs"
+		missing="$missing runs(pull-failed)"
+	fi
+fi
+
 # Pull any extra regular files present in the remote directory.
 extra=$(adb $SER shell "ls -1 $REMOTE 2>/dev/null" | tr -d '\r')
 for f in $extra; do
 	case " ${FILES[*]} " in *" $f "*) continue ;; esac
+	[ "$f" = runs ] && continue
 	# Skip directories / weird names.
 	case "$f" in */*|.*) continue ;; esac
 	[ "$(adb $SER shell "[ -r $REMOTE/$f ] && echo yes" 2>/dev/null | tr -d '\r')" = yes ] || continue
@@ -122,6 +141,10 @@ done
 
 echo "[*] collected files:"
 find "$OUT" -maxdepth 1 -type f -printf '%f\t%s bytes\n' | sort
+if [ -d "$OUT/runs" ]; then
+	echo "[*] archived runs:"
+	find "$OUT/runs" -maxdepth 2 -type f -printf '%P\t%s bytes\n' | sort | head -200
+fi
 if [ -n "$missing" ]; then
 	echo "note: not collected:$missing"
 	echo "      absent            = never written (the run stopped before that step)"

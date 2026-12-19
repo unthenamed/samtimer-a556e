@@ -29,7 +29,7 @@ non-fixmap fallback.
 |-----------|--------|
 | Exploit chain (umhpipe) | ✅ Working (~15s) |
 | Root access | ✅ `uid=0`, `context=u:r:ksu:s0` |
-| SELinux | ✅ Enforcing (restored by `kernelsu.ko`) |
+| SELinux | ✅ Enforcing (safe restore when `kernelsu` is Live or absent) |
 | Kernel modules | ✅ `kernelsu` (SUSFS guard skipped on Samsung EL2) |
 | Manager | ✅ `Updates` (`gksglg.xqqehj.rfznpe`) |
 | Persistence | ❌ Per-boot only (reboot = re-run) |
@@ -73,13 +73,25 @@ sh stage.sh gate
 # 2. Full chain (root + KernelSU late-load, manager auto-install)
 sh stage.sh umhpipe
 
+# Optional: save previous-boot kernel log without loading kernelsu
+sh stage.sh dump
+
 # 3. Verify
-adb shell 'su -c id; getenforce; cat /proc/modules | grep -E "kernelsu|susfs"'
+adb shell 'su -c id; getenforce; cat /proc/modules | grep -E "kernelsu|susfs"; cat /sys/fs/selinux/enforce; cat /proc/sys/kernel/panic_on_warn'
 # uid=0(root) gid=0(root) context=u:r:ksu:s0
 # Enforcing
-# kernelsu 512000 1 - Live 0x0000000000000000 (O)
+# kernelsu 536576 4 - Live 0x0000000000000000 (O)
+# 1
+# 1
 # (no susfs_guard_lkm on Samsung: its fixmap .rodata patching is refused)
 ```
+
+Expected markers in `/tmp/samtimer-umhpipe.log` and the device log:
+`late_load_done`, `[ksu] module live`, `module_live`, `cleanup`,
+`[ksu] restored enforce=1 panic_on_warn=1`, `KSU_LOADED`,
+`[+] final enforce=1`, and **no** `KSU_MISSING` / `module NOT live`.
+An already-live module takes the `already_live` branch (no second
+late-load), still runs cleanup, and still restores Enforcing.
 
 `stage.sh` installs `a556e-manager.apk` before running the chain, so the
 kernel sees the manager as soon as the module loads. `ksud late-load`
@@ -111,12 +123,14 @@ From the machine with adb access to the phone:
 ```
 
 This pulls `umh-kdp.log`, `lateload_trace.log`, `dmesg_after_load.log`,
-`dmesg_live.log`, `step.log` (fsync'd breadcrumbs), `cleanup.ok`, the
-generated stage scripts, `prev_kmsg.log` / `prev_pstore_*.log` (previous
-boot), `dmesg`/`logcat` tail, and pstore attempts. New stage runs create
-their diagnostics with `umask 022` (`0644`), so they stay readable by
-`adb shell` after a reboot. Commit the `logs/` directory and push it when
-diagnosing a run; remove it from the repo once analysis is done.
+`dmesg_live.log`, `step.log` (fsync'd breadcrumbs), `cleanup.ok`,
+`enforce_orig`, the generated stage scripts, `prev_kmsg.log` /
+`prev_pstore_*.log` (previous boot), `dmesg`/`logcat` tail, pstore
+attempts, and the archived previous runs under `logs/runs/<timestamp>/`.
+New stage runs create their diagnostics with `umask 022` (`0644`), so they
+stay readable by `adb shell` after a reboot. Commit the `logs/` directory
+(never gitignored) and push it when diagnosing a run; remove it from the
+repo once analysis is done.
 
 After a late-load crash the device reboots and temp root is gone, so
 `/proc/last_kmsg` and pstore can no longer be read. `sh stage.sh dump`
@@ -154,16 +168,40 @@ crash), so the failed run's kernel log can be pulled.
     `cp_debug`, `efs`, `persist` (mounted RW or not boot-critical).
 - **Cleanup marker is reset** before every run, so a stale `done` from an
   earlier session cannot authorise freeing the spray pool early.
-- **SELinux restore is owned by `kernelsu.ko`.** The userspace chain never
-  writes `selinux_state.enforcing` after late-load (doing it before module
-  init finishes raced `kernelsu_init` and crashed `system_server` on OneUI
-  8); the `EXIT`/signal trap only restores enforcing when the module never
-  loaded, and always restores `panic_on_warn`.
+- **SELinux restore is safe and idempotent.** `umhpipe` saves the observed
+  pre-zero value in `/data/local/tmp/samtimer/enforce_orig`. The shared
+  `restore_state()` trap writes `/sys/fs/selinux/enforce` only when
+  `kernelsu` is absent or finished (`/proc/modules` state `Live`, or sysfs
+  `initstate` `live`), never while it is `Loading`/`Coming` — writing
+  during module init raced `kernelsu_init` and crashed `system_server` on
+  OneUI 8. A fresh load also enforces at the end of `kernelsu_init`.
+  If an earlier interrupted run left the device Permissive
+  (`enforce_orig=0`), cleanup normalizes it back to Enforcing=1. Every
+  path (`done`, `dump_only`, `already_live`, error/signal) restores
+  `panic_on_warn=1` and kills the dmesg sampler.
+- **Module-live checks use `/proc/modules`.** With `CONFIG_KSU_DEBUG`
+  unset, `kernelsu.ko` calls `kobject_del(&THIS_MODULE->mkobj.kobj)` at
+  the end of init, removing `/sys/module/kernelsu/initstate` while the
+  module is actually Live. All C and shell checks therefore test
+  `^kernelsu ... Live` in `/proc/modules`, so live runs no longer report
+  false `KSU_MISSING` / `module NOT live` and `set_ro_blocks.sh` runs.
+- **Daemonize parent exits.** `ksud`'s `daemonize_with()` restores the
+  original parent's `_exit(0)` after the intermediate daemon setup child
+  exits. The old `setsid()`/ignore-SIGHUP path let the original parent
+  continue `late-load` beside the grandchild, holding the `| tee` pipeline
+  open and duplicating work; now the pipeline returns immediately while
+  the detached grandchild loads `kernelsu.ko`.
 - **Do not `kill -9`/force-stop** the `samtimer` process while it is
   parked. It intentionally holds zombies/spray pages to avoid a kernel
   UAF; let it park until reboot.
-- **Logs are truncated per run** (`lateload_trace.log`), so repeated runs
-  do not grow `/data/local/tmp` without bound.
+- **Per-run log archival/rotation.** Before a new run truncates its
+  logs, `umh_action.sh` copies the previous run's files (including
+  `umh-kdp.log`, `step.log`, `lateload_trace.log`, dmesg snapshots,
+  `cleanup.ok`, `enforce_orig` is kept top-level as the current pre-zero
+  sample) into `/data/local/tmp/samtimer/runs/<previous-run-ts>/`, keeping
+  the newest 8 runs. `step.log` is cleared for the new run after
+  archiving, and `dump_only` preserves the previous report instead of
+  erasing it. `pull-logs.sh` pulls `runs/` recursively.
 - **Safe mode tracks what it disabled.** It only removes `disable` flags
   it created (`/data/adb/.samtimer-disabled-modules`), leaving modules the
   user disabled on purpose alone.
@@ -218,13 +256,14 @@ is the only target.
 ```
 uid=0(root) gid=0(root) context=u:r:ksu:s0
 Enforcing
-kernelsu 512000 1 - Live 0x0000000000000000 (O)
+kernelsu 536576 4 - Live 0x0000000000000000 (O)
 ```
 
 - **Time**: ~15s (0 zombies, SELinux Enforcing)
 - **Manager**: `Updates` (`gksglg.xqqehj.rfznpe`), v3.2.0-a556e (33569), uapi 5
-- **ksud**: custom, version 33571, spoofed manager defaults
-- **SELinux**: Restored to Enforcing by `kernelsu.ko` at end of late-load
+- **ksud**: custom, version 33572 (`f2fbb142`, uapi 5), spoofed manager defaults
+- **SELinux**: Restored to Enforcing safely after `kernelsu` is Live
+  (and on already-live/absent paths); never written while module loads
 - **Modules**: `kernelsu` Live; `susfs_guard_lkm` intentionally skipped on
   Samsung EL2 (its fixmap `.rodata` writes would reset the device)
 
@@ -250,8 +289,10 @@ kernelsu 512000 1 - Live 0x0000000000000000 (O)
 Bundled `assets/ksud`:
 
 - built from `unthenamed/KernelSU-Next-Samsung` branch `a556e`
-  (`v3.2.0` + A556E changes, including the Samsung SUSFS guard skip and
-  fixmap guard), version 33571 (30000 + commit count)
+  (`v3.2.0` + A556E changes, including the Samsung SUSFS guard skip,
+  fixmap guard, and parent-exit daemonize fix). Bundled build prints
+  version `33572` / `f2fbb142 (uapi: 5)`; version_code is
+  `30000 + commit count`
 - embeds both modules from our OSS objtree (the guard is embedded but
   skipped on Samsung EL2):
   - `android14-6.1_kernelsu.ko`: 604728 bytes,
@@ -264,8 +305,8 @@ Bundled `assets/ksud`:
 - manager identity baked into `kernelsu.ko`: package
   `gksglg.xqqehj.rfznpe`, cert size `0x178`
   (`fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`)
-- ksud sha256 (4694160 bytes):
-  `0a682b22bc50c6af6f9a7f8ddbf6e255343c757ccc3447b491237d8004e79b0b`
+- ksud sha256 (4693616 bytes):
+  `7c66bb140b27bdb4b92c9f6e6abac9c04b62ff1aedb7837c4e85be65e27827ff`
 
 Late-load (also what the exploit chain executes):
 
@@ -284,8 +325,8 @@ on Samsung it logs a skip and continues. The default manager package is
 - package: `gksglg.xqqehj.rfznpe`, launcher label **Updates**
 - versionName `v3.2.0-a556e`, versionCode `33569`, uapi 5
 - minSdk 26, target/compile SDK 36, arm64-v8a only
-- APK sha256 (7724075 bytes):
-  `36c6b372d80e51f8c4dad2671c2ddbf7fbfe9f27c5cb8dcc031fbedd6352b6d3`
+- APK sha256 (7724167 bytes):
+  `a72f6b784bdba3ae941a5034fe54eb306b983b11b08b865e8617d6f6fbac8803`
 - `lib/arm64-v8a/libksud.so` is the bundled ksud (re-stripped by AGP)
 - APK certificate size `0x178` (376), sha256
   `fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`
