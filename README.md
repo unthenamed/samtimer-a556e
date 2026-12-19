@@ -261,7 +261,7 @@ kernelsu 536576 4 - Live 0x0000000000000000 (O)
 
 - **Time**: ~15s (0 zombies, SELinux Enforcing)
 - **Manager**: `Updates` (`gksglg.xqqehj.rfznpe`), v3.2.0-a556e (33569), uapi 5
-- **ksud**: custom, version 33572 (`f2fbb142`, uapi 5), spoofed manager defaults
+- **ksud**: custom, version 33574 (`24c30c21`, uapi 5), spoofed manager defaults
 - **SELinux**: Restored to Enforcing safely after `kernelsu` is Live
   (and on already-live/absent paths); never written while module loads
 - **Modules**: `kernelsu` Live; `susfs_guard_lkm` intentionally skipped on
@@ -290,13 +290,14 @@ Bundled `assets/ksud`:
 
 - built from `unthenamed/KernelSU-Next-Samsung` branch `a556e`
   (`v3.2.0` + A556E changes, including the Samsung SUSFS guard skip,
-  fixmap guard, and parent-exit daemonize fix). Bundled build prints
-  version `33572` / `f2fbb142 (uapi: 5)`; version_code is
-  `30000 + commit count`
+  fixmap guard, parent-exit daemonize fix, and app-UID kprobe trace
+  hiding for `/proc/modules`, `/proc/kallsyms`, and the OOT taint bit).
+  Bundled build prints version `33574` / `24c30c21 (uapi: 5)`;
+  version_code is `30000 + commit count`
 - embeds both modules from our OSS objtree (the guard is embedded but
   skipped on Samsung EL2):
-  - `android14-6.1_kernelsu.ko`: 604728 bytes,
-    sha256 `0f3559ab55a7815e4251663eef9c76820f1236f3a5f35b1aac5d6dcd2072a098`
+  - `android14-6.1_kernelsu.ko`: 616424 bytes,
+    sha256 `46329266346ff14018ee1c3b962f791ca7189c41660e817ecb4cece8af71ba7e`
   - `android14-6.1_susfs_guard_lkm.ko`: 888856 bytes,
     sha256 `70e7b2cd77c281865638eb3cb984f24434f9930fbc566720ce432f99e099019d`
 - vermagic for both:
@@ -305,8 +306,8 @@ Bundled `assets/ksud`:
 - manager identity baked into `kernelsu.ko`: package
   `gksglg.xqqehj.rfznpe`, cert size `0x178`
   (`fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`)
-- ksud sha256 (4693616 bytes):
-  `7c66bb140b27bdb4b92c9f6e6abac9c04b62ff1aedb7837c4e85be65e27827ff`
+- ksud sha256 (4697456 bytes):
+  `a7d0d4de3d0d539f9fd02ee1f9625982753feb539f51ab98c5f598cc50604f52`
 
 Late-load (also what the exploit chain executes):
 
@@ -325,8 +326,8 @@ on Samsung it logs a skip and continues. The default manager package is
 - package: `gksglg.xqqehj.rfznpe`, launcher label **Updates**
 - versionName `v3.2.0-a556e`, versionCode `33569`, uapi 5
 - minSdk 26, target/compile SDK 36, arm64-v8a only
-- APK sha256 (7724167 bytes):
-  `a72f6b784bdba3ae941a5034fe54eb306b983b11b08b865e8617d6f6fbac8803`
+- APK sha256 (7728419 bytes):
+  `8140dd1726ad58e2ff68a5c727307812c4f9024f0848e67c86d7f8c6607eac68`
 - `lib/arm64-v8a/libksud.so` is the bundled ksud (re-stripped by AGP)
 - APK certificate size `0x178` (376), sha256
   `fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`
