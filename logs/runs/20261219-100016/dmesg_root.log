@@ -1,0 +1,1471 @@
+[ 1006.853985] abox-vdma abox-vdma.107: abox_vdma_trigger[p](0)
+[ 1006.855293] abox 14e50000.abox: asrc_event(ABOX SPUM ASRC9, 8)
+[ 1006.855315] abox 14e50000.abox: asrc_event(ABOX SPUS ASRC3, 8)
+[ 1006.855371] abox 14e50000.abox: nsrc_event(9, 8)
+[ 1006.856492] abox-wdma 14e53800.abox-wdma: abox_wdma_mute_stream(1)
+[ 1006.856664] abox-wdma 14e53900.abox-wdma: abox_wdma_mute_stream(1)
+[ 1006.856769] abox-if 14e50c20.abox-uaif: abox_uaif_mute_stream[P](1)
+[ 1006.858002] tas25xx 5-0048: tas25xx_mute_stream, stream Playback mute 1
+[ 1006.858020] [SYNC_IPC] ti_smartpa_read: 
+[ 1006.858032] abox 14e50000.abox: abox_qos_request_aud(0x7007, 267000)
+[ 1006.858423] [SYNC_IPC] abox_synchronized_ipc_ti_handler: irq = 5, res_id=0x4d2, is_read=1 offset=268963568, size=32, value0=0
+[ 1006.858466] [SYNC_IPC] abox_synchronized_ipc_ti_handler: irq = 5, res_id=0x4d2, is_read=1 offset=268963568, size=32, value0=0x0
+[ 1006.859349] abox 14e50000.abox: abox_qos_request_aud(0x7007, 0)
+[ 1006.859408] [TI-SmartPA:tas25xx_update_big_data] Emax[0] 0(00.00), Tmax[0] 33, EOcount[0] 0, TOcount[0] 0
+[ 1006.859421] [SYNC_IPC] ti_smartpa_read: 
+[ 1006.859427] abox 14e50000.abox: abox_qos_request_aud(0x7007, 267000)
+[ 1006.859763] [SYNC_IPC] abox_synchronized_ipc_ti_handler: irq = 5, res_id=0x4d2, is_read=1 offset=268570378, size=8, value0=0
+[ 1006.859796] [SYNC_IPC] abox_synchronized_ipc_ti_handler: irq = 5, res_id=0x4d2, is_read=1 offset=268570378, size=8, value0=0x0
+[ 1006.859894] abox 14e50000.abox: abox_qos_request_aud(0x7007, 0)
+[ 1006.859919] [TI-SmartPA:tas25xx_update_big_data] LE Flag Detection Ch=0 detected=0, count=0, Total Count=0
+[ 1006.859930] [SYNC_IPC] ti_smartpa_read: 
+[ 1006.859935] abox 14e50000.abox: abox_qos_request_aud(0x7007, 267000)
+[ 1006.860530] [SYNC_IPC] abox_synchronized_ipc_ti_handler: irq = 5, res_id=0x4d2, is_read=1 offset=537399024, size=32, value0=0
+[ 1006.860559] [SYNC_IPC] abox_synchronized_ipc_ti_handler: irq = 5, res_id=0x4d2, is_read=1 offset=537399024, size=32, value0=0x0
+[ 1006.860717] abox 14e50000.abox: abox_qos_request_aud(0x7007, 0)
+[ 1006.860735] [TI-SmartPA:tas25xx_update_big_data] Emax[1] 0(00.00), Tmax[1] 33, EOcount[1] 0, TOcount[1] 0
+[ 1006.860743] [SYNC_IPC] ti_smartpa_read: 
+[ 1006.860747] abox 14e50000.abox: abox_qos_request_aud(0x7007, 267000)
+[ 1006.861115] [SYNC_IPC] abox_synchronized_ipc_ti_handler: irq = 5, res_id=0x4d2, is_read=1 offset=537005834, size=8, value0=0
+[ 1006.861145] [SYNC_IPC] abox_synchronized_ipc_ti_handler: irq = 5, res_id=0x4d2, is_read=1 offset=537005834, size=8, value0=0x0
+[ 1006.861238] abox 14e50000.abox: abox_qos_request_aud(0x7007, 0)
+[ 1006.861269] [TI-SmartPA:tas25xx_update_big_data] LE Flag Detection Ch=1 detected=0, count=0, Total Count=0
+[ 1006.861567] abox-rdma 14e51700.abox-rdma: abox_rdma_mute_stream(1)
+[ 1006.861734] abox-rdma 14e51300.abox-rdma: abox_rdma_mute_stream(1)
+[ 1006.861857] abox-wdma 14e53800.abox-wdma: abox_wdma_close
+[ 1006.861884] abox-wdma 14e53800.abox-wdma: abox_qos_request_aud(0xda100078, 0)
+[ 1006.861952] abox-wdma 14e53900.abox-wdma: abox_wdma_close
+[ 1006.861969] abox-wdma 14e53900.abox-wdma: abox_qos_request_aud(0xda100079, 0)
+[ 1006.861982] abox 14e50000.abox: ABOX SPUM ASRC9 off
+[ 1006.862013] abox 14e50000.abox: abox_qos_request_fw0(0xb001200, 0)
+[ 1006.862030] abox-if 14e50c20.abox-uaif: abox_qos_request_aud(0xda100051, 0)
+[ 1006.862056] abox-rdma 14e51700.abox-rdma: abox_rdma_close
+[ 1006.862218] abox-rdma 14e51700.abox-rdma: abox_qos_request_aud(0xda100067, 0)
+[ 1006.862236] abox 14e50000.abox: ABOX SPUS ASRC7 off
+[ 1006.862253] abox-rdma 14e51300.abox-rdma: abox_rdma_close
+[ 1006.862268] abox-rdma 14e51300.abox-rdma: abox_qos_request_aud(0xda100063, 0)
+[ 1006.862291] abox-vdma abox-vdma.107: abox_vdma_close[p]
+[ 1006.862335] abox 14e50000.abox: abox_qos_request_fw0(0xb001200, 0)
+[ 1006.864151] abox-tplg 0.abox-tplg: pipeline ABOX VDSP3 : rdmas-vpcmout
+[ 1006.865728] abox 14e50000.abox: abox_qos_request_fw0(0xcde1, 0)
+[ 1006.865865] abox-tplg 0.abox-tplg: pipeline ABOX VDSP0 : none
+[ 1006.867304] abox-tplg 0.abox-tplg: pipeline ABOX VDSP1 : none
+[ 1006.868549] abox 14e50000.abox: asrc_event(ABOX SPUM ASRC4, 8)
+[ 1006.868578] abox 14e50000.abox: asrc_event(ABOX SPUS ASRC7, 8)
+[ 1006.868640] tas25xx 5-0048: SND_SOC_DAPM_PRE_PMD
+[ 1006.868651] tas25xx 5-0048: tas25xx_set_power_state: state TAS_POWER_SHUTDOWN
+[ 1006.869309] tas25xx 5-0048: ch=1 Cmd = CMD_SINGLE_WRITE B:P:R 00:00:5b, value=ff, ret=0
+[ 1006.869852] tas25xx 5-0048: ch=1 Cmd = CMD_SINGLE_WRITE B:P:R 00:00:5d, value=ff, ret=0
+[ 1006.870415] tas25xx 5-0048: ch=1 Cmd = CMD_SINGLE_WRITE B:P:R 00:00:5e, value=ff, ret=0
+[ 1006.870874] tas25xx 5-0048: ch=1 Cmd = CMD_SINGLE_WRITE B:P:R 00:00:5f, value=ff, ret=0
+[ 1006.870888] tas25xx 5-0048: ch-1 tas25xx_set_pre_powerdown profile music_18dB_bottom pre_power_down
+[ 1006.871340] tas25xx 5-0048: ch=1 Cmd = CMD_SINGLE_WRITE B:P:R 00:00:02, value=02, ret=0
+[ 1006.871352] tas25xx 5-0048: ch-1 tas25xx_set_post_powerdown profile music_18dB_bottom post_power_down
+[ 1006.871540] tas25xx 5-0048: ch=1 Cmd = CMD_SINGLE_WRITE B:P:R 00:00:00, value=00, ret=0
+[ 1006.871552] tas25xx 5-0048: ch=1 Cmd = CMD_DELAY delay=14(20)
+[ 1006.899631] abox 14e50000.abox: nsrc_event(4, 8)
+[ 1006.901222] abox-if 14e50c20.abox-uaif: abox_if_disable_qchannel(0)
+[ 1006.901319] abox-if 14e50c20.abox-uaif: abox_if_cfg_gpio(idle)
+[ 1006.908628] abox 14e50000.abox: width_put(0x15, 24)
+[ 1006.908979] tas25xx: setting profile 1
+[ 1006.954316] sec_bat_usb_conn_check_work: usb_conn_check_cnt(5)
+[ 1006.957716] sec_usb_conn_slope_check: prev_usb_temp(381) -> cur_usb_temp(381), usb_temp_gap(0)
+[ 1006.957756] sec_usb_conn_slope_check: usb_temp_sum(3), valid_temp_cnt(5)
+[ 1006.957773] sec_usb_conn_gap_check: thm1_temp(381), thm2_temp(421), gap(0)
+[ 1006.966955] tas25xx 5-0048: irq_work_routine
+[ 1006.967013] tas25xx 5-0048: irq_no=498(gpio=45), disabling IRQ
+[ 1006.968648] tas25xx 5-0048: INTR: ch=0 reg=0x60(96), value=0x 1(1)
+[ 1006.969415] tas25xx 5-0048: INTR: ch=0 reg=0x62(98), value=0x 0(0)
+[ 1006.970194] tas25xx 5-0048: INTR: ch=0 reg=0x63(99), value=0x 0(0)
+[ 1006.971013] tas25xx 5-0048: INTR: ch=0 reg=0x64(100), value=0x 0(0)
+[ 1006.971704] tas25xx 5-0048: INTR: ch=1 reg=0x60(96), value=0x 1(1)
+[ 1006.974085] tas25xx 5-0048: INTR: ch=1 reg=0x62(98), value=0x f(15)
+[ 1006.974988] tas25xx 5-0048: INTR: ch=1 reg=0x63(99), value=0x 0(0)
+[ 1006.975607] tas25xx 5-0048: INTR: ch=1 reg=0x64(100), value=0x 0(0)
+[ 1006.975654] tas25xx 5-0048: irq_no=498(gpio=45), enabled irq
+[ 1007.012535] [SHUB] [M] #->Lux:4,m:1,b:67,ch0:455.73,ch1:18.99,lc0min:455.73,lc1min:0.00,sc0del:96.17,sc1del:18.99,ac(thd:12,cnt:0,amp:0.00,lux:5),m1lux:4
+[ 1007.019750] show_cod: 7 callbacks suppressed
+[ 1007.019786] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1007.021671] wlbt: wlan0: - show_cod: BP: G-COD: 2 NETDEV-COD: 2 AC-COD: [BE:2 BK:0 VI:0 VO:0]
+[ 1007.021784] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1007.046480] panel-drv:I:panel_bl_set_brightness: bl-0 br:64 nit:84 acl:1 cnt:42
+[ 1007.049442] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(64) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1007.049519] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1019024323825
+[ 1007.079680] PM: Pending Wakeup Sources: wlan_ma usb_notify sec-battery-usb-thm-check sec-battery-vbus dwc3-otg 148c0000.drmdsim 14940000.drmdecon 
+[ 1007.080223] exynos_tmu_get_curr_temp_all: 47,48,45,46,46,47
+[ 1007.203053] dummy 6-003b: s2mf301_get_vbat: vbat (4083)
+[ 1007.205023] dummy 6-003b: s2mf301_get_current: current (941)mA
+[ 1007.263986] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 47 send_buf_len 4 ts 1019238787966
+[ 1007.264133] [SHUB] set_light_brightness( 122) : 63
+[ 1007.280264] panel-drv:I:panel_bl_set_brightness: bl-0 br:63 nit:82 acl:1 cnt:43
+[ 1007.284357] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(63) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1007.284440] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1019259243942
+[ 1007.292709] [SHUB] [M] #>it miss
+[ 1007.529625] panel-drv:I:panel_bl_set_brightness: bl-0 br:62 nit:80 acl:1 cnt:44
+[ 1007.532724] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(62) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1007.532787] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1019507593278
+[ 1007.763771] panel-drv:I:panel_bl_set_brightness: bl-0 br:61 nit:79 acl:1 cnt:45
+[ 1007.767595] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(61) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1007.767681] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1019742486286
+[ 1007.814972] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1007.910658] abox 14e50000.abox: abox_qos_request_fw0(0x72766f67, 267000)
+[ 1007.910912] abox 14e50000.abox: abox_qos_request_aud(0x72766f67, 267000)
+[ 1007.912019] abox 14e50000.abox: pm qos aud: 267000kHz, max: 1180000kHz(at 1007.912005740)
+[ 1007.974429] sec_bat_usb_conn_check_work: usb_conn_check_cnt(6)
+[ 1007.977487] sec_usb_conn_slope_check: prev_usb_temp(381) -> cur_usb_temp(381), usb_temp_gap(0)
+[ 1007.977511] sec_usb_conn_slope_check: usb_temp_sum(3), valid_temp_cnt(6)
+[ 1007.977528] sec_usb_conn_gap_check: thm1_temp(381), thm2_temp(421), gap(0)
+[ 1007.996819] panel-drv:I:panel_bl_set_brightness: bl-0 br:60 nit:77 acl:1 cnt:46
+[ 1007.999850] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(60) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1007.999914] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1019974719997
+[ 1008.032529] [SHUB] [M] AR--635,-4,4063 2
+[ 1008.206001] dummy 6-003b: s2mf301_get_vbat: vbat (4123)
+[ 1008.208940] dummy 6-003b: s2mf301_get_current: current (942)mA
+[ 1008.214431] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 47 send_buf_len 4 ts 1020189232028
+[ 1008.214538] [SHUB] set_light_brightness( 122) : 59
+[ 1008.229392] panel-drv:I:panel_bl_set_brightness: bl-0 br:59 nit:75 acl:1 cnt:47
+[ 1008.232040] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(59) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1008.232104] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1020206909099
+[ 1008.242468] !@   8,0 r 532405 14763776 w 181650 3493636 d 23169 1520252 f 3358 15195 iot 85872 110288 th 0 0 0 pt 0 inp 0 0 1008.231 
+[ 1008.247544] !@ Read_top(KB): kworker/u16:0(31220) 768 kworker/u16:12(4464) 512 audio.service(1327) 256 
+[ 1008.247794] !@ Write_top(KB): kworker/u16:0(31220) 2208 appmanager:auth(29865) 24 kworker/u16:12(4464) 24 
+[ 1008.390808] abox 14e50000.abox: abox_qos_request_fw0(0x72766f67, 0)
+[ 1008.391087] abox 14e50000.abox: abox_qos_request_aud(0x72766f67, 0)
+[ 1008.449677] show_cod: 9 callbacks suppressed
+[ 1008.449726] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1008.449871] wlbt: wlan0: - show_cod: BP: G-COD: 2 NETDEV-COD: 2 AC-COD: [BE:2 BK:0 VI:0 VO:0]
+[ 1008.451239] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 47 send_buf_len 4 ts 1020426042380
+[ 1008.451326] [SHUB] set_light_brightness( 122) : 58
+[ 1008.452904] [SHUB] [M] #>it miss
+[ 1008.462684] panel-drv:I:panel_bl_set_brightness: bl-0 br:58 nit:74 acl:1 cnt:48
+[ 1008.465547] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(58) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1008.465619] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1020440423005
+[ 1008.517725] wlbt: wlan0: - show_cod: BP: G-COD: 3 NETDEV-COD: 3 AC-COD: [BE:3 BK:0 VI:0 VO:0]
+[ 1008.550786] abox 14e50000.abox: abox_qos_request_fw0(0x72766f67, 0)
+[ 1008.550909] abox 14e50000.abox: abox_qos_request_aud(0x72766f67, 0)
+[ 1008.597701] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1008.710650] abox 14e50000.abox: abox_qos_request_fw0(0x72766f67, 0)
+[ 1008.710740] abox 14e50000.abox: abox_qos_request_aud(0x72766f67, 0)
+[ 1008.711240] panel-drv:I:panel_bl_set_brightness: bl-0 br:57 nit:72 acl:1 cnt:49
+[ 1008.712108] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(57) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1008.712159] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1020686964646
+[ 1008.820227] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1008.870883] abox 14e50000.abox: abox_qos_request_fw0(0x72766f67, 0)
+[ 1008.871018] abox 14e50000.abox: abox_qos_request_aud(0x72766f67, 0)
+[ 1008.872026] [SHUB] accelerometer_sensor(1) : -685, 32, 4088 (1020842080507) (10ms, 200ms)
+[ 1008.872107] [SHUB] gyro_sensor(4) : -89, 41, 189 (1020826082421) (20ms, 0ms)
+[ 1008.872132] [SHUB] sig_motion_sensor(17) : 1ms, 0ms(0)
+[ 1008.872156] [SHUB] step_cnt_sensor(19) : 0 0(87550042148) (200ms, 0ms)
+[ 1008.872179] [SHUB] device_orientation(27) : 20ms, 0ms(1013385111718)
+[ 1008.872201] [SHUB] auto_brightness(37) : 6, 0, 58 (1020666125703) (200ms, 0ms)
+[ 1008.872228] [SHUB] flip_cover_detector(42) : 0, 0, -2, -12, -10, -10, 0, 0, 0 / 0, 0, 0, 0 (99540395273) (240ms, 0ms)
+[ 1008.872263] [SHUB] light_seamless_sensor(55) : 10ms, 0ms(383760863398)
+[ 1008.872285] [SHUB] pedometer(3), last event ts = (0)
+[ 1008.872306] [SHUB] activity tracker(26), last event ts = (0)
+[ 1008.872324] [SHUB] slocation(55), last event ts = (0)
+[ 1008.872343] [SHUB] change location trigger(61), last event ts = (0)
+[ 1008.872360] [SHUB] free fall detection(62), last event ts = (0)
+[ 1008.872389] [SHUB]      debug_work_func( 130) :  (2026/12/18 02:15:26) FW(0):25090800, Sensor state: 0xf41c7cda4f4036, En: 0x800421080a0012, Reset cnt: 0[0 : C 0(0, 0), N 0, 0, 0], Cal result : [M:P, P:N]
+[ 1008.946946] panel-drv:I:panel_bl_set_brightness: bl-0 br:56 nit:71 acl:1 cnt:50
+[ 1008.949208] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(56) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1008.949282] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1020924087263
+[ 1008.998306] sec_bat_usb_conn_check_work: usb_conn_check_cnt(7)
+[ 1009.001672] sec_usb_conn_slope_check: prev_usb_temp(381) -> cur_usb_temp(381), usb_temp_gap(0)
+[ 1009.001728] sec_usb_conn_slope_check: usb_temp_sum(3), valid_temp_cnt(7)
+[ 1009.001745] sec_usb_conn_gap_check: thm1_temp(381), thm2_temp(420), gap(0)
+[ 1009.017936] abox 14e50000.abox: abox_sysevent_shutdown: shutdown callback
+[ 1009.018040] abox 14e50000.abox: abox_disable
+[ 1009.022378] abox 14e50000.abox: Skip audio pad retention control
+[ 1009.022648] abox 14e50000.abox: request pcmc osc
+[ 1009.022742] abox 14e50000.abox: abox_qos_apply_aud_base(0)
+[ 1009.092481] [SHUB] [M] #->Lux:6,m:1,b:58,ch0:813.80,ch1:50.42,lc0min:813.80,lc1min:32.55,sc0del:396.16,sc1del:17.87,ac(thd:12,cnt:0,amp:0.00,lux:8),m1lux:6
+[ 1009.177014] panel-drv:I:panel_bl_set_brightness: bl-0 br:55 nit:69 acl:1 cnt:51
+[ 1009.178586] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(55) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1009.178616] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1021153424802
+[ 1009.205471] dummy 6-003b: s2mf301_get_vbat: vbat (4123)
+[ 1009.206383] dummy 6-003b: s2mf301_get_current: current (868)mA
+[ 1009.364132] [SHUB] [M] AR--1221,-184,3976 2
+[ 1009.395781] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 47 send_buf_len 4 ts 1021370584177
+[ 1009.395884] [SHUB] set_light_brightness( 122) : 54
+[ 1009.410804] panel-drv:I:panel_bl_set_brightness: bl-0 br:54 nit:67 acl:1 cnt:52
+[ 1009.413027] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(54) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1009.413066] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1021387873552
+[ 1009.565369] show_cod: 23 callbacks suppressed
+[ 1009.565405] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1009.565519] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1009.662015] panel-drv:I:panel_bl_set_brightness: bl-0 br:53 nit:66 acl:1 cnt:53
+[ 1009.664634] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(53) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1009.664695] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1021639500622
+[ 1009.826300] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1009.879187] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1009.896216] panel-drv:I:panel_bl_set_brightness: bl-0 br:52 nit:64 acl:1 cnt:54
+[ 1009.899373] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(52) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1009.899441] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1021874246638
+[ 1010.023406] sec_bat_usb_conn_check_work: usb_conn_check_cnt(8)
+[ 1010.026688] sec_usb_conn_slope_check: prev_usb_temp(381) -> cur_usb_temp(381), usb_temp_gap(0)
+[ 1010.026733] sec_usb_conn_slope_check: usb_temp_sum(3), valid_temp_cnt(8)
+[ 1010.026758] sec_usb_conn_gap_check: thm1_temp(381), thm2_temp(419), gap(0)
+[ 1010.128742] panel-drv:I:panel_bl_set_brightness: bl-0 br:51 nit:63 acl:1 cnt:55
+[ 1010.131380] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(51) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1010.131469] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1022106274489
+[ 1010.208527] dummy 6-003b: s2mf301_get_vbat: vbat (4123)
+[ 1010.209955] dummy 6-003b: s2mf301_get_current: current (954)mA
+[ 1010.248973] !@   8,0 r 532458 14774412 w 181651 3493640 d 23169 1520252 f 3358 15195 iot 86008 110411 th 0 0 0 pt 0 inp 0 0 1010.238 
+[ 1010.363483] panel-drv:I:panel_bl_set_brightness: bl-0 br:50 nit:60 acl:1 cnt:56
+[ 1010.367527] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(50) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1010.367637] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1022342442341
+[ 1010.598087] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 47 send_buf_len 4 ts 1022572885896
+[ 1010.598365] [SHUB] set_light_brightness( 122) : 49
+[ 1010.605031] show_cod: 3 callbacks suppressed
+[ 1010.605079] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1010.612470] panel-drv:I:panel_bl_set_brightness: bl-0 br:49 nit:59 acl:1 cnt:57
+[ 1010.616107] [SHUB] panel_notifier_callback( 252) : PANEL_EVENT_BL_STATE_CHANGED, level(49) aor(0) acl_status(1) acl_val(1) resolution(1)
+
+[ 1010.616171] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 5 subcmd 139 send_buf_len 20 ts 1022590975817
+[ 1010.633360] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1010.633536] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1010.699570] [SHUB] [M] AR--674,-90,3986 2
+[ 1010.791751] [SHUB] [M] PD:RC(0,0),OF(0),EX(V0/0,C0/0),
+[ 1010.840736] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1011.046532] sec_bat_usb_conn_check_work: usb_conn_check_cnt(9)
+[ 1011.049740] sec_usb_conn_slope_check: prev_usb_temp(381) -> cur_usb_temp(381), usb_temp_gap(0)
+[ 1011.049774] sec_usb_conn_slope_check: usb_temp_sum(3), valid_temp_cnt(9)
+[ 1011.049798] sec_usb_conn_gap_check: thm1_temp(381), thm2_temp(419), gap(0)
+[ 1011.091749] [SHUB] [M] #->Lux:6,m:1,b:49,ch0:781.25,ch1:35.15,lc0min:781.25,lc1min:21.70,sc0del:375.05,sc1del:13.45,ac(thd:12,cnt:0,amp:0.00,lux:7),m1lux:7
+[ 1011.211197] dummy 6-003b: s2mf301_get_vbat: vbat (4123)
+[ 1011.213335] dummy 6-003b: s2mf301_get_current: current (949)mA
+[ 1011.309519] wlbt: wlan0: - ba_consume_frame_or_get_buffer_index: old frame, drop: sn=3967, expected_sn=3968
+[ 1011.366029] __ufs_sec_wb_ctrl(enable) is done, ret=0.
+[ 1011.392760] cpif: LNK-TX(18): f8 ec 12 00 0e 00 12 00 05 06 02 00 05 00 70 00 ...
+[ 1011.400434] cpif: LNK-RX(16): f8 ec 10 00 0c 00 68 12 05 06 02 00 03 01 90 00
+[ 1011.401290] cpif: LNK-TX(35): f8 ec 23 00 1f 00 13 00 05 06 02 00 16 01 a4 04 ...
+[ 1011.415958] cpif: LNK-RX(121): f8 ec 79 00 75 00 69 13 05 06 02 00 6c 6f 68 84 ...
+[ 1011.435349] cpif: LNK-TX(22): f8 ec 16 00 12 00 14 00 05 06 02 00 09 81 e2 91 ...
+[ 1011.452558] cpif: LNK-RX(154): f8 ec 9a 00 96 00 6a 14 05 06 02 00 8d bf 22 81 ...
+[ 1011.479114] cpif: LNK-TX(18): f8 ec 12 00 0e 00 15 00 05 06 02 00 05 00 70 80 ...
+[ 1011.489473] cpif: LNK-RX(15): f8 ec 0f 00 0b 00 6b 15 05 06 02 00 02 90 00
+[ 1011.537335] cpif: LNK-TX(18): f8 ec 12 00 0e 00 16 00 05 06 02 00 05 00 70 00 ...
+[ 1011.543606] cpif: LNK-RX(16): f8 ec 10 00 0c 00 6c 16 05 06 02 00 03 01 90 00
+[ 1011.544842] cpif: LNK-TX(35): f8 ec 23 00 1f 00 17 00 05 06 02 00 16 01 a4 04 ...
+[ 1011.558587] cpif: LNK-RX(121): f8 ec 79 00 75 00 6d 17 05 06 02 00 6c 6f 68 84 ...
+[ 1011.581858] cpif: LNK-TX(53): f8 ec 35 00 31 00 18 00 05 06 02 00 28 81 e2 91 ...
+[ 1011.588411] cpif: LNK-RX(20): f8 ec 14 00 10 00 6e 18 05 06 02 00 07 bf 2d 02 ...
+[ 1011.609817] cpif: LNK-TX(18): f8 ec 12 00 0e 00 19 00 05 06 02 00 05 00 70 80 ...
+[ 1011.613098] show_cod: 10 callbacks suppressed
+[ 1011.613129] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1011.613213] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1011.614599] cpif: LNK-RX(15): f8 ec 0f 00 0b 00 6f 19 05 06 02 00 02 90 00
+[ 1011.616815] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1011.845304] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1011.856584] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1012.031438] [SHUB] [M] AR--925,-2,4028 2
+[ 1012.070471] sec_bat_usb_conn_check_work: usb_conn_check_cnt(10)
+[ 1012.073718] sec_usb_conn_slope_check: prev_usb_temp(381) -> cur_usb_temp(381), usb_temp_gap(0)
+[ 1012.073751] sec_usb_conn_slope_check: usb_temp_sum(3), valid_temp_cnt(10)
+[ 1012.073774] sec_usb_conn_slope_check: usb_temp_gap_avg(0)
+[ 1012.073799] sec_usb_conn_gap_check: thm1_temp(381), thm2_temp(418), gap(0)
+[ 1012.121069] wlbt: slsi_rx_event_log_print: WIFI_EVENT_ROAM_SCAN_STARTED, SSID:DEWI, Scan Type:Soft Cached scan, Channel List:3 
+[ 1012.121151] wlbt: slsi_rx_event_log_print: WIFI_EVENT_ROAM_SEARCH_STARTED, Roaming Type : Legacy, RSSI:-76, Deauth Reason:0x0000, RSSI Threshold:-75,Channel Utilisation:0, Roam Reason: WIFI_ROAMING_SEARCH_REASON_LOW_RSSI, Expired Timer Value: 0
+[ 1012.125819] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1012.211537] dummy 6-003b: s2mf301_get_vbat: vbat (4121)
+[ 1012.213601] dummy 6-003b: s2mf301_get_current: current (893)mA
+[ 1012.224177] wlbt: dump_roam_scan_result: WIFI_EVENT_ROAM_SCAN_RESULT, Current AP, BSSID:fc:**:**:**:26:06, RSSI:-76, CU:0, Score:58.40, TP Score:42804
+[ 1012.224305] wlbt: slsi_rx_event_log_print: WIFI_EVENT_ROAM_SCAN_COMPLETE, Scan Type:Soft Cached scan
+[ 1012.224397] wlbt: slsi_rx_event_log_print: WIFI_EVENT_ROAM_SCAN_COMPLETE, [ROAM] RESULT NO_ROAM BSSID:fc:**:**:**:26:06, Status:1
+[ 1012.224492] wlbt: slsi_rx_event_log_print: VENDOR_EVENT_501, Param1: 1, Param2: 18, FW Time: 18446743524641615886
+[ 1012.224574] wlbt: slsi_rx_event_log_print: WIFI_EVENT_ROAM_RSSI_THRESHOLD, Full scan count:1, RSSI Threshold:-81, CU RSSI Threshold:-60, CU Threshold:70
+[ 1012.226626] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1012.251380] !@   8,0 r 532474 14774812 w 181802 3494248 d 23169 1520252 f 3367 15212 iot 86048 110439 th 0 0 0 pt 0 inp 0 0 1012.240 
+[ 1012.252165] !@ Read_top(KB): kworker/u16:2(75) 10496 wpa_supplicant(2402) 344 ndroid.systemui(3059) 104 
+[ 1012.252336] !@ Write_top(KB): f2fs_ckpt-254:7(3258) 160 kworker/u16:2(75) 8 .devicesecurity(928) 4 
+[ 1012.395644] __ufs_sec_wb_ctrl(disable) is done, ret=0.
+[ 1012.647586] show_cod: 8 callbacks suppressed
+[ 1012.647641] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1012.648696] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1012.649036] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1012.851289] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1013.090638] [SHUB] [M] #->Lux:4,m:1,b:49,ch0:585.94,ch1:40.35,lc0min:585.94,lc1min:21.70,sc0del:61.17,sc1del:18.64,ac(thd:12,cnt:0,amp:0.00,lux:3),m1lux:4
+[ 1013.095122] sec_bat_usb_conn_check_work: usb_conn_check_cnt(11)
+[ 1013.214285] dummy 6-003b: s2mf301_get_vbat: vbat (4121)
+[ 1013.215766] dummy 6-003b: s2mf301_get_current: current (984)mA
+[ 1013.361974] [SHUB] [M] AR--700,-176,4055 2
+[ 1013.664136] show_cod: 6 callbacks suppressed
+[ 1013.664276] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1013.664434] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1013.685995] dummy 6-003b: s2mf301_get_avgcurrent: avg current (816)mA
+[ 1013.842258] dummy 6-003b: s2mf301_get_vbat: vbat (4121)
+[ 1013.848368] dummy 6-003b: s2mf301_get_avgvbat: avgvbat (4111 : 0xc7, 0x41)
+[ 1013.849547] dummy 6-003b: s2mf301_get_current: current (973)mA
+[ 1013.850971] dummy 6-003b: s2mf301_get_avgcurrent: avg current (836)mA
+[ 1013.857751] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1013.860102] dummy 6-003b: s2mf301_runtime_reset_wa: OTP 52(56) 53(30), current 52(56) 53(30), 0x1F(00), 0x1E(03)
+[ 1013.862327] dummy 6-003b: s2mf301_get_avgcurrent: avg current (836)mA
+[ 1013.867709] dummy 6-003b: s2mf301_get_avgvbat: avgvbat (4111 : 0xc7, 0x41)
+[ 1013.868947] dummy 6-003b: s2mf301_get_vbat: vbat (4121)
+[ 1013.870428] dummy 6-003b: s2mf301_get_current: current (973)mA
+[ 1013.870498] s2mf301_get_compen_soc: temperature from battery: 375
+[ 1013.876438] s2mf301_temperature_compensation: saved UI SOC = 66, data[1] = 0x00, data[0] = 0x42
+[ 1013.876494] dummy 6-003b: s2mf301_get_compen_soc: current_soc (6538), compen_soc (6582), previous_soc (6577), FG_mode(CC_MODE)
+[ 1013.877505] dummy 6-003b: s2mf301_fg_set_mode: UI SOC=66, scaled_soc=663, is_charging=1, avg_vbat=4111, float_voltage=4372, avg_current=836, 0x4A=0x10
+[ 1013.877570] s2mf301_get_rawsoc: info.soc = 6582, mode = 0
+[ 1013.881256] s2mf301_get_rawsoc: Chg_stat = 1, SOC_M = 6538, avbVBAT = 4111, avgCURR = 836, avgTEMP = 375
+[ 1013.881303] s2mf301_get_rawsoc: VM = 0, SOCr = 0, SOC_R = 6582 
+[ 1013.882979] s2mf301_get_soh: original batcap = 16384, soh = 100
+[ 1013.885825] s2mf301_get_remaining_cap: fcc = 5122, remaining_cap = 3371
+[ 1013.885873] s2mf301_get_rawsoc: Learning_start = 0, C1_count = 0/10, C2_count = 0/10, BATCAP_OCV_new = 0 
+[ 1013.885891] s2mf301_get_rawsoc: SOH = 100, CAP_CC = 3348, FCC = 5122, RM = 3371
+[ 1013.886697] dummy 6-003b: s2mf301_fg_get_scaled_capacity: capacity_max(990) scaled capacity(66.4), raw_soc(65.8)
+[ 1013.886774] sec_bat_get_battery_info:Vnow(4121mV),Vavg(4111mV),Inow(973mA),Iavg(836mA),Isysavg(0mA),Imax(1200mA),Ichg(1800mA),SOC(66%),Tbat(375),Tusb(381),Tchg(417),Twpc(0),Tblkt(0),Tlrp(398),Tdchg(417)
+[ 1013.887050] get_cc_cv_time: cap: 4900, soc:  664, T:   2875, avg:  836, cv soc:  850, i:    1, val: 3000, minimum:1
+[ 1013.887088] sec_calc_ttf: time to 95 percent
+[ 1013.887111] get_cc_cv_time: cap: 4900, soc:  950, T:    617, avg:  836, cv soc:  950, i:    6, val: 3000, minimum:0
+[ 1013.887148] sec-battery samsung_mobile_device:battery: sec_bat_calc_time_to_full: T:  2318| 2318 sec, passed time:     0, current: 3000
+[ 1013.889241] [DEBUG] s2mf301_get_charging_health: S2MF301_CHG_STATUS0 0xbb
+[ 1013.914397] s2mf301_test_read: 0x05:0x00, 0x06:0x00, 0x07:0x00, 0x08:0xa8, 0x09:0xc9, 0x0a:0xfe, 0x0b:0xc0, 0x0c:0xf9, 0x0d:0xff, 0x0e:0xff, 0x0f:0xff, 0x10:0xbb, 0x11:0x11, 0x12:0x02, 0x13:0x00, 0x14:0x00, 0x15:0x08, 0x16:0x80, 0x17:0x17, 0x18:0x03, 0x19:0x20, 0x1a:0x2f, 0x1b:0x1b, 0x1c:0x13, 0x1d:0x1b, 0x1e:0x00, 0x1f:0x76, 0x20:0x78, 0x21:0x45, 0x22:0x64, 0x23:0x08, 0x24:0x23, 0x25:0xeb, 0x26:0x2a, 0x27:0x00, 0x28:0x13, 0x29:0x05, 0x2a:0x1a, 0x2b:0xb4, 0x2c:0x77, 0x2d:0x0d, 0x2e:0x14, 0x2f:0x00, 0x30:0x00, 0x31:0x00, 0x32:0x00, 0x33:0x00, 0x34:0x00, 0x35:0x00, 0x36:0x04, 0x37:0x00, 0x38:0x00, 0x39:0x00, 0x3a:0x00, 0x3b:0x00, 0x3c:0x00, 0x3d:0x04, 
+[ 1013.914562] sm5461-charger 6-0063: sm5461_chg_get_property: psp=1091
+[ 1013.914718] psy_chg_get_ext_direct_charger_chg_status: CHARGER_STATUS(NO_CHARGING)
+[ 1013.914761] [PASS-THROUGH]:sb_pt_monitor: end - step = None
+[ 1013.936021] [FG]s2mf301_fg_test_read: 0x0e:0x08, 0x0f:0x50, 0x10:0x01, 0x11:0x0c, 0x12:0x00, 0x13:0x00, 0x14:0x67, 0x15:0x00, 0x1a:0xcc, 0x1b:0x00, 0x1e:0x03, 0x1f:0x00, 0x24:0x00, 0x25:0x50, 0x26:0x00, 0x27:0x00, 0x28:0x25, 0x29:0x00, 0x40:0x08, 0x41:0x20, 0x43:0xc0, 0x44:0x06, 0x45:0x88, 0x48:0x04, 0x49:0x00, 0x4a:0x10, 0x4b:0x03, 0x50:0xfe, 0x51:0x27, 0x52:0x56, 0x53:0x30, 0x58:0x1e, 0x59:0x82, 0x5a:0xf7, 0x5b:0xdf, 0x5c:0x12, 0x67:0x43, 0x68:0x70, 0x69:0x60, 0x70:0x01, 0x71:0x7f, 0x72:0x05, 0x73:0x7f, 0x7b:0x06, 0x88:0x08, 0x89:0x50, 0x8e:0x00, 0x8f:0x00, 0x90:0xdc, 0x91:0x4e, 
+[ 1013.936118] sec_bat_monitor_work: Status(Charging), mode(Normal), Health(Good), Cable(PDIC, PDIC, 0, 1), rp(3), HV(PDIC_FIXED), flash(0), mst(0), lcd(1), slate(0), store(0), siop_level(80), sleep_mode(0), Cycle(582, 73)
+[ 1013.936218] sec-battery samsung_mobile_device:battery: sec_bat_set_polling: Polling time 30/30 sec.
+[ 1013.937134] dummy 6-003b: s2mf301_get_current: current (973)mA
+[ 1013.937869] dummy 6-003b: s2mf301_get_avgcurrent: avg current (836)mA
+[ 1013.941184] sm5461-charger 6-0063: sm5461_chg_get_property: psp=1091
+[ 1013.941235] psy_chg_get_ext_direct_charger_chg_status: CHARGER_STATUS(NO_CHARGING)
+[ 1013.943852] dummy 6-003b: s2mf301_get_current: current (973)mA
+[ 1013.946602] dummy 6-003b: s2mf301_get_avgcurrent: avg current (836)mA
+[ 1013.947733] !@new_battery_dump : 4121,973,1200,1800,66,375,381,417,0,0,398,417,0,Charging,NO_CHARGING,Normal,Good,PDIC,0,Normal,0,0,9420,0x
+[ 1013.952615] dummy 6-003b: s2mf301_get_current: current (973)mA
+[ 1013.953768] sec_bat_show_attrs : HV_CHARGER_STATUS(1), max_charger_power(15000), pd_max charge power(15000)
+[ 1013.955156] healthd: efs_buf: 0 8 270 5000 5000 4 0 582 5581 0 23 0 0 0 0 5423 467 222 640 216 0 0 475 219 467 222 640 216 0 0 475 219 0 86 0 0 0 0 0 98 0 0 0 1 5000 5000 0 0 8 0 0 0 0 0 0 54 382 329 0 0 486 344 386 330 382 329 0 0 486 344 386 330 0 0 0 0 0 0 0 0 0 0 27 50
+[ 1013.957935] healthd: battery l=66 v=4121 t=37.5 h=2 st=2 c=973 fc=5000000 o=19 ca=836 ct=1 hv=1 misc=0x10000 sce=0x4 tx=0x0 chg=u
+[ 1013.961499] sec-battery samsung_mobile_device:battery: sec_bat_store_attrs: LRP(399)
+[ 1014.031825] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1014.218205] dummy 6-003b: s2mf301_get_vbat: vbat (4121)
+[ 1014.222222] dummy 6-003b: s2mf301_get_current: current (973)mA
+[ 1014.255661] !@   8,0 r 532478 14774936 w 181805 3494260 d 23169 1520252 f 3367 15212 iot 86064 110459 th 0 0 0 pt 0 inp 0 0 1014.244 
+[ 1014.671676] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1014.696220] [SHUB] [M] AR--835,-94,4020 2
+[ 1014.732229] show_cod: 5 callbacks suppressed
+[ 1014.732290] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1014.755418] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1014.755472] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1014.864979] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1015.016809] [SHUB] accelerometer_sensor(1) : -609, -252, 4110 (1026989914765) (10ms, 200ms)
+[ 1015.016926] [SHUB] gyro_sensor(4) : -79, 78, 9 (1026981921875) (20ms, 0ms)
+[ 1015.016959] [SHUB] sig_motion_sensor(17) : 1ms, 0ms(0)
+[ 1015.016989] [SHUB] step_cnt_sensor(19) : 0 0(87550042148) (200ms, 0ms)
+[ 1015.017018] [SHUB] device_orientation(27) : 20ms, 0ms(1013385111718)
+[ 1015.017050] [SHUB] auto_brightness(37) : 5, 0, 49 (1026941951640) (200ms, 0ms)
+[ 1015.017085] [SHUB] flip_cover_detector(42) : 0, 0, -2, -12, -10, -10, 0, 0, 0 / 0, 0, 0, 0 (99540395273) (240ms, 0ms)
+[ 1015.017129] [SHUB] light_seamless_sensor(55) : 10ms, 0ms(383760863398)
+[ 1015.017160] [SHUB] pedometer(3), last event ts = (0)
+[ 1015.017190] [SHUB] activity tracker(26), last event ts = (0)
+[ 1015.017214] [SHUB] slocation(55), last event ts = (0)
+[ 1015.017238] [SHUB] change location trigger(61), last event ts = (0)
+[ 1015.017260] [SHUB] free fall detection(62), last event ts = (0)
+[ 1015.017297] [SHUB]      debug_work_func( 130) :  (2026/12/18 02:15:32) FW(0):25090800, Sensor state: 0xf41c7cda4f4036, En: 0x800421080a0012, Reset cnt: 0[0 : C 0(0, 0), N 0, 0, 0], Cal result : [M:P, P:N]
+[ 1015.089178] [SHUB] [M] #->Lux:5,m:1,b:49,ch0:607.64,ch1:37.71,lc0min:607.64,lc1min:21.70,sc0del:91.75,sc1del:16.01,ac(thd:12,cnt:0,amp:0.00,lux:4),m1lux:5
+[ 1015.219000] dummy 6-003b: s2mf301_get_vbat: vbat (4121)
+[ 1015.223186] dummy 6-003b: s2mf301_get_current: current (941)mA
+[ 1015.784634] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 255 subcmd 3 send_buf_len 0 ts 1027759436755
+[ 1015.784695] fps_el7xx_work_func_debug: ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: EL721
+[ 1015.870760] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1016.028484] [SHUB] [M] AR--1039,25,3925 2
+[ 1016.141890] show_cod: 9 callbacks suppressed
+[ 1016.142030] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1016.167149] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1016.167406] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1016.218751] dummy 6-003b: s2mf301_get_vbat: vbat (4124)
+[ 1016.221198] dummy 6-003b: s2mf301_get_current: current (980)mA
+[ 1016.258451] !@   8,0 r 532491 14775060 w 181815 3494292 d 23169 1520252 f 3372 15214 iot 86088 110485 th 0 0 0 pt 0 inp 0 0 1016.247 
+[ 1016.259175] !@ Read_top(KB): kworker/u16:0(31220) 116 ndroid.systemui(3059) 68 com.whatsapp(16070) 52 
+[ 1016.259366] !@ Write_top(KB): appmanager:auth(29865) 24 vendor.samsung.(1363) 8 kworker/u16:0(31220) 4 
+[ 1016.741917] s3c2410-wdt 10050000.watchdog_cl0: Watchdog cluster 0 keepalive!, old_wtcnt = d5f1, wtcnt = fff5
+[ 1016.743899] s2mpu15-rtc s2mpu15-rtc: s2m_rtc_read_time: 2026-12-18 02:15:34(0x20)AM
+[ 1016.743971] Watchdog: secdbg_wdd_ping_handler RTC 2026-12-18 02:15:34 UTC
+[ 1016.807511] goodix_i2c 10-005d: [sec_input] tc:0 noise:0/0 ext_n:0 wet:0 wc:0(f:0) lp:2c fn:0000/0000 irqd:0 ED:0 PK:1 LS:0// v:GT0309000C TCLM data is empty chk:0 // tmp:0 // #22 1
+[ 1016.827986] wlbt: slsi_rx_debug: WF_FW_INFO: |cpu PHY|id 0x203C|arg 0x0000000E|count 1|timestamp  958188046|
+[ 1016.828110] wlbt: slsi_rx_debug: WF_FW_INFO: |cpu PHY|id 0x203C|arg 0x00000003|count 1|timestamp  958188661|
+[ 1016.875326] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1017.087210] [SHUB] [M] #->Lux:4,m:1,b:49,ch0:651.04,ch1:38.53,lc0min:651.04,lc1min:21.70,sc0del:96.47,sc1del:16.83,ac(thd:12,cnt:0,amp:0.00,lux:4),m1lux:5
+[ 1017.217807] dummy 6-003b: s2mf301_get_vbat: vbat (4124)
+[ 1017.218992] dummy 6-003b: s2mf301_get_current: current (873)mA
+[ 1017.320224] exynos_tmu_get_curr_temp_all: 43,45,43,43,43,45
+[ 1017.320454] PM: Pending Wakeup Sources: usb_notify dwc3-otg 148c0000.drmdsim 14940000.drmdecon 
+[ 1017.357856] [SHUB] [M] AR--970,-32,3970 2
+[ 1017.487378] [SHUB] [M] SLocAR_Type:1, dist1 0 dist2 0.000000, s-Dist 0.000000
+
+[ 1017.533690] show_cod: 13 callbacks suppressed
+[ 1017.533830] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1017.560624] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1017.560755] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1017.705080] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1017.881251] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1017.893794] cpif: LNK-RX(509): f8 ec fd 01 f9 01 70 00 07 06 03 7b 22 63 64 6d ...
+[ 1018.221994] dummy 6-003b: s2mf301_get_vbat: vbat (4124)
+[ 1018.225754] dummy 6-003b: s2mf301_get_current: current (958)mA
+[ 1018.262304] !@   8,0 r 532611 14775620 w 181817 3494304 d 23169 1520252 f 3372 15214 iot 86140 110527 th 0 0 0 pt 0 inp 0 0 1018.251 
+[ 1018.692834] [SHUB] [M] AR--840,-131,4091 2
+[ 1018.887424] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1018.937212] show_cod: 9 callbacks suppressed
+[ 1018.937272] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1018.966304] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1018.966713] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1019.084974] [SHUB] [M] #->Lux:4,m:1,b:49,ch0:607.64,ch1:59.67,lc0min:607.64,lc1min:43.40,sc0del:99.02,sc1del:16.27,ac(thd:12,cnt:0,amp:0.00,lux:4),m1lux:3
+[ 1019.226401] dummy 6-003b: s2mf301_get_vbat: vbat (4124)
+[ 1019.230611] dummy 6-003b: s2mf301_get_current: current (979)mA
+[ 1019.892645] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1020.024400] [SHUB] [M] AR--834,-71,4049 2
+[ 1020.225538] dummy 6-003b: s2mf301_get_vbat: vbat (4129)
+[ 1020.228520] dummy 6-003b: s2mf301_get_current: current (986)mA
+[ 1020.266389] !@ Read_top(KB): d.process.acore(4071) 556 sh(1064) 4 
+[ 1020.266607] !@ Write_top(KB): kworker/u16:12(4464) 12 
+[ 1020.459539] show_cod: 9 callbacks suppressed
+[ 1020.459576] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1020.482690] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1020.483188] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1020.738384] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1020.898755] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1020.903658] [SHUB] accelerometer_sensor(1) : -921, -44, 3998 (1032872821210) (10ms, 200ms)
+[ 1020.903753] [SHUB] gyro_sensor(4) : 26, 71, -23 (1032876814804) (20ms, 0ms)
+[ 1020.903785] [SHUB] sig_motion_sensor(17) : 1ms, 0ms(0)
+[ 1020.903813] [SHUB] step_cnt_sensor(19) : 0 0(87550042148) (200ms, 0ms)
+[ 1020.903843] [SHUB] device_orientation(27) : 20ms, 0ms(1013385111718)
+[ 1020.903873] [SHUB] auto_brightness(37) : 4, 0, 49 (1032776950859) (200ms, 0ms)
+[ 1020.903906] [SHUB] flip_cover_detector(42) : 0, 0, -2, -12, -10, -10, 0, 0, 0 / 0, 0, 0, 0 (99540395273) (240ms, 0ms)
+[ 1020.903949] [SHUB] light_seamless_sensor(55) : 10ms, 0ms(383760863398)
+[ 1020.903977] [SHUB] pedometer(3), last event ts = (0)
+[ 1020.904004] [SHUB] activity tracker(26), last event ts = (0)
+[ 1020.904030] [SHUB] slocation(55), last event ts = (0)
+[ 1020.904054] [SHUB] change location trigger(61), last event ts = (0)
+[ 1020.904077] [SHUB] free fall detection(62), last event ts = (0)
+[ 1020.904115] [SHUB]      debug_work_func( 130) :  (2026/12/18 02:15:38) FW(0):25090800, Sensor state: 0xf41c7cda4f4036, En: 0x800421080a0012, Reset cnt: 0[0 : C 0(0, 0), N 0, 0, 0], Cal result : [M:P, P:N]
+[ 1021.083146] [SHUB] [M] #->Lux:5,m:1,b:49,ch0:651.04,ch1:37.62,lc0min:651.04,lc1min:21.70,sc0del:100.40,sc1del:15.92,ac(thd:12,cnt:0,amp:0.00,lux:4),m1lux:5
+[ 1021.134696] KernelSU: newfstatat su->ksud!
+[ 1021.134848] KernelSU: faccessat su->ksud!
+[ 1021.139527] KernelSU: sys_execve su found
+[ 1021.139957] KernelSU: Samsung KDP credential install pid=1068 uid=0 euid=0
+[ 1021.144371] KernelSU: ksu fd installed: 3 for pid 1068
+[ 1021.183400] KernelSU: ksu fd released
+[ 1021.225313] dummy 6-003b: s2mf301_get_vbat: vbat (4129)
+[ 1021.227616] dummy 6-003b: s2mf301_get_current: current (973)mA
+[ 1021.355548] [SHUB] [M] AR--838,-43,4011 2
+[ 1021.741031] show_cod: 9 callbacks suppressed
+[ 1021.741088] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1021.773510] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1021.774472] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1021.906764] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1022.228904] dummy 6-003b: s2mf301_get_vbat: vbat (4129)
+[ 1022.229334] wlbt: slsi_rx_event_log_print: WIFI_EVENT_ROAM_SCAN_STARTED, SSID:DEWI, Scan Type:Soft Cached scan, Channel List:3 
+[ 1022.229499] wlbt: slsi_rx_event_log_print: WIFI_EVENT_ROAM_SEARCH_STARTED, Roaming Type : Legacy, RSSI:-78, Deauth Reason:0x0000, RSSI Threshold:-81,Channel Utilisation:0, Roam Reason: WIFI_ROAMING_SEARCH_REASON_SCAN_TIMER, Expired Timer Value: 2
+[ 1022.230720] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1022.233692] dummy 6-003b: s2mf301_get_current: current (895)mA
+[ 1022.268627] !@   8,0 r 532614 14775792 w 181823 3494484 d 23169 1520252 f 3372 15214 iot 86144 110539 th 0 0 0 pt 0 inp 0 0 1022.257 
+[ 1022.273370] wlbt: dump_roam_scan_result: WIFI_EVENT_ROAM_SCAN_RESULT, Current AP, BSSID:fc:**:**:**:26:06, RSSI:-78, CU:0, Score:53.20, TP Score:28404
+[ 1022.273477] wlbt: slsi_rx_event_log_print: WIFI_EVENT_ROAM_SCAN_COMPLETE, Scan Type:Soft Cached scan
+[ 1022.273584] wlbt: slsi_rx_event_log_print: WIFI_EVENT_ROAM_SCAN_COMPLETE, [ROAM] RESULT NO_ROAM BSSID:fc:**:**:**:26:06, Status:1
+[ 1022.273683] wlbt: slsi_rx_event_log_print: WIFI_EVENT_ROAM_RSSI_THRESHOLD, Full scan count:1, RSSI Threshold:-83, CU RSSI Threshold:-60, CU Threshold:70
+[ 1022.275235] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1022.688940] [SHUB] [M] AR--742,-116,4043 2
+[ 1022.915341] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1023.081094] [SHUB] [M] #->Lux:4,m:1,b:49,ch0:607.64,ch1:38.87,lc0min:607.64,lc1min:21.70,sc0del:100.92,sc1del:17.17,ac(thd:12,cnt:0,amp:0.00,lux:4),m1lux:5
+[ 1023.139089] show_cod: 13 callbacks suppressed
+[ 1023.139146] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1023.161813] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1023.161991] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1023.234715] dummy 6-003b: s2mf301_get_vbat: vbat (4129)
+[ 1023.240835] dummy 6-003b: s2mf301_get_current: current (981)mA
+[ 1023.302692] s2mf301_irq_thread: Top interrupt(0x10)
+[ 1023.303482] s2mf301_irq_thread: Top interrupt RID(0x00)
+[ 1023.308591] s2mf301_irq_thread: powermeter interrupt RR(0x00, 0x00, 0x00, 0x00)
+[ 1023.308666] s2mf301_irq_thread: powermeter interrupt CO(0x80, 0x00, 0x00, 0x00)
+[ 1023.310142] s2mf301_vchgin_isr voltage : 4498
+[ 1023.738089] dummy 6-003b: s2mf301_get_avgcurrent: avg current (918)mA
+[ 1023.780729] [SHUB] [M] [AR13] AR_event,0, Duration,79
+[AR13] ArMode,0, acc,0.139,4.123,7.190, gyro,0.427,-1.008,-0.495
+
+[ 1023.793875] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1023.857441] [SHUB]     shub_batch_ioctl(  48) : cmd = 0x8008fc12, sensor_type = 18
+[ 1023.857909] [SHUB] ADD sensor : step_det_sensor, type 18 sampling 200 report 0 
+[ 1023.857935] [SHUB]    comm_to_sensorhub( 127) : cmd 0 type 18 subcmd 0 send_buf_len 8 ts 1035832743513
+[ 1023.860321] [SHUB] [M] #fc 0
+#fc 1
+#a 131,4,1
+#a 18,1,1
+[ 1023.861052] wlbt: slsi_mlme_add_scan: scan started for id:0x100, n_channels:25, n_ssids:1, scan_type:2
+[ 1023.901130] !@Boot_SVC : setupDataCall 
+[ 1023.904678] cpif: LNK-TX(1511): f8 ec e7 05 89 00 1a 00 0d 01 03 7b 0a 09 22 35 ...
+[ 1023.909035] cpif: LNK-RX(16): f8 ec 10 00 0c 00 71 1a 80 01 02 0d 01 03 00 80
+[ 1023.909649] cpif: LNK-TX(1511): f8 ec e7 05 45 00 1b 00 0d 04 03 7b 0a 09 22 61 ...
+[ 1023.911064] cpif: LNK-RX(16): f8 ec 10 00 0c 00 72 1b 80 01 02 0d 04 03 00 80
+[ 1023.913110] cpif: LNK-RX(385): f8 ec 81 01 7d 01 73 00 0d 09 03 7b 22 63 69 64 ...
+[ 1023.913161] cpif: LNK-RX(121): f8 ec 79 00 75 00 74 00 0d 10 03 7b 22 63 69 64 ...
+[ 1023.913178] cpif: LNK-RX(213): f8 ec d5 00 d1 00 75 00 08 3c 03 7b 22 6e 75 6d ...
+[ 1023.914543] cpif: LNK-TX(1511): f8 ec e7 05 16 00 1c 00 0d 28 02 7b 0a 09 22 63 ...
+[ 1023.916175] cpif: LNK-RX(113): f8 ec 71 00 6d 00 76 1c 0d 28 02 7b 22 61 76 65 ...
+[ 1023.920621] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1023.927597] cpif: vnet_open: rmnet15 (opened 1) by ESAR2
+[ 1023.937147] dummy 6-003b: s2mf301_get_vbat: vbat (4125)
+[ 1023.940987] dummy 6-003b: s2mf301_get_avgvbat: avgvbat (4115 : 0xd8, 0x41)
+[ 1023.941755] dummy 6-003b: s2mf301_get_current: current (966)mA
+[ 1023.942482] dummy 6-003b: s2mf301_get_avgcurrent: avg current (924)mA
+[ 1023.948911] dummy 6-003b: s2mf301_runtime_reset_wa: OTP 52(56) 53(30), current 52(56) 53(30), 0x1F(00), 0x1E(03)
+[ 1023.949785] dummy 6-003b: s2mf301_get_avgcurrent: avg current (924)mA
+[ 1023.952202] dummy 6-003b: s2mf301_get_avgvbat: avgvbat (4115 : 0xd8, 0x41)
+[ 1023.952656] dummy 6-003b: s2mf301_get_vbat: vbat (4125)
+[ 1023.953106] dummy 6-003b: s2mf301_get_current: current (966)mA
+[ 1023.953143] s2mf301_get_compen_soc: temperature from battery: 376
+[ 1023.956501] s2mf301_temperature_compensation: saved UI SOC = 66, data[1] = 0x00, data[0] = 0x42
+[ 1023.956536] dummy 6-003b: s2mf301_get_compen_soc: current_soc (6542), compen_soc (6588), previous_soc (6582), FG_mode(CC_MODE)
+[ 1023.956991] dummy 6-003b: s2mf301_fg_set_mode: UI SOC=66, scaled_soc=664, is_charging=1, avg_vbat=4115, float_voltage=4372, avg_current=924, 0x4A=0x10
+[ 1023.957019] s2mf301_get_rawsoc: info.soc = 6588, mode = 0
+[ 1023.958455] s2mf301_get_rawsoc: Chg_stat = 1, SOC_M = 6542, avbVBAT = 4115, avgCURR = 924, avgTEMP = 376
+[ 1023.958478] s2mf301_get_rawsoc: VM = 0, SOCr = 0, SOC_R = 6588 
+[ 1023.959138] s2mf301_get_soh: original batcap = 16384, soh = 100
+[ 1023.960371] s2mf301_get_remaining_cap: fcc = 5122, remaining_cap = 3374
+[ 1023.960394] s2mf301_get_rawsoc: Learning_start = 0, C1_count = 0/10, C2_count = 0/10, BATCAP_OCV_new = 0 
+[ 1023.960399] s2mf301_get_rawsoc: SOH = 100, CAP_CC = 3351, FCC = 5122, RM = 3374
+[ 1023.960613] dummy 6-003b: s2mf301_fg_get_scaled_capacity: capacity_max(990) scaled capacity(66.4), raw_soc(65.8)
+[ 1023.960643] sec_bat_get_battery_info:Vnow(4125mV),Vavg(4115mV),Inow(966mA),Iavg(924mA),Isysavg(0mA),Imax(1200mA),Ichg(1800mA),SOC(66%),Tbat(376),Tusb(381),Tchg(411),Twpc(0),Tblkt(0),Tlrp(399),Tdchg(411)
+[ 1023.960734] get_cc_cv_time: cap: 4900, soc:  664, T:   2875, avg:  924, cv soc:  850, i:    1, val: 3000, minimum:1
+[ 1023.960744] sec_calc_ttf: time to 95 percent
+[ 1023.960750] get_cc_cv_time: cap: 4900, soc:  950, T:    617, avg:  924, cv soc:  950, i:    6, val: 3000, minimum:0
+[ 1023.960760] sec-battery samsung_mobile_device:battery: sec_bat_calc_time_to_full: T:  2318| 2318 sec, passed time:     0, current: 3000
+[ 1023.961570] [DEBUG] s2mf301_get_charging_health: S2MF301_CHG_STATUS0 0xbb
+[ 1023.961595] sec_bat_thermal_check: co_c3: 0, c3_c2: 50, c2_c1: 150, c1_no: 180, no_wa: 420, wa_ov: 500, tz(NORMAL)
+[ 1023.961605] sec_usb_conn_gap_check: thm1_temp(381), thm2_temp(411), gap(0)
+[ 1023.961616] sec-battery samsung_mobile_device:battery: sec_bat_fullcharged_check: Charging Mode : Normal
+[ 1023.961626] sec_bat_set_current_event: current event before(0x4), after(0x0)
+[ 1023.961657] sec_bat_check_lrp_step: st1(385), st2(395), recv_st1(375), recv_st2(385), lrp(399)
+[ 1023.961669] sec_bat_change_temp_vbus: vbus set 5V by lrp, Cable(19, 0, 1)
+[ 1023.961676] sec_bat_check_lrp_temp: cable_type(19), lrp_step(2), lrp(399)
+[ 1023.961683] sec_bat_check_temp_ctrl_by_cable: ct : PDIC
+[ 1023.961833] wlbt: qdisc_create_callback: netdev rmnet15 is not proper for traffic control
+[ 1023.974464] s2mf301_test_read: 0x05:0x00, 0x06:0x00, 0x07:0x00, 0x08:0xa8, 0x09:0xc9, 0x0a:0xfe, 0x0b:0xc0, 0x0c:0xf9, 0x0d:0xff, 0x0e:0xff, 0x0f:0xff, 0x10:0xbb, 0x11:0x11, 0x12:0x02, 0x13:0x00, 0x14:0x00, 0x15:0x08, 0x16:0x80, 0x17:0x17, 0x18:0x03, 0x19:0x20, 0x1a:0x2f, 0x1b:0x1b, 0x1c:0x13, 0x1d:0x1b, 0x1e:0x00, 0x1f:0x76, 0x20:0x78, 0x21:0x45, 0x22:0x64, 0x23:0x08, 0x24:0x23, 0x25:0xeb, 0x26:0x2a, 0x27:0x00, 0x28:0x13, 0x29:0x05, 0x2a:0x1a, 0x2b:0xb4, 0x2c:0x77, 0x2d:0x0d, 0x2e:0x14, 0x2f:0x00, 0x30:0x00, 0x31:0x00, 0x32:0x00, 0x33:0x00, 0x34:0x00, 0x35:0x00, 0x36:0x04, 0x37:0x00, 0x38:0x00, 0x39:0x00, 0x3a:0x00, 0x3b:0x00, 0x3c:0x00, 0x3d:0x04, 
+[ 1023.974524] sm5461-charger 6-0063: sm5461_chg_get_property: psp=1091
+[ 1023.974535] psy_chg_get_ext_direct_charger_chg_status: CHARGER_STATUS(NO_CHARGING)
+[ 1023.974544] [PASS-THROUGH]:sb_pt_monitor: end - step = None
+[ 1023.989130] [FG]s2mf301_fg_test_read: 0x0e:0x08, 0x0f:0x50, 0x10:0x01, 0x11:0x0c, 0x12:0x00, 0x13:0x00, 0x14:0x67, 0x15:0x00, 0x1a:0xcc, 0x1b:0x00, 0x1e:0x03, 0x1f:0x00, 0x24:0x00, 0x25:0x50, 0x26:0x00, 0x27:0x00, 0x28:0x25, 0x29:0x00, 0x40:0x08, 0x41:0x20, 0x43:0xc0, 0x44:0x06, 0x45:0x88, 0x48:0x04, 0x49:0x00, 0x4a:0x10, 0x4b:0x03, 0x50:0xfe, 0x51:0x27, 0x52:0x56, 0x53:0x30, 0x58:0x1e, 0x59:0x82, 0x5a:0xf7, 0x5b:0xdf, 0x5c:0x12, 0x67:0x43, 0x68:0x70, 0x69:0x60, 0x70:0x01, 0x71:0x7f, 0x72:0x05, 0x73:0x7f, 0x7b:0x06, 0x88:0x08, 0x89:0x50, 0x8e:0x00, 0x8f:0x00, 0x90:0xdc, 0x91:0x4e, 
+[ 1023.989172] sec_bat_monitor_work: Status(Charging), mode(Normal), Health(Good), Cable(PDIC, PDIC, 0, 1), rp(3), HV(PDIC_FIXED), flash(0), mst(0), lcd(1), slate(0), store(0), siop_level(80), sleep_mode(0), Cycle(582, 73)
+[ 1023.989204] sec-battery samsung_mobile_device:battery: sec_bat_set_polling: Polling time 10/30 sec.
+[ 1023.989655] dummy 6-003b: s2mf301_get_current: current (966)mA
+[ 1023.990053] dummy 6-003b: s2mf301_get_avgcurrent: avg current (924)mA
+[ 1023.992424] sm5461-charger 6-0063: sm5461_chg_get_property: psp=1091
+[ 1023.992455] psy_chg_get_ext_direct_charger_chg_status: CHARGER_STATUS(NO_CHARGING)
+[ 1023.992987] dummy 6-003b: s2mf301_get_current: current (966)mA
+[ 1023.993670] dummy 6-003b: s2mf301_get_avgcurrent: avg current (924)mA
+[ 1023.995044] !@new_battery_dump : 4125,966,1200,1800,66,376,381,411,0,0,399,411,0,Charging,NO_CHARGING,Normal,Good,PDIC,0,Normal,0,0,9420,0x
+[ 1023.995148] dummy 6-003b: s2mf301_get_current: current (966)mA
+[ 1023.995366] sec_bat_show_attrs : HV_CHARGER_STATUS(1), max_charger_power(15000), pd_max charge power(15000)
+[ 1023.995606] healthd: efs_buf: 0 8 270 5000 5000 4 0 582 5581 0 23 0 0 0 0 5423 467 222 640 216 0 0 475 219 467 222 640 216 0 0 475 219 0 86 0 0 0 0 0 98 0 0 0 1 5000 5000 0 0 8 0 0 0 0 0 0 54 382 329 0 0 486 344 386 330 382 329 0 0 486 344 386 330 0 0 0 0 0 0 0 0 0 0 27 50
+[ 1023.996175] healthd: battery l=66 v=4125 t=37.6 h=2 st=2 c=966 fc=5000000 o=19 ca=924 ct=1 hv=1 misc=0x10000 sce=0x0 tx=0x0 chg=u
+[ 1023.999372] sec-battery samsung_mobile_device:battery: sec_bat_store_attrs: LRP(397)
+[ 1024.012933] cpif: LNK-RX(13): f8 ec 0d 00 09 00 77 00 08 38 03 21 01
+[ 1024.013839] cpif: LNK-RX(24): f8 eb 18 00 14 00 c2 00 0f 36 03 01 03 00 01 00 ...
+[ 1024.020333] [SHUB] [M] AR-227,2259,3321 2
+[ 1024.031819] cpif: LNK-RX(517): fb ec 05 02 81 2e 02 78 00 08 3c 03 7b 22 6e 75 ...
+[ 1024.031866] cpif: gather_multi_frame: umts_ipc1<-s5328ap: start of multi-frame (ID:1 len:558)
+[ 1024.031881] cpif: gather_multi_frame: umts_ipc1<-s5328ap: recv multi-frame (ID:1 rcvd:512)
+[ 1024.031899] cpif: LNK-RX(51): fb ec 33 00 01 61 6e 67 65 22 3a 32 2c 22 70 63 ...
+[ 1024.031906] cpif: gather_multi_frame: umts_ipc1<-s5328ap: end of multi-frame (ID:1 rcvd:46)
+[ 1024.031955] cpif: LNK-RX(111): f8 ec 6f 00 6b 00 79 00 27 05 03 03 00 00 00 03 ...
+[ 1024.036637] drb: misc_open: drb (opened 2) by ICR2
+[ 1024.036734] drb: misc_write: notifier_call: dev_id=5 data_len=100
+[ 1024.036754] [SDP_-1] get_optimal_mipi_clock:131: cell_count: 3
+[ 1024.036765] [SDP_-1] get_optimal_mipi_clock:153: [0] band_info: {3,118,9285,1,15000,0}, score: {0,0,0,0} 
+[ 1024.036778] [SDP_-1] get_optimal_mipi_clock:153: [1] band_info: {3,93,1313,2,20000,0}, score: {0,60,60,0} 
+[ 1024.036787] [SDP_-1] get_optimal_mipi_clock:153: [2] band_info: {3,91,325,2,15000,0}, score: {0,63,60,0} 
+[ 1024.036796] [SDP_-1] sdp_adaptive_mipi_v2_ril_notifier_callback:196: mipi_clk_kbps: 1108000, osc_clk_khz: 0
+[ 1024.036819] FREQ_HOP: mcd_dsim_update_dsi_freq: found (dsi_freq:1108000 kHz, pmsk:5 144 1 17749)
+[ 1024.036831] [@]is_vendor_ril_notifier: ril notification size [16]
+[ 1024.036841] [@]is_vendor_ril_notifier: update mipi cell infos num_cell: 3
+[ 1024.036847] [@]is_vendor_ril_notifier: update mipi cell info 0 [3,118,9285,1,15000,0]
+[ 1024.036855] [@]is_vendor_ril_notifier: update mipi cell info 1 [3,93,1313,2,20000,0]
+[ 1024.036862] [@]is_vendor_ril_notifier: update mipi cell info 2 [3,91,325,2,15000,0]
+[ 1024.036886] drb: misc_release: drb (opened 1) by ICR2
+[ 1024.048473] cpif: LNK-TX(15): f8 eb 0f 00 0b 00 db 00 0a 10 05 00 04 00 10
+[ 1024.053359] cpif: LNK-TX(15): f8 ec 0f 00 0b 00 1d 00 0a 10 05 00 04 00 10
+[ 1024.190373] show_cod: 28 callbacks suppressed
+[ 1024.190387] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1024.190431] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1024.205999] audit: type=1400 audit(1797560142.053:13999): avc:  denied  { getattr } for  pid=6399 comm="ca.omni.android" path="/dev/pmsg0" dev="tmpfs" ino=942 scontext=u:r:untrusted_app_34:s0:c88,c257,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0
+[ 1024.206484] audit: type=1400 audit(1797560142.057:14000): avc:  denied  { getattr } for  pid=6399 comm="ca.omni.android" path="anon_inode:[userfaultfd]" dev="anon_inodefs" ino=86420 scontext=u:r:untrusted_app_34:s0:c88,c257,c512,c768 tcontext=u:object_r:untrusted_app_34_userfaultfd:s0:c88,c257,c512,c768 tclass=anon_inode permissive=0
+[ 1024.227397] dummy 6-003b: s2mf301_get_vbat: vbat (4125)
+[ 1024.228204] dummy 6-003b: s2mf301_get_current: current (966)mA
+[ 1024.251395] wlbt: wlan0: - show_cod: BP: G-COD: 2 NETDEV-COD: 2 AC-COD: [BE:2 BK:0 VI:0 VO:0]
+[ 1024.259675] cpif: pktproc_print: Queue:0 fore:88 rear:89 done:89
+[ 1024.259721] cpif: sbd_print: TX 0000/0000 0000/0000 RX 0000/0000 0033/0033
+[ 1024.259757] cpif: sbd_print: rmnet15: 112/102 rmnet17: 36/20 
+[ 1024.269942] !@   8,0 r 532911 14792640 w 181834 3494528 d 23169 1520252 f 3372 15215 iot 86188 110604 th 0 0 0 pt 0 inp 0 0 1024.259 
+[ 1024.270675] !@ Read_top(KB): kworker/u16:12(4464) 7424 kworker/u16:0(31220) 5888 .android.spayfw(12201) 1160 
+[ 1024.270830] !@ Write_top(KB): kworker/u16:2(75) 180 android.dqagent(21759) 28 vendor.samsung.(1363) 12 
+[ 1024.506083] wlbt: slsi_rx_event_log_print: WIFI_EVENT_ROAM_RSSI_THRESHOLD, Full scan count:0, RSSI Threshold:-75, CU RSSI Threshold:-60, CU Threshold:70
+[ 1024.926075] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1024.994203] dev_name = 254:0,total_blks = 705408,skipped_blks = 0,corrupted_blks = 0,fec_correct_blks = 0
+[ 1025.000824] SELinux: SELinux: Loaded vndservice context from:
+[ 1025.000928] SELinux: 		/vendor/etc/selinux/vndservice_contexts
+[ 1025.002965] cpif: LNK-TX(11): f8 ec 0b 00 07 00 1e 00 0a 50 02
+[ 1025.004099] cpif: LNK-RX(47): f8 ec 2f 00 2b 00 7a 1e 0a 50 02 e5 4a 00 00 32 ...
+[ 1025.004190] cpif: LNK-RX(336): f8 ec 50 01 4c 01 7b 00 0b 0d 03 1a 42 01 7b 22 ...
+[ 1025.013801] SW> keymint [WRN] (km_add_tag:528) skip: non repetable tag already exists with different value: 268435458
+[ 1025.013832] SW> keymint [WRN] (swd_run_cb:267) swd_begin() returns 0
+[ 1025.014503] SW> keymint [WRN] (swd_run_cb:267) swd_finish() returns 0
+[ 1025.027680] SW> NOTE: acsd[21]: ACSD_APPDB_UPDATE: access granted (root_task)
+[ 1025.027693] SW> NOTE: acsd[21]: [00000000-0000-0000-0000-656e676d6f64] no update required
+[ 1025.032096] SW> [TEEgris:SCrypto_x64] <INFO> SCrypto 2.7 is in FIPS approved mode
+[ 1025.032108] SW> engmode:TA_CreateEntryPoint:12 
+[ 1025.032110] SW> engmode:TA_OpenSessionEntryPoint:24 
+[ 1025.037172] exynos-ufs-srpmb ufs-srpmb: start rpmb workqueue with command(3)
+[ 1025.037430] SW> engmode:TA_InvokeCommandEntryPoint:38 EngineeringMode TA Here
+[ 1025.037447] SW> engmode:TA_InvokeCommandEntryPoint:39 EngineeringMode TA Version : 30.11.10
+[ 1025.037452] SW> engmode:TA_InvokeCommandEntryPoint:52 size = 8
+[ 1025.037457] SW> engmode:TA_InvokeCommandEntryPoint:53 em_comtext = 217824
+[ 1025.037462] SW> engmode:TA_InvokeCommandEntryPoint:122 Checking param done...
+[ 1025.037467] SW> engmode:em_context_make_request:240 EM C/C : 0000c003/00000005
+[ 1025.037471] SW> engmode:em_context_make_request:328 
+[ 1025.037476] SW> engmode:em_cmd_print:449 EM_CMD_TOKEN_IS_INSTALLED
+[ 1025.037480] SW> engmode:em_check_provision:504 Checking provision start...
+[ 1025.037485] SW> engmode:em_check_provision:546 Checking provision done...(0x00000000)
+[ 1025.037766] exynos_ufs_check_uac: lun = 196, opcode = 181, result = 0x00000102
+[ 1025.055476] exynos-ufs-srpmb ufs-srpmb: finish rpmb workqueue with command(3)
+[ 1025.059585] exynos-ufs-srpmb ufs-srpmb: start rpmb workqueue with command(3)
+[ 1025.060091] exynos-ufs-srpmb ufs-srpmb: finish rpmb workqueue with command(3)
+[ 1025.080103] [SHUB] [M] #->Lux:22,m:1,b:49,ch0:2343.75,ch1:256.94,lc0min:2343.75,lc1min:217.01,sc0del:442.41,sc1del:39.93,ac(thd:13,cnt:0,amp:0.00,lux:15),m1lux:13
+[ 1025.081647] exynos-ufs-srpmb ufs-srpmb: start rpmb workqueue with command(3)
+[ 1025.081785] SW> engmode:em_cmd_check_environment:77 Enabled RPMB RSI
+[ 1025.082219] exynos-ufs-srpmb ufs-srpmb: finish rpmb workqueue with command(3)
+[ 1025.103316] SW> engmode:em_token_parse:987 Token Prefix isn't matched(00/00/00)
+[ 1025.103348] SW> engmode:em_cmd_pre_processing:272 Failed to parse token(0xf02d0010)
+[ 1025.103354] SW> engmode:em_cmd_handler:36 Failed to em_cmd_pre_processing(0xf02d0010)
+[ 1025.103359] SW> engmode:TA_InvokeCommandEntryPoint:133 Failed cmd processing(0xf02d0010)
+[ 1025.103364] SW> engmode:em_context_make_response:471 
+[ 1025.103369] SW> engmode:TA_InvokeCommandEntryPoint:155 EngineeringMode TA Bye
+[ 1025.106557] SW> engmode:TA_CloseSessionEntryPoint:32 
+[ 1025.106581] SW> engmode:TA_DestroyEntryPoint:16 
+[ 1025.232420] dummy 6-003b: s2mf301_get_vbat: vbat (4125)
+[ 1025.236390] dummy 6-003b: s2mf301_get_current: current (679)mA
+[ 1025.259685] cpif: pktproc_print: Queue:0 fore:132 rear:133 done:133
+[ 1025.259756] cpif: sbd_print: TX 0000/0000 0000/0000 RX 0000/0000 0036/0036
+[ 1025.259796] cpif: sbd_print: rmnet15: 165/149 rmnet17: 36/20 
+[ 1025.351756] [SHUB] [M] AR-205,3705,1678 2
+[ 1025.788556] cpif: LNK-RX(108): f8 ec 6c 00 68 00 7c 00 0d 19 03 7b 22 63 65 6c ...
+[ 1025.788641] cpif: LNK-RX(517): fb ec 05 02 81 2c 02 7d 00 08 3c 03 7b 22 6e 75 ...
+[ 1025.788655] cpif: gather_multi_frame: umts_ipc1<-s5328ap: start of multi-frame (ID:1 len:556)
+[ 1025.788668] cpif: gather_multi_frame: umts_ipc1<-s5328ap: recv multi-frame (ID:1 rcvd:512)
+[ 1025.788683] cpif: LNK-RX(49): fb ec 31 00 01 6e 67 65 22 3a 32 2c 22 70 63 69 ...
+[ 1025.788691] cpif: gather_multi_frame: umts_ipc1<-s5328ap: end of multi-frame (ID:1 rcvd:44)
+[ 1025.788708] cpif: LNK-RX(507): f8 ec fb 01 f7 01 7e 00 07 06 03 7b 22 63 64 6d ...
+[ 1025.929071] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1026.232640] dummy 6-003b: s2mf301_get_vbat: vbat (4125)
+[ 1026.235360] dummy 6-003b: s2mf301_get_current: current (309)mA
+[ 1026.259676] cpif: pktproc_print: Queue:0 fore:218 rear:219 done:219
+[ 1026.271703] !@   8,0 r 533382 14798548 w 183172 3499560 d 23169 1520252 f 3402 15399 iot 86360 110781 th 0 0 0 pt 0 inp 0 0 1026.261 
+[ 1026.311031] softdog: softdog_ping: 100
+[ 1026.324581] !@Sync: 34 heap(MB): 144 / 181 FD: 1482 Threads: 542 [2026-12-18 09:15:44.177] 
+[ 1026.688182] [SHUB] [M] AR-260,4037,327 2
+[ 1026.744811] s3c2410-wdt 10050000.watchdog_cl0: Watchdog cluster 0 keepalive!, old_wtcnt = d5f2, wtcnt = fff5
+[ 1026.746572] s2mpu15-rtc s2mpu15-rtc: s2m_rtc_read_time: 2026-12-18 02:15:44(0x20)AM
+[ 1026.746651] Watchdog: secdbg_wdd_ping_handler RTC 2026-12-18 02:15:44 UTC
+[ 1026.791782] [SHUB] accelerometer_sensor(1) : 354, 4027, 501 (1038765380039) (10ms, 200ms)
+[ 1026.791843] [SHUB] gyro_sensor(4) : -13, 239, 12 (1038753384960) (20ms, 0ms)
+[ 1026.791873] [SHUB] sig_motion_sensor(17) : 1ms, 0ms(0)
+[ 1026.792475] fps_el7xx_work_func_debug: ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: EL721
+[ 1026.792561] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 255 subcmd 3 send_buf_len 0 ts 1038767367653
+[ 1026.792614] [SHUB] step_det_sensor(18) : 200ms, 0ms(0)
+[ 1026.792668] [SHUB] step_cnt_sensor(19) : 0 0(87550042148) (200ms, 0ms)
+[ 1026.792698] [SHUB] device_orientation(27) : 20ms, 0ms(1035753979179)
+[ 1026.792727] [SHUB] auto_brightness(37) : 19, 0, 49 (1038733388476) (200ms, 0ms)
+[ 1026.792757] [SHUB] flip_cover_detector(42) : 0, 0, -2, -12, -10, -10, 0, 0, 0 / 0, 0, 0, 0 (99540395273) (240ms, 0ms)
+[ 1026.792802] [SHUB] light_seamless_sensor(55) : 10ms, 0ms(383760863398)
+[ 1026.792828] [SHUB] pedometer(3), last event ts = (0)
+[ 1026.792851] [SHUB] activity tracker(26), last event ts = (0)
+[ 1026.792872] [SHUB] slocation(55), last event ts = (0)
+[ 1026.792892] [SHUB] change location trigger(61), last event ts = (0)
+[ 1026.792912] [SHUB] free fall detection(62), last event ts = (0)
+[ 1026.792942] [SHUB]      debug_work_func( 130) :  (2026/12/18 02:15:44) FW(0):25090800, Sensor state: 0xf41c7cda4f4036, En: 0x800421080e0012, Reset cnt: 0[0 : C 0(0, 0), N 0, 0, 0], Cal result : [M:P, P:N]
+[ 1026.818617] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1026.881949] [DEFEX] Safeplace violation [task=sh (/system/bin/sh), child=/system/bin/ping, uid=0]
+[ 1026.930669] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1027.046637] show_cod: 65 callbacks suppressed
+[ 1027.046656] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1027.079814] [SHUB] [M] #->Lux:17,m:1,b:49,ch0:2799.48,ch1:292.34,lc0min:2799.48,lc1min:260.42,sc0del:80.46,sc1del:31.92,ac(thd:13,cnt:0,amp:0.00,lux:13),m1lux:17
+[ 1027.129401] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1027.130314] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1027.236144] dummy 6-003b: s2mf301_get_vbat: vbat (4125)
+[ 1027.240262] dummy 6-003b: s2mf301_get_current: current (636)mA
+[ 1027.259689] cpif: pktproc_print: Queue:0 fore:242 rear:243 done:243
+[ 1027.559065] PM: Pending Wakeup Sources: usb_notify dwc3-otg 148c0000.drmdsim 14940000.drmdecon rmnet15 
+[ 1027.559501] exynos_tmu_get_curr_temp_all: 45,47,44,46,46,47
+[ 1027.935198] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1028.018753] wlbt: slsi_scan_complete: Scan count:5 APs
+[ 1028.019710] [SHUB] [M] AR-144,1982,2871 2
+[ 1028.239027] dummy 6-003b: s2mf301_get_vbat: vbat (4115)
+[ 1028.243460] dummy 6-003b: s2mf301_get_current: current (885)mA
+[ 1028.260182] cpif: pktproc_print: Queue:0 fore:249 rear:250 done:250
+[ 1028.273617] !@   8,0 r 533390 14798592 w 183573 3501040 d 23169 1520252 f 3412 15459 iot 86412 110814 th 0 0 0 pt 0 inp 0 0 1028.262 
+[ 1028.274680] !@ Read_top(KB): com.whatsapp(16070) 896 kworker/u16:12(4464) 736 kworker/u16:0(31220) 696 
+[ 1028.274993] !@ Write_top(KB): ca.omni.android(6399) 520 f2fs_ckpt-254:7(3258) 376 appmanager:auth(29865) 24 
+[ 1028.679216] dummy 6-003b: s2mf301_get_avgcurrent: avg current (808)mA
+[ 1028.681452] dummy 6-003b: s2mf301_get_current: current (885)mA
+[ 1028.778765] [SHUB] [M] PD:RC(0,0),OF(0),EX(V0/0,C0/0),
+[ 1028.941206] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1029.078895] [SHUB] [M] #->Lux:20,m:1,b:49,ch0:3016.49,ch1:287.93,lc0min:3016.49,lc1min:260.42,sc0del:172.17,sc1del:27.51,ac(thd:13,cnt:0,amp:0.00,lux:14),m1lux:20
+[ 1029.240608] dummy 6-003b: s2mf301_get_vbat: vbat (4115)
+[ 1029.243276] dummy 6-003b: s2mf301_get_current: current (782)mA
+[ 1029.259685] cpif: pktproc_print: Queue:0 fore:269 rear:270 done:270
+[ 1029.351145] [SHUB] [M] AR-557,2505,3092 2
+[ 1029.466841] wlbt: slsi_ioctl: command: SET_LATENCY_CRT_DATA 0
+[ 1029.471014] wlbt: slsi_ioctl: command: SET_DWELL_TIME 0 0 0 0
+[ 1029.861122] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1029.896371] [DEFEX] Safeplace violation [task=sh (/system/bin/sh), child=/system/bin/ping, uid=0]
+[ 1029.951318] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1030.242898] dummy 6-003b: s2mf301_get_vbat: vbat (4115)
+[ 1030.247485] dummy 6-003b: s2mf301_get_current: current (750)mA
+[ 1030.259699] cpif: pktproc_print: Queue:0 fore:276 rear:277 done:277
+[ 1030.277315] !@   8,0 r 533428 14798988 w 183599 3501132 d 23174 1520372 f 3412 15462 iot 86456 110859 th 0 0 0 pt 0 inp 0 0 1030.266 
+[ 1030.685207] [SHUB] [M] AR-441,2201,3388 2
+[ 1030.955728] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1031.077270] [SHUB] [M] #->Lux:21,m:1,b:49,ch0:2929.69,ch1:256.12,lc0min:2929.69,lc1min:217.01,sc0del:725.49,sc1del:39.11,ac(thd:13,cnt:0,amp:0.00,lux:21),m1lux:20
+[ 1031.240133] dummy 6-003b: s2mf301_get_vbat: vbat (4115)
+[ 1031.241340] dummy 6-003b: s2mf301_get_current: current (837)mA
+[ 1031.259687] cpif: pktproc_print: Queue:0 fore:278 rear:279 done:279
+[ 1031.834352] __ufs_sec_wb_ctrl(enable) is done, ret=0.
+[ 1031.958915] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1032.016148] [SHUB] [M] AR-61,2512,3340 2
+[ 1032.043191] SW> keymint [WRN] (km_add_tag:528) skip: non repetable tag already exists with different value: 268435458
+[ 1032.043215] SW> keymint [WRN] (swd_run_cb:267) swd_begin() returns 0
+[ 1032.044780] SW> keymint [WRN] (swd_run_cb:267) swd_update() returns 0
+[ 1032.045796] SW> keymint [WRN] (swd_run_cb:267) swd_finish() returns 0
+[ 1032.049191] SW> keymint [WRN] (km_add_tag:528) skip: non repetable tag already exists with different value: 268435458
+[ 1032.049219] SW> keymint [WRN] (swd_run_cb:267) swd_begin() returns 0
+[ 1032.050281] SW> keymint [WRN] (swd_run_cb:267) swd_update() returns 0
+[ 1032.051376] SW> keymint [WRN] (swd_run_cb:267) swd_finish() returns 0
+[ 1032.054683] SW> keymint [WRN] (km_add_tag:528) skip: non repetable tag already exists with different value: 268435458
+[ 1032.054714] SW> keymint [WRN] (swd_run_cb:267) swd_begin() returns 0
+[ 1032.055738] SW> keymint [WRN] (swd_run_cb:267) swd_update() returns 0
+[ 1032.056436] SW> keymint [WRN] (swd_run_cb:267) swd_finish() returns 0
+[ 1032.092818] SW> keymint [WRN] (km_add_tag:528) skip: non repetable tag already exists with different value: 268435458
+[ 1032.092843] SW> keymint [WRN] (swd_run_cb:267) swd_begin() returns 0
+[ 1032.093990] SW> keymint [WRN] (swd_run_cb:267) swd_update() returns 0
+[ 1032.094784] SW> keymint [WRN] (swd_run_cb:267) swd_finish() returns 0
+[ 1032.097854] SW> keymint [WRN] (km_add_tag:528) skip: non repetable tag already exists with different value: 268435458
+[ 1032.097883] SW> keymint [WRN] (swd_run_cb:267) swd_begin() returns 0
+[ 1032.098982] SW> keymint [WRN] (swd_run_cb:267) swd_update() returns 0
+[ 1032.099681] SW> keymint [WRN] (swd_run_cb:267) swd_finish() returns 0
+[ 1032.103015] SW> keymint [WRN] (km_add_tag:528) skip: non repetable tag already exists with different value: 268435458
+[ 1032.103039] SW> keymint [WRN] (swd_run_cb:267) swd_begin() returns 0
+[ 1032.105454] SW> keymint [WRN] (swd_run_cb:267) swd_update() returns 0
+[ 1032.107412] SW> keymint [WRN] (swd_run_cb:267) swd_finish() returns 0
+[ 1032.120117] servicemanager: Isolated app with UID 99009 requested 'edm_proxy', but the service is not allowed for isolated apps.
+[ 1032.127267] servicemanager: selinux_check_access(u:r:isolated_app:s0:c512,c768,u:object_r:knoxzt_service:s0,service_manager,find,AuditCallbackData(sctx,knoxzt))-1
+[ 1032.132883] servicemanager: Isolated app with UID 99009 requested 'network_management', but the service is not allowed for isolated apps.
+[ 1032.162763] servicemanager: Isolated app with UID 99009 requested 'connectivity', but the service is not allowed for isolated apps.
+[ 1032.163676] servicemanager: Isolated app with UID 99009 requested 'vpn_management', but the service is not allowed for isolated apps.
+[ 1032.165000] servicemanager: Isolated app with UID 99009 requested 'platform_compat', but the service is not allowed for isolated apps.
+[ 1032.165708] servicemanager: Isolated app with UID 99009 requested 'platform_compat', but the service is not allowed for isolated apps.
+[ 1032.171129] servicemanager: Isolated app with UID 99009 requested 'content_capture', but the service is not allowed for isolated apps.
+[ 1032.241103] dummy 6-003b: s2mf301_get_vbat: vbat (4104)
+[ 1032.241888] dummy 6-003b: s2mf301_get_current: current (578)mA
+[ 1032.259667] cpif: pktproc_print: Queue:0 fore:281 rear:282 done:282
+[ 1032.277995] !@   8,0 r 533511 14800300 w 183874 3506940 d 23174 1520372 f 3425 15533 iot 86504 110910 th 0 0 0 pt 0 inp 0 0 1032.267 
+[ 1032.278264] !@ Read_top(KB): entsScanService(1611) 976 agram.barcelona(23787) 380 binder:1313_8(1473) 220 
+[ 1032.278332] !@ Write_top(KB): system_server(1686) 4628 android.vending(9036) 244 kworker/u16:12(4464) 124 
+[ 1032.356618] servicemanager: Isolated app with UID 99009 requested 'app_function', but the service is not allowed for isolated apps.
+[ 1032.882004] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1032.883707] [DEFEX] Safeplace violation [task=sh (/system/bin/sh), child=/system/bin/ping, uid=0]
+[ 1032.934228] [SHUB] accelerometer_sensor(1) : -834, 2249, 3229 (1044904742500) (10ms, 200ms)
+[ 1032.934303] [SHUB] gyro_sensor(4) : 728, -786, -1389 (1044888752773) (20ms, 0ms)
+[ 1032.934314] [SHUB] sig_motion_sensor(17) : 1ms, 0ms(0)
+[ 1032.934322] [SHUB] step_det_sensor(18) : 200ms, 0ms(0)
+[ 1032.934329] [SHUB] step_cnt_sensor(19) : 0 0(87550042148) (200ms, 0ms)
+[ 1032.934337] [SHUB] device_orientation(27) : 20ms, 0ms(1035753979179)
+[ 1032.934346] [SHUB] auto_brightness(37) : 20, 0, 49 (1044848783945) (200ms, 0ms)
+[ 1032.934355] [SHUB] flip_cover_detector(42) : 0, 0, -2, -12, -10, -10, 0, 0, 0 / 0, 0, 0, 0 (99540395273) (240ms, 0ms)
+[ 1032.934367] [SHUB] light_seamless_sensor(55) : 10ms, 0ms(383760863398)
+[ 1032.934375] [SHUB] pedometer(3), last event ts = (0)
+[ 1032.934383] [SHUB] activity tracker(26), last event ts = (0)
+[ 1032.934390] [SHUB] slocation(55), last event ts = (0)
+[ 1032.934396] [SHUB] change location trigger(61), last event ts = (0)
+[ 1032.934402] [SHUB] free fall detection(62), last event ts = (0)
+[ 1032.934413] [SHUB]      debug_work_func( 130) :  (2026/12/18 02:15:50) FW(0):25090800, Sensor state: 0xf41c7cda4f4036, En: 0x800421080e0012, Reset cnt: 0[0 : C 0(0, 0), N 0, 0, 0], Cal result : [M:P, P:N]
+[ 1032.962451] slsi_mlme_get_sinfo_mib: 3 callbacks suppressed
+[ 1033.075052] [SHUB] [M] #->Lux:14,m:1,b:49,ch0:2105.03,ch1:216.48,lc0min:2105.03,lc1min:173.61,sc0del:753.52,sc1del:42.87,ac(thd:13,cnt:0,amp:0.00,lux:16),m1lux:13
+[ 1033.244307] dummy 6-003b: s2mf301_get_vbat: vbat (4104)
+[ 1033.245344] dummy 6-003b: s2mf301_get_current: current (621)mA
+[ 1033.259674] cpif: pktproc_print: Queue:0 fore:291 rear:292 done:292
+[ 1033.346490] [SHUB] [M] AR--292,2837,2837 2
+[ 1033.788501] dummy 6-003b: s2mf301_get_avgcurrent: avg current (755)mA
+[ 1033.990705] dummy 6-003b: s2mf301_get_vbat: vbat (4104)
+[ 1033.993136] dummy 6-003b: s2mf301_get_avgvbat: avgvbat (4114 : 0xd7, 0x41)
+[ 1033.993181] dummy 6-003b: s2mf301_get_ocv: soc (6588) soc_arr[TABLE_SIZE-1] (-97) ocv_arr[TABLE_SIZE-1) (31141)
+[ 1033.993191] dummy 6-003b: s2mf301_get_ocv: soc (6588), ocv (40367)
+[ 1033.993619] dummy 6-003b: s2mf301_get_current: current (437)mA
+[ 1033.994061] dummy 6-003b: s2mf301_get_avgcurrent: avg current (716)mA
+[ 1034.000074] dummy 6-003b: s2mf301_runtime_reset_wa: OTP 52(56) 53(30), current 52(56) 53(30), 0x1F(00), 0x1E(03)
+[ 1034.000939] dummy 6-003b: s2mf301_get_avgcurrent: avg current (716)mA
+[ 1034.003283] dummy 6-003b: s2mf301_get_avgvbat: avgvbat (4114 : 0xd7, 0x41)
+[ 1034.003720] dummy 6-003b: s2mf301_get_vbat: vbat (4104)
+[ 1034.004150] dummy 6-003b: s2mf301_get_current: current (437)mA
+[ 1034.004178] s2mf301_get_compen_soc: temperature from battery: 376
+[ 1034.006870] s2mf301_temperature_compensation: saved UI SOC = 66, data[1] = 0x00, data[0] = 0x42
+[ 1034.006896] dummy 6-003b: s2mf301_get_compen_soc: current_soc (6546), compen_soc (6591), previous_soc (6588), FG_mode(CC_MODE)
+[ 1034.007350] dummy 6-003b: s2mf301_fg_set_mode: UI SOC=66, scaled_soc=664, is_charging=1, avg_vbat=4114, float_voltage=4372, avg_current=716, 0x4A=0x10
+[ 1034.007372] s2mf301_get_rawsoc: info.soc = 6591, mode = 0
+[ 1034.008844] s2mf301_get_rawsoc: Chg_stat = 1, SOC_M = 6546, avbVBAT = 4114, avgCURR = 716, avgTEMP = 376
+[ 1034.008861] s2mf301_get_rawsoc: VM = 0, SOCr = 0, SOC_R = 6591 
+[ 1034.009275] s2mf301_get_soh: original batcap = 16384, soh = 100
+[ 1034.010536] s2mf301_get_remaining_cap: fcc = 5122, remaining_cap = 3375
+[ 1034.010550] s2mf301_get_rawsoc: Learning_start = 0, C1_count = 0/10, C2_count = 0/10, BATCAP_OCV_new = 0 
+[ 1034.010555] s2mf301_get_rawsoc: SOH = 100, CAP_CC = 3353, FCC = 5122, RM = 3375
+[ 1034.010800] dummy 6-003b: s2mf301_fg_get_scaled_capacity: capacity_max(990) scaled capacity(66.5), raw_soc(65.9)
+[ 1034.010824] sec_bat_get_battery_info:Vnow(4104mV),Vavg(4114mV),Inow(437mA),Iavg(716mA),Isysavg(0mA),Imax(1200mA),Ichg(1800mA),SOC(66%),Tbat(376),Tusb(382),Tchg(417),Twpc(0),Tblkt(0),Tlrp(397),Tdchg(417)
+[ 1034.010908] get_cc_cv_time: cap: 4900, soc:  665, T:   2872, avg:  716, cv soc:  850, i:    1, val: 3000, minimum:1
+[ 1034.010918] sec_calc_ttf: time to 95 percent
+[ 1034.010924] get_cc_cv_time: cap: 4900, soc:  950, T:    617, avg:  716, cv soc:  950, i:    6, val: 3000, minimum:0
+[ 1034.010934] sec-battery samsung_mobile_device:battery: sec_bat_calc_time_to_full: T:  2315| 2315 sec, passed time:    20, current: 3000
+[ 1034.011705] [DEBUG] s2mf301_get_charging_health: S2MF301_CHG_STATUS0 0xbb
+[ 1034.023514] s2mf301_test_read: 0x05:0x00, 0x06:0x00, 0x07:0x00, 0x08:0xa8, 0x09:0xc9, 0x0a:0xfe, 0x0b:0xc0, 0x0c:0xf9, 0x0d:0xff, 0x0e:0xff, 0x0f:0xff, 0x10:0xbb, 0x11:0x11, 0x12:0x02, 0x13:0x00, 0x14:0x00, 0x15:0x08, 0x16:0x80, 0x17:0x17, 0x18:0x03, 0x19:0x20, 0x1a:0x2f, 0x1b:0x1b, 0x1c:0x13, 0x1d:0x1b, 0x1e:0x00, 0x1f:0x76, 0x20:0x78, 0x21:0x45, 0x22:0x64, 0x23:0x08, 0x24:0x23, 0x25:0xeb, 0x26:0x2a, 0x27:0x00, 0x28:0x13, 0x29:0x05, 0x2a:0x1a, 0x2b:0xb4, 0x2c:0x77, 0x2d:0x0d, 0x2e:0x14, 0x2f:0x00, 0x30:0x00, 0x31:0x00, 0x32:0x00, 0x33:0x00, 0x34:0x00, 0x35:0x00, 0x36:0x04, 0x37:0x00, 0x38:0x00, 0x39:0x00, 0x3a:0x00, 0x3b:0x00, 0x3c:0x00, 0x3d:0x04, 
+[ 1034.023570] sm5461-charger 6-0063: sm5461_chg_get_property: psp=1091
+[ 1034.023581] psy_chg_get_ext_direct_charger_chg_status: CHARGER_STATUS(NO_CHARGING)
+[ 1034.023589] [PASS-THROUGH]:sb_pt_monitor: end - step = None
+[ 1034.027946] cpif: LNK-RX(505): f8 ec f9 01 f5 01 7f 00 07 06 03 7b 22 63 64 6d ...
+[ 1034.035297] [FG]s2mf301_fg_test_read: 0x0e:0x08, 0x0f:0x50, 0x10:0x01, 0x11:0x0c, 0x12:0x00, 0x13:0x00, 0x14:0x67, 0x15:0x00, 0x1a:0xcc, 0x1b:0x00, 0x1e:0x03, 0x1f:0x00, 0x24:0x00, 0x25:0x50, 0x26:0x00, 0x27:0x00, 0x28:0x25, 0x29:0x00, 0x40:0x08, 0x41:0x20, 0x43:0xc0, 0x44:0x06, 0x45:0x88, 0x48:0x04, 0x49:0x00, 0x4a:0x10, 0x4b:0x03, 0x50:0xfe, 0x51:0x27, 0x52:0x56, 0x53:0x30, 0x58:0x1e, 0x59:0x82, 0x5a:0xf7, 0x5b:0xdf, 0x5c:0x12, 0x67:0x43, 0x68:0x70, 0x69:0x60, 0x70:0x01, 0x71:0x7f, 0x72:0x05, 0x73:0x7f, 0x7b:0x06, 0x88:0x08, 0x89:0x50, 0x8e:0x00, 0x8f:0x00, 0x90:0xdc, 0x91:0x4e, 
+[ 1034.035343] sec_bat_monitor_work: Status(Charging), mode(Normal), Health(Good), Cable(PDIC, PDIC, 0, 1), rp(3), HV(PDIC_FIXED), flash(0), mst(0), lcd(1), slate(0), store(0), siop_level(80), sleep_mode(0), Cycle(582, 73)
+[ 1034.035381] sec-battery samsung_mobile_device:battery: sec_bat_set_polling: Polling time 20/30 sec.
+[ 1034.035855] dummy 6-003b: s2mf301_get_current: current (437)mA
+[ 1034.036247] dummy 6-003b: s2mf301_get_avgcurrent: avg current (716)mA
+[ 1034.037987] sm5461-charger 6-0063: sm5461_chg_get_property: psp=1091
+[ 1034.038018] psy_chg_get_ext_direct_charger_chg_status: CHARGER_STATUS(NO_CHARGING)
+[ 1034.041212] dummy 6-003b: s2mf301_get_current: current (437)mA
+[ 1034.043763] !@new_battery_dump : 4104,437,1200,1800,66,376,382,417,0,0,397,417,0,Charging,NO_CHARGING,Normal,Good,PDIC,0,Normal,0,0,9420,0x
+[ 1034.045029] dummy 6-003b: s2mf301_get_avgcurrent: avg current (716)mA
+[ 1034.047284] dummy 6-003b: s2mf301_get_current: current (437)mA
+[ 1034.047629] sec_bat_show_attrs : HV_CHARGER_STATUS(1), max_charger_power(15000), pd_max charge power(15000)
+[ 1034.048037] healthd: efs_buf: 0 8 270 5000 5000 4 0 582 5581 0 23 0 0 0 0 5423 467 222 640 216 0 0 475 219 467 222 640 216 0 0 475 219 0 86 0 0 0 0 0 98 0 0 0 1 5000 5000 0 0 8 0 0 0 0 0 0 54 382 329 0 0 486 344 386 330 382 329 0 0 486 344 386 330 0 0 0 0 0 0 0 0 0 0 27 50
+[ 1034.048718] healthd: battery l=66 v=4104 t=37.6 h=2 st=2 c=437 fc=5000000 o=19 ca=716 ct=1 hv=1 misc=0x10000 sce=0x0 tx=0x0 chg=u
+[ 1034.052515] sec-battery samsung_mobile_device:battery: sec_bat_store_attrs: LRP(398)
+[ 1034.053650] cpif: LNK-TX(11): f8 ec 0b 00 07 00 1f 00 0a 50 02
+[ 1034.054882] cpif: LNK-RX(47): f8 ec 2f 00 2b 00 80 1f 0a 50 02 54 06 00 00 45 ...
+[ 1034.054977] cpif: LNK-RX(337): f8 ec 51 01 4d 01 81 00 0b 0d 03 1a 43 01 7b 22 ...
+[ 1034.172413] goodix_i2c 10-005d: [sec_input] [P] tID:0.166 z:14 major:3 minor:2 loc:C.N tc:1 type:3 noise:(0,00), nlvl:19, maxS:14, hid:0, fid:0 fod:1
+[ 1034.172461] goodix_i2c 10-005d: [sec_input] sec_input_coord_event_fill_slot : tID:0 ttype(0->3)
+[ 1034.173221] [Input Booster]  IB Trigger Press :: IB Uniq Id(68)
+[ 1034.173283] [Input Booster]  Press State Func :::: Unique_Id(68) Head_Time(130)
+[ 1034.213312] goodix_i2c 10-005d: [sec_input] sec_input_coord_event_fill_slot : tID:0 ttype(3->0)
+[ 1034.242145] dummy 6-003b: s2mf301_get_vbat: vbat (4104)
+[ 1034.242771] dummy 6-003b: s2mf301_get_current: current (437)mA
+[ 1034.256557] goodix_i2c 10-005d: [sec_input] [GTP-INF][goodix_parse_status:1406] status : type(2), id(4), data[0x54 0x15 0x96 0xA 0x1]
+[ 1034.259672] cpif: pktproc_print: Queue:0 fore:340 rear:341 done:341
+[ 1034.314151] [Input Booster]  Press Timeout Func :::: Unique_Id(68) Tail_Time(500)
+[ 1034.314197] [Input Booster]  Release State Func :::: Unique_Id(68) Rel_Flag(0)
+[ 1034.393487] [VIB] functions_show
+[ 1034.393505] [VIB] names2str INTENSITY INDEX_HAPTIC_PATTERN COMMON_INPUTFF_INTERFACE INDEX_WIDE_BAND PRIMITIVE_EFFECT_COMPOSE HYBRID_PATTERN_COMMON_INPUTFF
+
+[ 1034.393602] [zm918_haptic][1413]zm918_haptics_set_gain: before tuning, gain: 0x0FA0
+[ 1034.393613] zm918_haptic 4-000c: sec_vib_inputff_get_current_temp temperature : 0
+[ 1034.393618] sec_vib_inputff_tune_gain: gain: 4000, ratio: 100, tunned gain: 4000
+[ 1034.393622] [zm918_haptic][1415]zm918_haptics_set_gain: after tuning, gain: 0x0FA0
+[ 1034.393696] [zm918_haptic][0505]zm918_set_cont_gain: samsung intensity=4000, zm cont level=0x001B
+[ 1034.393709] [VIB] functions_show
+[ 1034.393710] [zm918_haptic][0538]zm918_set_fifo_gain: samsung intensity=4000, zm fifo level=0x0033
+[ 1034.393717] [VIB] names2str INTENSITY INDEX_HAPTIC_PATTERN COMMON_INPUTFF_INTERFACE INDEX_WIDE_BAND PRIMITIVE_EFFECT_COMPOSE HYBRID_PATTERN_COMMON_INPUTFF
+
+[ 1034.393735] [zm918_haptic][1278]zm918_haptics_playback: enter, effect_id=0, val=0, zm918->effect_id=111, zm918->activate_mode=4
+[ 1034.393779] [zm918_haptic][1287]zm918_haptics_playback: [VIB] fifo_repeat: 0, stop_now: 1
+[ 1034.393784] [zm918_haptic][1313]zm918_haptics_erase: enter
+[ 1034.393792] [zm918_haptic][0373]zm918_haptic_stop: enter
+[ 1034.393794] [zm918_haptic][1195]zm918_haptics_upload_effect: enter, effect->type=0x51, FF_CONSTANT=0x52, FF_PERIODIC=0x51
+[ 1034.394210] [zm918_haptic][1228]zm918_haptics_upload_effect: effect_type: FF_PERIODIC!
+[ 1034.394215] [zm918_haptic][1241]zm918_haptics_upload_effect: zm918->effect_id= 23
+[ 1034.394220] [zm918_haptic][0803]zm918_store_sep_index_pattern: [VIB] file = RTP_23.bin
+
+[ 1034.394413] [zm918_haptic][1251]zm918_haptics_upload_effect: effect_id=23, activate_mode=4, fifo_repeat=0
+[ 1034.394419] [zm918_haptic][1259]zm918_haptics_upload_effect: zm918->effect_type= 0x51
+[ 1034.394543] [VIB] functions_show
+[ 1034.394550] [VIB] names2str INTENSITY INDEX_HAPTIC_PATTERN COMMON_INPUTFF_INTERFACE INDEX_WIDE_BAND PRIMITIVE_EFFECT_COMPOSE HYBRID_PATTERN_COMMON_INPUTFF
+
+[ 1034.394594] [zm918_haptic][1278]zm918_haptics_playback: enter, effect_id=0, val=1, zm918->effect_id=23, zm918->activate_mode=4
+[ 1034.394601] [zm918_haptic][1299]zm918_haptics_playback: enter bin parse mode
+[ 1034.394645] [zm918_haptic][1132]zm918_vib_work_routine: effect_id=23 state=1
+[ 1034.394657] [zm918_haptic][1134]zm918_vib_work_routine: enter
+[ 1034.394663] [zm918_haptic][0373]zm918_haptic_stop: enter
+[ 1034.396837] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 1 subcmd 125 send_buf_len 49 ts 1046371644255
+[ 1034.400629] [drm] [sgpu] MIN_REQUEST ski_gpu_min=750000
+[ 1034.412155] [drm] [sgpu] MIN_REQUEST ski_gpu_min=750000
+[ 1034.425115] !@Boot_EBS_D: Launcher.onPause() 
+[ 1034.426673] !@Boot_EBS_D: RecentsActivity.onResume() 
+[ 1034.462884] [drm] [sgpu] MIN_REQUEST ski_gpu_min=750000
+[ 1034.510672] [zm918_haptic][1278]zm918_haptics_playback: enter, effect_id=0, val=0, zm918->effect_id=23, zm918->activate_mode=4
+[ 1034.510708] [zm918_haptic][1287]zm918_haptics_playback: [VIB] fifo_repeat: 0, stop_now: 1
+[ 1034.510734] [zm918_haptic][0373]zm918_haptic_stop: enter
+[ 1034.547992] goodix_i2c 10-005d: [sec_input] [R] tID:0 loc:C.C dd:-38,-155 mc:43 tc:0 p:0 noise:(0,00) nlvl:62, maxS:31, hid:0, fid:0 fod:7
+[ 1034.548148] [Input Booster]  IB Trigger Release :: Uniq ID(68)
+[ 1034.639562] goodix_i2c 10-005d: [sec_input] [GTP-INF][goodix_parse_status:1406] status : type(2), id(3), data[0xB 0x0 0x0 0x0 0x0]
+[ 1034.682001] [SHUB] [M] AR--686,2897,2845 2
+[ 1034.810118] !@Boot_EBS_D: Launcher.onStop() 
+[ 1034.934201] [SHUB] [M] PD: [7]2:15:24:277 ts120035,lcd1,ref(t4,e1,v2,c0) 20 786700,15,20,0
+
+PD: st cnt6001 avg20, min19, max21, err0
+
+[ 1034.964395] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1035.037170] [drm] [sgpu] MIN_REQUEST ski_gpu_min=450000
+[ 1035.074316] [SHUB] [M] #->Lux:9,m:1,b:49,ch0:1779.51,ch1:213.37,lc0min:1779.51,lc1min:173.61,sc0del:503.66,sc1del:39.75,ac(thd:13,cnt:0,amp:0.00,lux:13),m1lux:9
+[ 1035.082249] [Input Booster]  Release Timeout Func :::: Unique_Id(68)
+[ 1035.082546] [Input Booster]  Release Timeout Func :::: 68's TV No Exist(4)
+[ 1035.083002] [Input Booster]  Del Ib Instance's Id : 68
+[ 1035.246504] dummy 6-003b: s2mf301_get_vbat: vbat (4104)
+[ 1035.248823] dummy 6-003b: s2mf301_get_current: current (259)mA
+[ 1035.259673] cpif: pktproc_print: Queue:0 fore:345 rear:346 done:346
+[ 1035.263429] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 1 subcmd 125 send_buf_len 49 ts 1047238235896
+[ 1035.403873] goodix_i2c 10-005d: [sec_input] [P] tID:0.167 z:8 major:3 minor:3 loc:C.C tc:1 type:3 noise:(0,00), nlvl:11, maxS:8, hid:0, fid:0 fod:1
+[ 1035.403919] goodix_i2c 10-005d: [sec_input] sec_input_coord_event_fill_slot : tID:0 ttype(0->3)
+[ 1035.404063] [Input Booster]  IB Trigger Press :: IB Uniq Id(69)
+[ 1035.404079] [Input Booster]  Press State Func :::: Unique_Id(69) Head_Time(130)
+[ 1035.414073] [SHUB] [M] PD:NC9.87,6.71,12.80/x-1.60,y6.88,z6.78
+
+[ 1035.434345] goodix_i2c 10-005d: [sec_input] sec_input_coord_event_fill_slot : tID:0 ttype(3->0)
+[ 1035.522711] goodix_i2c 10-005d: [sec_input] [R] tID:0 loc:C.C dd:-1,0 mc:14 tc:0 p:0 noise:(0,00) nlvl:39, maxS:26, hid:0, fid:0 fod:1
+[ 1035.522883] [Input Booster]  IB Trigger Release :: Uniq ID(69)
+[ 1035.538232] [Input Booster]  Press Timeout Func :::: Unique_Id(69) Tail_Time(500)
+[ 1035.538329] [Input Booster]  Release State Func :::: Unique_Id(69) Rel_Flag(1)
+[ 1035.556873] !@Boot_EBS_D: RecentsActivity.onPause() 
+[ 1035.558589] [drm] [sgpu] MIN_REQUEST ski_gpu_min=544000
+[ 1035.643395] audit: type=1400 audit(1797560153.493:14001): avc:  denied  { search } for  pid=1385 comm="perfmond" name="host0" dev="sysfs" ino=73114 scontext=u:r:perfmond:s0 tcontext=u:object_r:sysfs_ski_ufs_writable:s0 tclass=dir permissive=0
+[ 1035.643709] [drm] [sgpu] MIN_REQUEST ski_gpu_min=450000
+[ 1035.892866] [DEFEX] Safeplace violation [task=sh (/system/bin/sh), child=/system/bin/ping, uid=0]
+[ 1035.899411] !@Boot_EBS_D: RecentsActivity.onStop() 
+[ 1035.901265] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1035.905833] [SHUB]     shub_batch_ioctl(  48) : cmd = 0x8008fc1b, sensor_type = 27
+[ 1035.966242] slsi_mlme_get_sinfo_mib: 3 callbacks suppressed
+[ 1036.014322] [SHUB] [M] AR--465,3003,2683 2
+[ 1036.070191] [Input Booster]  Release Timeout Func :::: Unique_Id(69)
+[ 1036.070469] [Input Booster]  Release Timeout Func :::: 69's TV No Exist(4)
+[ 1036.071244] [Input Booster]  Del Ib Instance's Id : 69
+[ 1036.195501] tsp: [sec_input] cmd_store: push cmd: set_grip_data,1,45,7,15,702
+[ 1036.195544] tsp: [sec_input] cmd_store_function: cmd = set_grip_data param = 1 45 7 15 702 
+[ 1036.195553] tsp [sec_input] power_state:ON, check_power:ON/LP(force func), wait_result:0
+[ 1036.195569] goodix_i2c 10-005d: [sec_input] [GTP-INF][goodix_set_grip_data_to_ic:2287] flag: 04 (clr,lan,nor,edg,han)
+[ 1036.195587] goodix_i2c 10-005d: [sec_input] [GTP-INF][goodix_set_grip_data_to_ic:2326] SET_NORMAL_MODE: 2d 07 0f be 02
+[ 1036.248466] dummy 6-003b: s2mf301_get_vbat: vbat (4104)
+[ 1036.249493] dummy 6-003b: s2mf301_get_current: current (291)mA
+[ 1036.259673] cpif: pktproc_print: Queue:0 fore:349 rear:350 done:350
+[ 1036.279587] !@   8,0 r 533675 14802160 w 184119 3507924 d 23174 1520372 f 3429 15552 iot 86556 110983 th 0 0 0 pt 0 inp 0 0 1036.269 
+[ 1036.279769] !@ Read_top(KB): cebook.services(8931) 1680 ogle.android.as(4981) 92 system_server(1686) 80 
+[ 1036.279808] !@ Write_top(KB): edesktopmanager(22296) 328 android.vending(9036) 312 roid.honeyboard(5412) 116 
+[ 1036.746946] s3c2410-wdt 10050000.watchdog_cl0: Watchdog cluster 0 keepalive!, old_wtcnt = d5f2, wtcnt = fff5
+[ 1036.748241] s2mpu15-rtc s2mpu15-rtc: s2m_rtc_read_time: 2026-12-18 02:15:54(0x20)AM
+[ 1036.748269] Watchdog: secdbg_wdd_ping_handler RTC 2026-12-18 02:15:54 UTC
+[ 1037.074386] [SHUB] [M] #->Lux:11,m:1,b:49,ch0:1692.71,ch1:162.83,lc0min:1692.71,lc1min:130.21,sc0del:551.25,sc1del:32.62,ac(thd:13,cnt:0,amp:0.00,lux:14),m1lux:11
+[ 1037.250186] dummy 6-003b: s2mf301_get_vbat: vbat (4104)
+[ 1037.252506] dummy 6-003b: s2mf301_get_current: current (548)mA
+[ 1037.259672] cpif: pktproc_print: Queue:0 fore:363 rear:364 done:364
+[ 1037.345953] [SHUB] [M] AR--424,2785,3026 2
+[ 1037.799287] exynos_tmu_get_curr_temp_all: 49,51,47,47,48,49
+[ 1037.799406] PM: Pending Wakeup Sources: usb_notify dwc3-otg 148c0000.drmdsim 14940000.drmdecon rmnet15 
+[ 1037.799556] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 255 subcmd 3 send_buf_len 0 ts 1049774362731
+[ 1037.799641] fps_el7xx_work_func_debug: ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: EL721
+[ 1037.967847] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1038.250878] dummy 6-003b: s2mf301_get_vbat: vbat (4104)
+[ 1038.252531] dummy 6-003b: s2mf301_get_current: current (818)mA
+[ 1038.259671] cpif: pktproc_print: Queue:0 fore:367 rear:368 done:368
+[ 1038.281117] !@   8,0 r 533683 14802220 w 184165 3516936 d 23174 1520372 f 3430 15553 iot 86588 111018 th 0 0 0 pt 0 inp 0 0 1038.270 
+[ 1038.519398] pdic_param: is_lpcharge_pdic_param lpcharge=0
+[ 1038.519440] pdic_param: is_lpcharge_pdic_param lpcharge=0
+[ 1038.519446] pdic_param: is_lpcharge_pdic_param lpcharge=0
+[ 1038.519452] pdic_param: is_lpcharge_pdic_param lpcharge=0
+[ 1038.519471] usb_notify: usb_hw_param_show - ret : 114
+[ 1038.681621] [SHUB] [M] AR--489,2856,2713 2
+[ 1038.822312] [SHUB] accelerometer_sensor(1) : -327, 2787, 3101 (1050791674843) (10ms, 200ms)
+[ 1038.822355] [SHUB] gyro_sensor(4) : -77, -39, -8 (1050787678007) (20ms, 0ms)
+[ 1038.822370] [SHUB] sig_motion_sensor(17) : 1ms, 0ms(0)
+[ 1038.822383] [SHUB] step_det_sensor(18) : 200ms, 0ms(0)
+[ 1038.822395] [SHUB] step_cnt_sensor(19) : 0 0(87550042148) (200ms, 0ms)
+[ 1038.822409] [SHUB] device_orientation(27) : 20ms, 0ms(1035753979179)
+[ 1038.822424] [SHUB] auto_brightness(37) : 10, 0, 49 (1050647734726) (200ms, 0ms)
+[ 1038.822439] [SHUB] flip_cover_detector(42) : 0, 0, -2, -12, -10, -10, 0, 0, 0 / 0, 0, 0, 0 (99540395273) (240ms, 0ms)
+[ 1038.822460] [SHUB] light_seamless_sensor(55) : 10ms, 0ms(383760863398)
+[ 1038.822473] [SHUB] pedometer(3), last event ts = (0)
+[ 1038.822486] [SHUB] activity tracker(26), last event ts = (0)
+[ 1038.822497] [SHUB] slocation(55), last event ts = (0)
+[ 1038.822508] [SHUB] change location trigger(61), last event ts = (0)
+[ 1038.822518] [SHUB] free fall detection(62), last event ts = (0)
+[ 1038.822535] [SHUB]      debug_work_func( 130) :  (2026/12/18 02:15:56) FW(0):25090800, Sensor state: 0xf41c7cda4f4036, En: 0x800421080e0012, Reset cnt: 0[0 : C 0(0, 0), N 0, 0, 0], Cal result : [M:P, P:N]
+[ 1038.878440] [DEFEX] Safeplace violation [task=sh (/system/bin/sh), child=/system/bin/ping, uid=0]
+[ 1038.922238] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1038.970818] slsi_mlme_get_sinfo_mib: 3 callbacks suppressed
+[ 1039.073919] [SHUB] [M] #->Lux:10,m:1,b:49,ch0:1714.41,ch1:175.28,lc0min:1714.41,lc1min:130.21,sc0del:510.58,sc1del:45.08,ac(thd:13,cnt:0,amp:0.00,lux:14),m1lux:10
+[ 1039.252512] dummy 6-003b: s2mf301_get_vbat: vbat (4104)
+[ 1039.254151] dummy 6-003b: s2mf301_get_current: current (670)mA
+[ 1039.259670] cpif: pktproc_print: Queue:0 fore:374 rear:375 done:375
+[ 1039.590561] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1039.609524] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1039.609698] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1039.858333] cpif: LNK-RX(23): f8 ec 17 00 13 00 82 00 07 01 03 01 03 00 00 63 ...
+[ 1039.859324] cpif: LNK-RX(509): f8 ec fd 01 f9 01 83 00 07 06 03 7b 22 63 64 6d ...
+[ 1040.013508] [SHUB] [M] AR--326,2649,3106 2
+[ 1040.254382] dummy 6-003b: s2mf301_get_vbat: vbat (4110)
+[ 1040.256653] dummy 6-003b: s2mf301_get_current: current (736)mA
+[ 1040.259672] cpif: pktproc_print: Queue:0 fore:389 rear:390 done:390
+[ 1040.282507] !@   8,0 r 533683 14802220 w 184169 3516948 d 23174 1520372 f 3430 15554 iot 86592 111021 th 0 0 0 pt 0 inp 0 0 1040.272 
+[ 1040.282732] !@ Read_top(KB): cebook.services(8931) 60 
+[ 1040.282786] !@ Write_top(KB): kworker/u16:12(4464) 8948 edesktopmanager(22296) 48 cebook.services(8931) 8 
+[ 1040.972906] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1041.072757] [SHUB] [M] #->Lux:10,m:1,b:49,ch0:1779.51,ch1:191.75,lc0min:1779.51,lc1min:151.91,sc0del:476.02,sc1del:39.84,ac(thd:13,cnt:0,amp:0.00,lux:14),m1lux:10
+[ 1041.256480] dummy 6-003b: s2mf301_get_vbat: vbat (4110)
+[ 1041.257535] dummy 6-003b: s2mf301_get_current: current (612)mA
+[ 1041.259674] cpif: pktproc_print: Queue:0 fore:396 rear:397 done:397
+[ 1041.343879] [SHUB] [M] AR--312,2668,3111 2
+[ 1041.892197] [DEFEX] Safeplace violation [task=sh (/system/bin/sh), child=/system/bin/ping, uid=0]
+[ 1041.948785] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1041.956437] [SHUB] REMOVE sensor : step_det_sensor, type 18
+[ 1041.956474] [SHUB]    comm_to_sensorhub( 127) : cmd 1 type 18 subcmd 0 send_buf_len 4 ts 1053931281950
+[ 1041.959248] [SHUB] [M] #fc 1
+#fc 1
+#r 131,3,1
+#r 18,0,0
+[ 1041.981548] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1042.059840] show_cod: 3 callbacks suppressed
+[ 1042.059853] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1042.061545] wlbt: wlan0: - show_cod: BP: G-COD: 2 NETDEV-COD: 2 AC-COD: [BE:2 BK:0 VI:0 VO:0]
+[ 1042.061592] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1042.153656] __ufs_sec_wb_ctrl(disable) is done, ret=0.
+[ 1042.256900] dummy 6-003b: s2mf301_get_vbat: vbat (4110)
+[ 1042.257795] dummy 6-003b: s2mf301_get_current: current (706)mA
+[ 1042.259673] cpif: pktproc_print: Queue:0 fore:404 rear:405 done:405
+[ 1042.283306] !@   8,0 r 533712 14802680 w 184226 3520728 d 23174 1520372 f 3430 15554 iot 86624 111063 th 0 0 0 pt 0 inp 0 0 1042.273 
+[ 1042.678737] [SHUB] [M] AR--302,2636,3135 2
+[ 1042.987882] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1043.071006] [SHUB] [M] #->Lux:11,m:1,b:49,ch0:1931.42,ch1:191.23,lc0min:1931.42,lc1min:151.91,sc0del:461.22,sc1del:39.32,ac(thd:13,cnt:0,amp:0.00,lux:14),m1lux:12
+[ 1043.105778] show_cod: 86 callbacks suppressed
+[ 1043.105803] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1043.109303] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1043.109359] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1043.258162] dummy 6-003b: s2mf301_get_vbat: vbat (4110)
+[ 1043.259224] dummy 6-003b: s2mf301_get_current: current (733)mA
+[ 1043.841101] dummy 6-003b: s2mf301_get_avgcurrent: avg current (687)mA
+[ 1043.994528] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1043.998038] cpif: LNK-TX(1511): f8 ec e7 05 45 00 20 00 0d 04 03 7b 0a 09 22 61 ...
+[ 1044.002582] cpif: LNK-RX(16): f8 ec 10 00 0c 00 84 20 80 01 02 0d 04 03 00 80
+[ 1044.002686] cpif: LNK-RX(121): f8 ec 79 00 75 00 85 00 0d 10 03 7b 22 63 69 64 ...
+[ 1044.003629] cpif: LNK-RX(517): fb ec 05 02 81 29 02 86 00 08 3c 03 7b 22 6e 75 ...
+[ 1044.003671] cpif: gather_multi_frame: umts_ipc1<-s5328ap: start of multi-frame (ID:1 len:553)
+[ 1044.003687] cpif: gather_multi_frame: umts_ipc1<-s5328ap: recv multi-frame (ID:1 rcvd:512)
+[ 1044.003702] cpif: LNK-RX(46): fb ec 2e 00 01 22 3a 32 2c 22 70 63 69 64 22 3a ...
+[ 1044.003710] cpif: gather_multi_frame: umts_ipc1<-s5328ap: end of multi-frame (ID:1 rcvd:41)
+[ 1044.009713] [SHUB] [M] AR--403,2670,3103 2
+[ 1044.013675] cpif: LNK-TX(20): f8 ec 14 00 10 00 21 00 02 19 01 00 37 38 02 00 ...
+[ 1044.019746] cpif: vnet_stop: rmnet15 (opened 0) by ESAR2
+[ 1044.020300] cpif: LNK-RX(16): f8 ec 10 00 0c 00 87 21 80 01 02 02 19 01 00 80
+[ 1044.033231] SW> keymint [WRN] (km_add_tag:528) skip: non repetable tag already exists with different value: 268435458
+[ 1044.033243] SW> keymint [WRN] (swd_run_cb:267) swd_begin() returns 0
+[ 1044.037450] SW> keymint [WRN] (swd_run_cb:267) swd_finish() returns 0
+[ 1044.040948] dummy 6-003b: s2mf301_get_vbat: vbat (4120)
+[ 1044.042997] wlbt: qdisc_destroy_callback: netdev rmnet15 is not proper for traffic control
+[ 1044.043131] dummy 6-003b: s2mf301_get_avgvbat: avgvbat (4113 : 0xd0, 0x41)
+[ 1044.043159] dummy 6-003b: s2mf301_get_ocv: soc (6591) soc_arr[TABLE_SIZE-1] (-97) ocv_arr[TABLE_SIZE-1) (31141)
+[ 1044.043162] dummy 6-003b: s2mf301_get_ocv: soc (6591), ocv (40370)
+[ 1044.043488] dummy 6-003b: s2mf301_get_current: current (863)mA
+[ 1044.043821] dummy 6-003b: s2mf301_get_avgcurrent: avg current (687)mA
+[ 1044.049157] dummy 6-003b: s2mf301_runtime_reset_wa: OTP 52(56) 53(30), current 52(56) 53(30), 0x1F(00), 0x1E(03)
+[ 1044.049823] dummy 6-003b: s2mf301_get_avgcurrent: avg current (687)mA
+[ 1044.051943] dummy 6-003b: s2mf301_get_avgvbat: avgvbat (4113 : 0xd0, 0x41)
+[ 1044.052279] dummy 6-003b: s2mf301_get_vbat: vbat (4120)
+[ 1044.052607] dummy 6-003b: s2mf301_get_current: current (863)mA
+[ 1044.052614] s2mf301_get_compen_soc: temperature from battery: 375
+[ 1044.054933] s2mf301_temperature_compensation: saved UI SOC = 66, data[1] = 0x00, data[0] = 0x42
+[ 1044.054938] dummy 6-003b: s2mf301_get_compen_soc: current_soc (6550), compen_soc (6594), previous_soc (6591), FG_mode(CC_MODE)
+[ 1044.055282] dummy 6-003b: s2mf301_fg_set_mode: UI SOC=66, scaled_soc=665, is_charging=1, avg_vbat=4113, float_voltage=4372, avg_current=687, 0x4A=0x10
+[ 1044.055286] s2mf301_get_rawsoc: info.soc = 6594, mode = 0
+[ 1044.056524] s2mf301_get_rawsoc: Chg_stat = 1, SOC_M = 6550, avbVBAT = 4113, avgCURR = 687, avgTEMP = 375
+[ 1044.056533] s2mf301_get_rawsoc: VM = 0, SOCr = 0, SOC_R = 6594 
+[ 1044.056860] s2mf301_get_soh: original batcap = 16384, soh = 100
+[ 1044.057838] s2mf301_get_remaining_cap: fcc = 5122, remaining_cap = 3377
+[ 1044.057841] s2mf301_get_rawsoc: Learning_start = 0, C1_count = 0/10, C2_count = 0/10, BATCAP_OCV_new = 0 
+[ 1044.057842] s2mf301_get_rawsoc: SOH = 100, CAP_CC = 3355, FCC = 5122, RM = 3377
+[ 1044.058011] dummy 6-003b: s2mf301_fg_get_scaled_capacity: capacity_max(990) scaled capacity(66.5), raw_soc(65.9)
+[ 1044.058018] sec_bat_get_battery_info:Vnow(4120mV),Vavg(4113mV),Inow(863mA),Iavg(687mA),Isysavg(0mA),Imax(1200mA),Ichg(1800mA),SOC(66%),Tbat(375),Tusb(382),Tchg(419),Twpc(0),Tblkt(0),Tlrp(398),Tdchg(419)
+[ 1044.058058] get_cc_cv_time: cap: 4900, soc:  665, T:   2872, avg:  687, cv soc:  850, i:    1, val: 3000, minimum:1
+[ 1044.058061] sec_calc_ttf: time to 95 percent
+[ 1044.058063] get_cc_cv_time: cap: 4900, soc:  950, T:    617, avg:  687, cv soc:  950, i:    6, val: 3000, minimum:0
+[ 1044.058066] sec-battery samsung_mobile_device:battery: sec_bat_calc_time_to_full: T:  2315| 2315 sec, passed time:    20, current: 3000
+[ 1044.058724] [DEBUG] s2mf301_get_charging_health: S2MF301_CHG_STATUS0 0xbb
+[ 1044.068300] s2mf301_test_read: 0x05:0x00, 0x06:0x00, 0x07:0x00, 0x08:0xa8, 0x09:0xc9, 0x0a:0xfe, 0x0b:0xc0, 0x0c:0xf9, 0x0d:0xff, 0x0e:0xff, 0x0f:0xff, 0x10:0xbb, 0x11:0x11, 0x12:0x02, 0x13:0x00, 0x14:0x00, 0x15:0x08, 0x16:0x80, 0x17:0x17, 0x18:0x03, 0x19:0x20, 0x1a:0x2f, 0x1b:0x1b, 0x1c:0x13, 0x1d:0x1b, 0x1e:0x00, 0x1f:0x76, 0x20:0x78, 0x21:0x45, 0x22:0x64, 0x23:0x08, 0x24:0x23, 0x25:0xeb, 0x26:0x2a, 0x27:0x00, 0x28:0x13, 0x29:0x05, 0x2a:0x1a, 0x2b:0xb4, 0x2c:0x77, 0x2d:0x0d, 0x2e:0x14, 0x2f:0x00, 0x30:0x00, 0x31:0x00, 0x32:0x00, 0x33:0x00, 0x34:0x00, 0x35:0x00, 0x36:0x04, 0x37:0x00, 0x38:0x00, 0x39:0x00, 0x3a:0x00, 0x3b:0x00, 0x3c:0x00, 0x3d:0x04, 
+[ 1044.068319] sm5461-charger 6-0063: sm5461_chg_get_property: psp=1091
+[ 1044.068323] psy_chg_get_ext_direct_charger_chg_status: CHARGER_STATUS(NO_CHARGING)
+[ 1044.068326] [PASS-THROUGH]:sb_pt_monitor: end - step = None
+[ 1044.076679] [FG]s2mf301_fg_test_read: 0x0e:0x08, 0x0f:0x50, 0x10:0x01, 0x11:0x0c, 0x12:0x00, 0x13:0x00, 0x14:0x67, 0x15:0x00, 0x1a:0xcc, 0x1b:0x00, 0x1e:0x03, 0x1f:0x00, 0x24:0x00, 0x25:0x50, 0x26:0x00, 0x27:0x00, 0x28:0x25, 0x29:0x00, 0x40:0x08, 0x41:0x20, 0x43:0xc0, 0x44:0x06, 0x45:0x88, 0x48:0x04, 0x49:0x00, 0x4a:0x10, 0x4b:0x03, 0x50:0xfe, 0x51:0x27, 0x52:0x56, 0x53:0x30, 0x58:0x1e, 0x59:0x82, 0x5a:0xf7, 0x5b:0xdf, 0x5c:0x12, 0x67:0x43, 0x68:0x70, 0x69:0x60, 0x70:0x01, 0x71:0x7f, 0x72:0x05, 0x73:0x7f, 0x7b:0x06, 0x88:0x08, 0x89:0x50, 0x8e:0x00, 0x8f:0x00, 0x90:0xdc, 0x91:0x4e, 
+[ 1044.076693] sec_bat_monitor_work: Status(Charging), mode(Normal), Health(Good), Cable(PDIC, PDIC, 0, 1), rp(3), HV(PDIC_FIXED), flash(0), mst(0), lcd(1), slate(0), store(0), siop_level(80), sleep_mode(0), Cycle(582, 73)
+[ 1044.076709] sec-battery samsung_mobile_device:battery: sec_bat_set_polling: Polling time 30/30 sec.
+[ 1044.077060] dummy 6-003b: s2mf301_get_current: current (863)mA
+[ 1044.077373] dummy 6-003b: s2mf301_get_avgcurrent: avg current (687)mA
+[ 1044.078239] sm5461-charger 6-0063: sm5461_chg_get_property: psp=1091
+[ 1044.078248] psy_chg_get_ext_direct_charger_chg_status: CHARGER_STATUS(NO_CHARGING)
+[ 1044.078690] dummy 6-003b: s2mf301_get_current: current (863)mA
+[ 1044.079146] dummy 6-003b: s2mf301_get_avgcurrent: avg current (687)mA
+[ 1044.079805] dummy 6-003b: s2mf301_get_current: current (863)mA
+[ 1044.079889] sec_bat_show_attrs : HV_CHARGER_STATUS(1), max_charger_power(15000), pd_max charge power(15000)
+[ 1044.079891] !@new_battery_dump : 4120,863,1200,1800,66,375,382,419,0,0,398,419,0,Charging,NO_CHARGING,Normal,Good,PDIC,0,Normal,0,0,9420,0x
+[ 1044.079985] healthd: efs_buf: 0 8 270 5000 5000 4 0 582 5581 0 23 0 0 0 0 5423 467 222 640 216 0 0 475 219 467 222 640 216 0 0 475 219 0 86 0 0 0 0 0 98 0 0 0 1 5000 5000 0 0 8 0 0 0 0 0 0 54 382 329 0 0 486 344 386 330 382 329 0 0 486 344 386 330 0 0 0 0 0 0 0 0 0 0 27 50
+[ 1044.080194] healthd: battery l=66 v=4120 t=37.5 h=2 st=2 c=863 fc=5000000 o=19 ca=687 ct=1 hv=1 misc=0x10000 sce=0x0 tx=0x0 chg=u
+[ 1044.080938] sec-battery samsung_mobile_device:battery: sec_bat_store_attrs: LRP(400)
+[ 1044.098809] __ufs_sec_wb_ctrl(enable) is done, ret=0.
+[ 1044.260713] dummy 6-003b: s2mf301_get_vbat: vbat (4120)
+[ 1044.262204] dummy 6-003b: s2mf301_get_current: current (863)mA
+[ 1044.284088] !@   8,0 r 533783 14803200 w 184622 3527184 d 23175 1520384 f 3440 15609 iot 86688 111128 th 0 0 0 pt 0 inp 0 0 1044.273 
+[ 1044.287467] !@ Read_top(KB): kworker/u16:4(675) 256 artd(20780) 144 ca.omni.android(6399) 124 
+[ 1044.287527] !@ Write_top(KB): dex2oat(1861) 4644 kworker/u16:12(4464) 3480 f2fs_ckpt-254:7(3258) 352 
+[ 1044.329511] [drm] Removing proc node 31192
+[ 1044.329900] binder: undelivered transaction 916509, process died.
+[ 1044.329916] binder: undelivered transaction 916711, process died.
+[ 1044.329924] binder: undelivered transaction 917222, process died.
+[ 1044.329931] binder: undelivered transaction 917407, process died.
+[ 1044.330936] binder: undelivered transaction 916119, process died.
+[ 1044.331062] init: Untracked pid 31247 exited with status 0
+[ 1044.331169] init: Untracked pid 31247 did not have an associated service entry and will not be reaped
+[ 1044.331322] KernelSU: ksu fd released
+[ 1044.335254] init: Untracked pid 31243 received SIGKILL
+[ 1044.335342] init: Untracked pid 31243 did not have an associated service entry and will not be reaped
+[ 1044.374054] KernelSU: packages.list detected: 128
+[ 1044.393407] KernelSU: manager uid unchanged, skip search!
+[ 1044.498804] show_cod: 18 callbacks suppressed
+[ 1044.498825] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1044.499116] wlbt: wlan0: - show_cod: BP: G-COD: 2 NETDEV-COD: 2 AC-COD: [BE:2 BK:0 VI:0 VO:0]
+[ 1044.516374] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1044.955366] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1044.967230] [SHUB] accelerometer_sensor(1) : -376, 2738, 3003 (1056938554960) (10ms, 200ms)
+[ 1044.967262] [SHUB] gyro_sensor(4) : 17, 30, 12 (1056922561445) (20ms, 0ms)
+[ 1044.967271] [SHUB] sig_motion_sensor(17) : 1ms, 0ms(0)
+[ 1044.967279] [SHUB] step_cnt_sensor(19) : 0 0(87550042148) (200ms, 0ms)
+[ 1044.967287] [SHUB] device_orientation(27) : 20ms, 0ms(1035753979179)
+[ 1044.967296] [SHUB] auto_brightness(37) : 12, 0, 49 (1056442854765) (200ms, 0ms)
+[ 1044.967305] [SHUB] flip_cover_detector(42) : 0, 0, -2, -12, -10, -10, 0, 0, 0 / 0, 0, 0, 0 (99540395273) (240ms, 0ms)
+[ 1044.967316] [SHUB] light_seamless_sensor(55) : 10ms, 0ms(383760863398)
+[ 1044.967323] [SHUB] pedometer(3), last event ts = (0)
+[ 1044.967330] [SHUB] activity tracker(26), last event ts = (0)
+[ 1044.967336] [SHUB] slocation(55), last event ts = (0)
+[ 1044.967342] [SHUB] change location trigger(61), last event ts = (0)
+[ 1044.967348] [SHUB] free fall detection(62), last event ts = (0)
+[ 1044.967358] [SHUB]      debug_work_func( 130) :  (2026/12/18 02:16:02) FW(0):25090800, Sensor state: 0xf41c7cda4f4036, En: 0x800421080a0012, Reset cnt: 0[0 : C 0(0, 0), N 0, 0, 0], Cal result : [M:P, P:N]
+[ 1044.969200] cpif: LNK-TX(18): f8 ec 12 00 0e 00 22 00 05 06 02 00 05 00 70 00 ...
+[ 1044.980051] cpif: LNK-RX(16): f8 ec 10 00 0c 00 88 22 05 06 02 00 03 01 90 00
+[ 1044.980596] cpif: LNK-TX(35): f8 ec 23 00 1f 00 23 00 05 06 02 00 16 01 a4 04 ...
+[ 1044.997232] cpif: LNK-RX(121): f8 ec 79 00 75 00 89 23 05 06 02 00 6c 6f 68 84 ...
+[ 1044.999343] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1045.032237] cpif: LNK-TX(26): f8 ec 1a 00 16 00 24 00 05 06 02 00 0d 81 e2 91 ...
+[ 1045.041737] cpif: LNK-RX(20): f8 ec 14 00 10 00 8a 24 05 06 02 00 07 bf 28 02 ...
+[ 1045.049988] cpif: LNK-TX(18): f8 ec 12 00 0e 00 25 00 05 06 02 00 05 00 70 80 ...
+[ 1045.056179] cpif: LNK-RX(15): f8 ec 0f 00 0b 00 8b 25 05 06 02 00 02 90 00
+[ 1045.065736] cpif: LNK-TX(18): f8 ec 12 00 0e 00 26 00 05 06 02 00 05 00 70 00 ...
+[ 1045.068335] audit: type=1400 audit(1797560162.917:14002): avc:  denied  { getattr } for  pid=6399 comm="ca.omni.android" path="/dev/pmsg0" dev="tmpfs" ino=942 scontext=u:r:untrusted_app_34:s0:c88,c257,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0
+[ 1045.068824] audit: type=1400 audit(1797560162.917:14003): avc:  denied  { getattr } for  pid=6399 comm="ca.omni.android" path="anon_inode:[userfaultfd]" dev="anon_inodefs" ino=86420 scontext=u:r:untrusted_app_34:s0:c88,c257,c512,c768 tcontext=u:object_r:untrusted_app_34_userfaultfd:s0:c88,c257,c512,c768 tclass=anon_inode permissive=0
+[ 1045.068849] [SHUB] [M] #->Lux:11,m:1,b:49,ch0:2039.93,ch1:256.90,lc0min:2039.93,lc1min:217.01,sc0del:618.90,sc1del:39.88,ac(thd:13,cnt:0,amp:0.00,lux:14),m1lux:10
+[ 1045.070701] cpif: LNK-RX(16): f8 ec 10 00 0c 00 8c 26 05 06 02 00 03 01 90 00
+[ 1045.071287] cpif: LNK-TX(35): f8 ec 23 00 1f 00 27 00 05 06 02 00 16 01 a4 04 ...
+[ 1045.086070] cpif: LNK-RX(121): f8 ec 79 00 75 00 8d 27 05 06 02 00 6c 6f 68 84 ...
+[ 1045.093101] cpif: LNK-TX(39): f8 ec 27 00 23 00 28 00 05 06 02 00 1a 81 e2 91 ...
+[ 1045.228952] cpif: LNK-RX(517): fb ec 05 02 81 cc 04 8e 28 05 06 02 04 c3 bf 2d ...
+[ 1045.228989] cpif: gather_multi_frame: umts_ipc1<-s5328ap: start of multi-frame (ID:1 len:1228)
+[ 1045.229001] cpif: gather_multi_frame: umts_ipc1<-s5328ap: recv multi-frame (ID:1 rcvd:512)
+[ 1045.229927] cpif: LNK-RX(517): fb ec 05 02 81 35 94 33 4b 1d 72 66 94 74 7b 7e ...
+[ 1045.229955] cpif: gather_multi_frame: umts_ipc1<-s5328ap: recv multi-frame (ID:1 rcvd:512)
+[ 1045.229979] cpif: LNK-RX(209): fb ec d1 00 01 9a ea e6 bb 72 5d bf ff d9 95 01 ...
+[ 1045.229986] cpif: gather_multi_frame: umts_ipc1<-s5328ap: end of multi-frame (ID:1 rcvd:204)
+[ 1045.239189] cpif: LNK-TX(18): f8 ec 12 00 0e 00 29 00 05 06 02 00 05 00 70 80 ...
+[ 1045.251651] cpif: LNK-RX(15): f8 ec 0f 00 0b 00 8f 29 05 06 02 00 02 90 00
+[ 1045.260212] dummy 6-003b: s2mf301_get_vbat: vbat (4120)
+[ 1045.261178] dummy 6-003b: s2mf301_get_current: current (-40)mA
+[ 1045.340459] [SHUB] [M] AR--420,2767,3044 2
+[ 1045.546746] show_cod: 84 callbacks suppressed
+[ 1045.546764] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1045.553584] wlbt: wlan0: - show_cod: BP: G-COD: 2 NETDEV-COD: 2 AC-COD: [BE:2 BK:0 VI:0 VO:0]
+[ 1045.553723] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1045.985091] !@Released: PowerManagerService.WakeLocks(17340ms) 
+[ 1046.261992] dummy 6-003b: s2mf301_get_vbat: vbat (4120)
+[ 1046.262940] dummy 6-003b: s2mf301_get_current: current (-104)mA
+[ 1046.288462] !@   8,0 r 535102 14820936 w 188083 3546132 d 23183 1537592 f 3525 16118 iot 87140 111471 th 0 0 0 pt 0 inp 0 0 1046.278 
+[ 1046.559619] wlbt: slsi_ioctl: command: SET_LATENCY_CRT_DATA 2
+[ 1046.559836] show_cod: 129 callbacks suppressed
+[ 1046.559849] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1046.559904] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1046.561964] wlbt: slsi_ioctl: command: SET_DWELL_TIME 60 100 40 45
+[ 1046.562037] wlbt: slsi_set_low_latency_params: Scan Mode = 0, Home Away Time = 45, Home time = 100, Max Channel Time = 40 Passive Time = 60
+[ 1046.676631] [SHUB] [M] AR--175,2760,3209 2
+[ 1046.697522] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1046.749236] s3c2410-wdt 10050000.watchdog_cl0: Watchdog cluster 0 keepalive!, old_wtcnt = d5f2, wtcnt = fff5
+[ 1046.750548] s2mpu15-rtc s2mpu15-rtc: s2m_rtc_read_time: 2026-12-18 02:16:04(0x20)AM
+[ 1046.750581] Watchdog: secdbg_wdd_ping_handler RTC 2026-12-18 02:16:04 UTC
+[ 1046.768906] [SHUB] [M] PD:RC(0,0),OF(0),EX(V0/0,C0/0),
+[ 1047.004757] slsi_mlme_get_sinfo_mib: 3 callbacks suppressed
+[ 1047.068956] [SHUB] [M] #->Lux:12,m:1,b:49,ch0:1931.42,ch1:199.28,lc0min:1931.42,lc1min:151.91,sc0del:620.80,sc1del:47.37,ac(thd:13,cnt:0,amp:0.00,lux:14),m1lux:12
+[ 1047.265050] dummy 6-003b: s2mf301_get_vbat: vbat (4120)
+[ 1047.267696] dummy 6-003b: s2mf301_get_current: current (845)mA
+[ 1047.468901] [SHUB] [M] SLocAR_Type:1, dist1 0 dist2 0.000000, s-Dist 0.000000
+
+[ 1047.526167] goodix_i2c 10-005d: [sec_input] tc:0 noise:0/0 ext_n:0 wet:0 wc:0(f:0) lp:2c fn:0000/0000 irqd:0 ED:0 PK:1 LS:0// v:GT0309000C TCLM data is empty chk:0 // tmp:0 // #23 1
+[ 1047.964105] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1048.006956] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1048.009178] [SHUB] [M] AR--449,2675,3052 2
+[ 1048.038230] PM: Pending Wakeup Sources: usb_notify dwc3-otg 148c0000.drmdsim 14940000.drmdecon 
+[ 1048.038685] exynos_tmu_get_curr_temp_all: 52,54,50,50,50,51
+[ 1048.099168] show_cod: 27 callbacks suppressed
+[ 1048.099190] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1048.118626] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1048.118805] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1048.265146] dummy 6-003b: s2mf301_get_vbat: vbat (4102)
+[ 1048.266315] dummy 6-003b: s2mf301_get_current: current (667)mA
+[ 1048.289347] !@   8,0 r 535109 14821220 w 188144 3547364 d 23191 1545832 f 3526 16121 iot 87160 111486 th 0 0 0 pt 0 inp 0 0 1048.278 
+[ 1048.289665] !@ Read_top(KB): system_server(1686) 11704 kworker/u16:4(675) 1544 kworker/u16:12(4464) 1536 
+[ 1048.289715] !@ Write_top(KB): system_server(1686) 1604 kworker/u16:4(675) 940 ca.omni.android(6399) 916 
+[ 1048.806332] fps_el7xx_work_func_debug: ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: EL721
+[ 1048.806383] [SHUB]    comm_to_sensorhub( 127) : cmd 3 type 255 subcmd 3 send_buf_len 0 ts 1060781190271
+[ 1049.008173] init: Untracked pid 2548 exited with status 0
+[ 1049.008275] init: Untracked pid 2548 did not have an associated service entry and will not be reaped
+[ 1049.008359] init: Untracked pid 2551 exited with status 0
+[ 1049.008380] init: Untracked pid 2551 did not have an associated service entry and will not be reaped
+[ 1049.008467] init: Untracked pid 2552 exited with status 0
+[ 1049.008488] init: Untracked pid 2552 did not have an associated service entry and will not be reaped
+[ 1049.069109] [SHUB] [M] #->Lux:13,m:1,b:49,ch0:1974.83,ch1:186.39,lc0min:1974.83,lc1min:151.91,sc0del:684.57,sc1del:34.48,ac(thd:13,cnt:0,amp:0.00,lux:15),m1lux:13
+[ 1049.207950] init: Untracked pid 2549 exited with status 0
+[ 1049.208064] init: Untracked pid 2549 did not have an associated service entry and will not be reaped
+[ 1049.267161] dummy 6-003b: s2mf301_get_vbat: vbat (4102)
+[ 1049.268969] dummy 6-003b: s2mf301_get_current: current (816)mA
+[ 1049.340478] [SHUB] [M] AR--623,2639,2869 2
+[ 1049.501489] show_cod: 7 callbacks suppressed
+[ 1049.501541] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1049.520964] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1049.521034] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1050.010243] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1050.269896] dummy 6-003b: s2mf301_get_vbat: vbat (4102)
+[ 1050.270994] dummy 6-003b: s2mf301_get_current: current (823)mA
+[ 1050.675338] [SHUB] [M] AR--446,2526,3308 2
+[ 1050.854865] [SHUB] accelerometer_sensor(1) : -522, 2515, 3099 (1062825332148) (10ms, 200ms)
+[ 1050.854911] [SHUB] gyro_sensor(4) : 44, 28, -11 (1062821333007) (20ms, 0ms)
+[ 1050.854931] [SHUB] sig_motion_sensor(17) : 1ms, 0ms(0)
+[ 1050.854944] [SHUB] step_cnt_sensor(19) : 0 0(87550042148) (200ms, 0ms)
+[ 1050.854956] [SHUB] device_orientation(27) : 20ms, 0ms(1035753979179)
+[ 1050.854968] [SHUB] auto_brightness(37) : 10, 0, 49 (1062761369179) (200ms, 0ms)
+[ 1050.854980] [SHUB] flip_cover_detector(42) : 0, 0, -2, -12, -10, -10, 0, 0, 0 / 0, 0, 0, 0 (99540395273) (240ms, 0ms)
+[ 1050.854997] [SHUB] light_seamless_sensor(55) : 10ms, 0ms(383760863398)
+[ 1050.855007] [SHUB] pedometer(3), last event ts = (0)
+[ 1050.855016] [SHUB] activity tracker(26), last event ts = (0)
+[ 1050.855025] [SHUB] slocation(55), last event ts = (0)
+[ 1050.855033] [SHUB] change location trigger(61), last event ts = (0)
+[ 1050.855040] [SHUB] free fall detection(62), last event ts = (0)
+[ 1050.855053] [SHUB]      debug_work_func( 130) :  (2026/12/18 02:16:08) FW(0):25090800, Sensor state: 0xf41c7cda4f4036, En: 0x800421080a0012, Reset cnt: 0[0 : C 0(0, 0), N 0, 0, 0], Cal result : [M:P, P:N]
+[ 1050.902423] show_cod: 22 callbacks suppressed
+[ 1050.902446] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1050.926178] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1050.926309] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1050.977200] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1051.014687] slsi_mlme_get_sinfo_mib: 3 callbacks suppressed
+[ 1051.067568] [SHUB] [M] #->Lux:11,m:1,b:49,ch0:1909.72,ch1:197.92,lc0min:1909.72,lc1min:173.61,sc0del:484.76,sc1del:24.31,ac(thd:13,cnt:0,amp:0.00,lux:14),m1lux:11
+[ 1051.269489] dummy 6-003b: s2mf301_get_vbat: vbat (4102)
+[ 1051.270556] dummy 6-003b: s2mf301_get_current: current (841)mA
+[ 1052.006861] [SHUB] [M] AR--467,2536,3037 2
+[ 1052.020214] cpif: LNK-RX(507): f8 ec fb 01 f7 01 90 00 07 06 03 7b 22 63 64 6d ...
+[ 1052.134675] show_cod: 9 callbacks suppressed
+[ 1052.134696] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1052.138817] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1052.138871] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1052.269403] dummy 6-003b: s2mf301_get_vbat: vbat (4118)
+[ 1052.270652] dummy 6-003b: s2mf301_get_current: current (820)mA
+[ 1052.291081] !@   8,0 r 535109 14821220 w 188153 3547440 d 23192 1545840 f 3527 16122 iot 87164 111490 th 0 0 0 pt 0 inp 0 0 1052.280 
+[ 1052.291295] !@ Write_top(KB): jbd2/sda2-8(570) 28 martsuggestions(4970) 24 martsuggestions(7082) 16 
+[ 1052.336464] init: Untracked pid 2580 exited with status 0
+[ 1052.336557] init: Untracked pid 2580 did not have an associated service entry and will not be reaped
+[ 1052.336654] init: Untracked pid 2582 exited with status 0
+[ 1052.336681] init: Untracked pid 2582 did not have an associated service entry and will not be reaped
+[ 1052.336724] init: Untracked pid 2587 exited with status 0
+[ 1052.336740] init: Untracked pid 2587 did not have an associated service entry and will not be reaped
+[ 1052.588206] init: Untracked pid 2581 exited with status 0
+[ 1052.588246] init: Untracked pid 2581 did not have an associated service entry and will not be reaped
+[ 1053.016296] slsi_mlme_get_sinfo_mib: 2 callbacks suppressed
+[ 1053.066259] [SHUB] [M] #->Lux:11,m:1,b:49,ch0:1822.92,ch1:182.84,lc0min:1822.92,lc1min:151.91,sc0del:542.20,sc1del:30.93,ac(thd:13,cnt:0,amp:0.00,lux:14),m1lux:11
+[ 1053.272896] dummy 6-003b: s2mf301_get_vbat: vbat (4118)
+[ 1053.274010] dummy 6-003b: s2mf301_get_current: current (788)mA
+[ 1053.338018] [SHUB] [M] AR--398,2525,3245 2
+[ 1053.374104] cpif: LNK-RX(13): f8 ec 0d 00 09 00 91 00 08 38 03 21 00
+[ 1053.375068] cpif: LNK-RX(24): f8 eb 18 00 14 00 c3 00 0f 36 03 00 03 00 01 00 ...
+[ 1053.703935] show_cod: 10 callbacks suppressed
+[ 1053.703957] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1053.724067] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1053.724138] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1053.891589] dummy 6-003b: s2mf301_get_avgcurrent: avg current (713)mA
+[ 1053.991074] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1054.080265] dummy 6-003b: s2mf301_get_vbat: vbat (4118)
+[ 1054.082601] dummy 6-003b: s2mf301_get_avgvbat: avgvbat (4113 : 0xcf, 0x41)
+[ 1054.082631] dummy 6-003b: s2mf301_get_ocv: soc (6594) soc_arr[TABLE_SIZE-1] (-97) ocv_arr[TABLE_SIZE-1) (31141)
+[ 1054.082644] dummy 6-003b: s2mf301_get_ocv: soc (6594), ocv (40373)
+[ 1054.083061] dummy 6-003b: s2mf301_get_current: current (893)mA
+[ 1054.085272] dummy 6-003b: s2mf301_get_avgcurrent: avg current (713)mA
+[ 1054.091585] dummy 6-003b: s2mf301_runtime_reset_wa: OTP 52(56) 53(30), current 52(56) 53(30), 0x1F(00), 0x1E(03)
+[ 1054.092445] dummy 6-003b: s2mf301_get_avgcurrent: avg current (713)mA
+[ 1054.094770] dummy 6-003b: s2mf301_get_avgvbat: avgvbat (4113 : 0xcf, 0x41)
+[ 1054.095183] dummy 6-003b: s2mf301_get_vbat: vbat (4118)
+[ 1054.095591] dummy 6-003b: s2mf301_get_current: current (893)mA
+[ 1054.095605] s2mf301_get_compen_soc: temperature from battery: 375
+[ 1054.098268] s2mf301_temperature_compensation: saved UI SOC = 66, data[1] = 0x00, data[0] = 0x42
+[ 1054.098281] dummy 6-003b: s2mf301_get_compen_soc: current_soc (6553), compen_soc (6597), previous_soc (6594), FG_mode(CC_MODE)
+[ 1054.098708] dummy 6-003b: s2mf301_fg_set_mode: UI SOC=66, scaled_soc=665, is_charging=1, avg_vbat=4113, float_voltage=4372, avg_current=713, 0x4A=0x10
+[ 1054.098723] s2mf301_get_rawsoc: info.soc = 6597, mode = 0
+[ 1054.100164] s2mf301_get_rawsoc: Chg_stat = 1, SOC_M = 6553, avbVBAT = 4113, avgCURR = 713, avgTEMP = 375
+[ 1054.100174] s2mf301_get_rawsoc: VM = 0, SOCr = 0, SOC_R = 6597 
+[ 1054.100574] s2mf301_get_soh: original batcap = 16384, soh = 100
+[ 1054.101785] s2mf301_get_remaining_cap: fcc = 5122, remaining_cap = 3378
+[ 1054.101794] s2mf301_get_rawsoc: Learning_start = 0, C1_count = 0/10, C2_count = 0/10, BATCAP_OCV_new = 0 
+[ 1054.101800] s2mf301_get_rawsoc: SOH = 100, CAP_CC = 3356, FCC = 5122, RM = 3378
+[ 1054.102010] dummy 6-003b: s2mf301_fg_get_scaled_capacity: capacity_max(990) scaled capacity(66.5), raw_soc(65.9)
+[ 1054.102030] sec_bat_get_battery_info:Vnow(4118mV),Vavg(4113mV),Inow(893mA),Iavg(713mA),Isysavg(0mA),Imax(1200mA),Ichg(1800mA),SOC(66%),Tbat(375),Tusb(382),Tchg(421),Twpc(0),Tblkt(0),Tlrp(400),Tdchg(421)
+[ 1054.102139] get_cc_cv_time: cap: 4900, soc:  665, T:   2872, avg:  713, cv soc:  850, i:    1, val: 3000, minimum:1
+[ 1054.102153] sec_calc_ttf: time to 95 percent
+[ 1054.102164] get_cc_cv_time: cap: 4900, soc:  950, T:    617, avg:  713, cv soc:  950, i:    6, val: 3000, minimum:0
+[ 1054.102180] sec-battery samsung_mobile_device:battery: sec_bat_calc_time_to_full: T:  2315| 2315 sec, passed time:    20, current: 3000
+[ 1054.102940] [DEBUG] s2mf301_get_charging_health: S2MF301_CHG_STATUS0 0xbb
+[ 1054.102953] sec_bat_thermal_check: co_c3: 0, c3_c2: 50, c2_c1: 150, c1_no: 180, no_wa: 420, wa_ov: 500, tz(NORMAL)
+[ 1054.102964] sec_usb_conn_gap_check: thm1_temp(382), thm2_temp(421), gap(0)
+[ 1054.102974] sec-battery samsung_mobile_device:battery: sec_bat_fullcharged_check: Charging Mode : Normal
+[ 1054.102983] sec_bat_set_current_event: current event before(0x0), after(0x0)
+[ 1054.103001] sec_bat_check_lrp_step: st1(385), st2(395), recv_st1(375), recv_st2(385), lrp(400)
+[ 1054.103012] sec_bat_change_temp_vbus: vbus set 5V by lrp, Cable(19, 0, 1)
+[ 1054.103020] sec_bat_check_lrp_temp: cable_type(19), lrp_step(2), lrp(400)
+[ 1054.103036] sec_bat_check_temp_ctrl_by_cable: ct : PDIC
+[ 1054.117138] s2mf301_test_read: 0x05:0x00, 0x06:0x00, 0x07:0x00, 0x08:0xa8, 0x09:0xc9, 0x0a:0xfe, 0x0b:0xc0, 0x0c:0xf9, 0x0d:0xff, 0x0e:0xff, 0x0f:0xff, 0x10:0xbb, 0x11:0x11, 0x12:0x02, 0x13:0x00, 0x14:0x00, 0x15:0x08, 0x16:0x80, 0x17:0x17, 0x18:0x03, 0x19:0x20, 0x1a:0x2f, 0x1b:0x1b, 0x1c:0x13, 0x1d:0x1b, 0x1e:0x00, 0x1f:0x76, 0x20:0x78, 0x21:0x45, 0x22:0x64, 0x23:0x08, 0x24:0x23, 0x25:0xeb, 0x26:0x2a, 0x27:0x00, 0x28:0x13, 0x29:0x05, 0x2a:0x1a, 0x2b:0xb4, 0x2c:0x77, 0x2d:0x0d, 0x2e:0x14, 0x2f:0x00, 0x30:0x00, 0x31:0x00, 0x32:0x00, 0x33:0x00, 0x34:0x00, 0x35:0x00, 0x36:0x04, 0x37:0x00, 0x38:0x00, 0x39:0x00, 0x3a:0x00, 0x3b:0x00, 0x3c:0x00, 0x3d:0x04, 
+[ 1054.117214] sm5461-charger 6-0063: sm5461_chg_get_property: psp=1091
+[ 1054.117231] psy_chg_get_ext_direct_charger_chg_status: CHARGER_STATUS(NO_CHARGING)
+[ 1054.117243] [PASS-THROUGH]:sb_pt_monitor: end - step = None
+[ 1054.129523] [FG]s2mf301_fg_test_read: 0x0e:0x08, 0x0f:0x50, 0x10:0x01, 0x11:0x0c, 0x12:0x00, 0x13:0x00, 0x14:0x67, 0x15:0x00, 0x1a:0xcc, 0x1b:0x00, 0x1e:0x03, 0x1f:0x00, 0x24:0x00, 0x25:0x50, 0x26:0x00, 0x27:0x00, 0x28:0x25, 0x29:0x00, 0x40:0x08, 0x41:0x20, 0x43:0xc0, 0x44:0x06, 0x45:0x88, 0x48:0x04, 0x49:0x00, 0x4a:0x10, 0x4b:0x03, 0x50:0xfe, 0x51:0x27, 0x52:0x56, 0x53:0x30, 0x58:0x1e, 0x59:0x82, 0x5a:0xf7, 0x5b:0xdf, 0x5c:0x12, 0x67:0x43, 0x68:0x70, 0x69:0x60, 0x70:0x01, 0x71:0x7f, 0x72:0x05, 0x73:0x7f, 0x7b:0x06, 0x88:0x08, 0x89:0x50, 0x8e:0x00, 0x8f:0x00, 0x90:0xdc, 0x91:0x4e, 
+[ 1054.129569] sec_bat_monitor_work: Status(Charging), mode(Normal), Health(Good), Cable(PDIC, PDIC, 0, 1), rp(3), HV(PDIC_FIXED), flash(0), mst(0), lcd(1), slate(0), store(0), siop_level(80), sleep_mode(0), Cycle(582, 73)
+[ 1054.129619] sec-battery samsung_mobile_device:battery: sec_bat_set_polling: Polling time 10/30 sec.
+[ 1054.130197] dummy 6-003b: s2mf301_get_current: current (893)mA
+[ 1054.130578] dummy 6-003b: s2mf301_get_avgcurrent: avg current (713)mA
+[ 1054.136521] sm5461-charger 6-0063: sm5461_chg_get_property: psp=1091
+[ 1054.136554] psy_chg_get_ext_direct_charger_chg_status: CHARGER_STATUS(NO_CHARGING)
+[ 1054.137936] dummy 6-003b: s2mf301_get_current: current (893)mA
+[ 1054.140101] dummy 6-003b: s2mf301_get_avgcurrent: avg current (713)mA
+[ 1054.141663] !@new_battery_dump : 4118,893,1200,1800,66,375,382,421,0,0,400,421,0,Charging,NO_CHARGING,Normal,Good,PDIC,0,Normal,0,0,9420,0x
+[ 1054.142887] dummy 6-003b: s2mf301_get_current: current (893)mA
+[ 1054.143155] sec_bat_show_attrs : HV_CHARGER_STATUS(1), max_charger_power(15000), pd_max charge power(15000)
+[ 1054.143482] healthd: efs_buf: 0 8 270 5000 5000 4 0 582 5581 0 23 0 0 0 0 5423 467 222 640 216 0 0 475 219 467 222 640 216 0 0 475 219 0 86 0 0 0 0 0 98 0 0 0 1 5000 5000 0 0 8 0 0 0 0 0 0 54 382 329 0 0 486 344 386 330 382 329 0 0 486 344 386 330 0 0 0 0 0 0 0 0 0 0 27 50
+[ 1054.144336] healthd: battery l=66 v=4118 t=37.5 h=2 st=2 c=893 fc=5000000 o=19 ca=713 ct=1 hv=1 misc=0x10000 sce=0x0 tx=0x0 chg=u
+[ 1054.146373] sec-battery samsung_mobile_device:battery: sec_bat_store_attrs: LRP(401)
+[ 1054.274482] dummy 6-003b: s2mf301_get_vbat: vbat (4118)
+[ 1054.276551] dummy 6-003b: s2mf301_get_current: current (893)mA
+[ 1054.292043] !@   8,0 r 535109 14821220 w 188209 3548016 d 23192 1545840 f 3527 16122 iot 87176 111506 th 0 0 0 pt 0 inp 0 0 1054.281 
+[ 1054.365600] cpif: LNK-RX(29): f8 ec 1d 00 19 00 92 00 0d 19 03 7b 22 73 63 65 ...
+[ 1054.366579] cpif: LNK-RX(212): f8 ec d4 00 d0 00 93 00 08 3c 03 7b 22 6e 75 6d ...
+[ 1054.367613] cpif: LNK-RX(47): f8 ec 2f 00 2b 00 94 00 27 05 03 01 00 00 00 03 ...
+[ 1054.370800] drb: misc_open: drb (opened 2) by ICR2
+[ 1054.370889] drb: misc_write: notifier_call: dev_id=5 data_len=36
+[ 1054.370905] [SDP_-1] get_optimal_mipi_clock:131: cell_count: 1
+[ 1054.370928] [SDP_-1] get_optimal_mipi_clock:153: [0] band_info: {3,118,9285,1,15000,10}, score: {0,0,0,0} 
+[ 1054.370944] [SDP_-1] sdp_adaptive_mipi_v2_ril_notifier_callback:196: mipi_clk_kbps: 1108000, osc_clk_khz: 0
+[ 1054.370974] FREQ_HOP: mcd_dsim_update_dsi_freq: found (dsi_freq:1108000 kHz, pmsk:5 144 1 17749)
+[ 1054.370991] [@]is_vendor_ril_notifier: ril notification size [16]
+[ 1054.371004] [@]is_vendor_ril_notifier: update mipi cell infos num_cell: 1
+[ 1054.371011] [@]is_vendor_ril_notifier: update mipi cell info 0 [3,118,9285,1,15000,10]
+[ 1054.371032] drb: misc_release: drb (opened 1) by ICR2
+[ 1054.440490] __ufs_sec_wb_ctrl(disable) is done, ret=0.
+[ 1054.672737] [SHUB] [M] AR--519,2578,3062 2
+[ 1055.019567] slsi_mlme_get_sinfo_mib: 3 callbacks suppressed
+[ 1055.064751] [SHUB] [M] #->Lux:10,m:1,b:49,ch0:1779.51,ch1:189.33,lc0min:1779.51,lc1min:151.91,sc0del:593.85,sc1del:37.42,ac(thd:13,cnt:0,amp:0.00,lux:15),m1lux:10
+[ 1055.086008] cpif: LNK-RX(13): f8 ec 0d 00 09 00 95 00 08 38 03 21 01
+[ 1055.087028] cpif: LNK-RX(24): f8 eb 18 00 14 00 c4 00 0f 36 03 01 03 00 01 00 ...
+[ 1055.098338] cpif: LNK-RX(517): fb ec 05 02 81 2b 02 96 00 08 3c 03 7b 22 6e 75 ...
+[ 1055.098369] cpif: gather_multi_frame: umts_ipc1<-s5328ap: start of multi-frame (ID:1 len:555)
+[ 1055.098382] cpif: gather_multi_frame: umts_ipc1<-s5328ap: recv multi-frame (ID:1 rcvd:512)
+[ 1055.098396] cpif: LNK-RX(48): fb ec 30 00 01 65 22 3a 32 2c 22 70 63 69 64 22 ...
+[ 1055.098403] cpif: gather_multi_frame: umts_ipc1<-s5328ap: end of multi-frame (ID:1 rcvd:43)
+[ 1055.098450] cpif: LNK-RX(111): f8 ec 6f 00 6b 00 97 00 27 05 03 03 00 00 00 03 ...
+[ 1055.100238] drb: misc_open: drb (opened 2) by ICR2
+[ 1055.100277] drb: misc_write: notifier_call: dev_id=5 data_len=100
+[ 1055.100284] [SDP_-1] get_optimal_mipi_clock:131: cell_count: 3
+[ 1055.100291] [SDP_-1] get_optimal_mipi_clock:153: [0] band_info: {3,118,9285,1,15000,10}, score: {0,0,0,0} 
+[ 1055.100299] [SDP_-1] get_optimal_mipi_clock:153: [1] band_info: {3,93,1313,2,20000,0}, score: {0,60,60,0} 
+[ 1055.100307] [SDP_-1] get_optimal_mipi_clock:153: [2] band_info: {3,91,325,2,15000,0}, score: {0,63,60,0} 
+[ 1055.100314] [SDP_-1] sdp_adaptive_mipi_v2_ril_notifier_callback:196: mipi_clk_kbps: 1108000, osc_clk_khz: 0
+[ 1055.100328] FREQ_HOP: mcd_dsim_update_dsi_freq: found (dsi_freq:1108000 kHz, pmsk:5 144 1 17749)
+[ 1055.100336] [@]is_vendor_ril_notifier: ril notification size [16]
+[ 1055.100343] [@]is_vendor_ril_notifier: update mipi cell infos num_cell: 3
+[ 1055.100347] [@]is_vendor_ril_notifier: update mipi cell info 0 [3,118,9285,1,15000,10]
+[ 1055.100352] [@]is_vendor_ril_notifier: update mipi cell info 1 [3,93,1313,2,20000,0]
+[ 1055.100358] [@]is_vendor_ril_notifier: update mipi cell info 2 [3,91,325,2,15000,0]
+[ 1055.100367] drb: misc_release: drb (opened 1) by ICR2
+[ 1055.108305] show_cod: 7 callbacks suppressed
+[ 1055.108316] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1055.108842] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1055.108869] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1055.272851] dummy 6-003b: s2mf301_get_vbat: vbat (4118)
+[ 1055.273507] dummy 6-003b: s2mf301_get_current: current (824)mA
+[ 1056.004227] [SHUB] [M] AR--592,2447,3146 2
+[ 1056.022263] slsi_mlme_get_sinfo_mib: 1 callbacks suppressed
+[ 1056.103880] cpif: LNK-RX(108): f8 ec 6c 00 68 00 98 00 0d 19 03 7b 22 63 65 6c ...
+[ 1056.104853] cpif: LNK-RX(517): fb ec 05 02 81 2a 02 99 00 08 3c 03 7b 22 6e 75 ...
+[ 1056.104906] cpif: gather_multi_frame: umts_ipc1<-s5328ap: start of multi-frame (ID:1 len:554)
+[ 1056.104923] cpif: gather_multi_frame: umts_ipc1<-s5328ap: recv multi-frame (ID:1 rcvd:512)
+[ 1056.104941] cpif: LNK-RX(47): fb ec 2f 00 01 65 22 3a 32 2c 22 70 63 69 64 22 ...
+[ 1056.104949] cpif: gather_multi_frame: umts_ipc1<-s5328ap: end of multi-frame (ID:1 rcvd:42)
+[ 1056.273574] dummy 6-003b: s2mf301_get_vbat: vbat (4113)
+[ 1056.274763] dummy 6-003b: s2mf301_get_current: current (712)mA
+[ 1056.292834] !@   8,0 r 535144 14821676 w 188435 3549948 d 23192 1545840 f 3531 16141 iot 87216 111535 th 0 0 0 pt 0 inp 0 0 1056.282 
+[ 1056.293145] !@ Read_top(KB): kworker/u16:2(75) 256 f2fs_ckpt-254:7(3258) 104 m.android.phone(2458) 76 
+[ 1056.293229] !@ Write_top(KB): kworker/u16:12(4464) 552 f2fs_ckpt-254:7(3258) 364 appmanager:auth(29865) 24 
+[ 1056.303718] init: Untracked pid 2628 exited with status 0
+[ 1056.303810] init: Untracked pid 2628 did not have an associated service entry and will not be reaped
+[ 1056.303903] init: Untracked pid 2627 exited with status 0
+[ 1056.303925] init: Untracked pid 2627 did not have an associated service entry and will not be reaped
+[ 1056.303976] init: Untracked pid 2629 exited with status 0
+[ 1056.303995] init: Untracked pid 2629 did not have an associated service entry and will not be reaped
+[ 1056.326068] softdog: softdog_ping: 100
+[ 1056.344253] !@Sync: 35 heap(MB): 172 / 181 FD: 1779 Threads: 540 [2026-12-18 09:16:14.197] 
+[ 1056.527321] show_cod: 13 callbacks suppressed
+[ 1056.527338] wlbt: wlan0: - show_cod: BP: G-COD: 1 NETDEV-COD: 1 AC-COD: [BE:1 BK:0 VI:0 VO:0]
+[ 1056.528913] wlbt: wlan0: - show_cod: BP: G-COD: 2 NETDEV-COD: 2 AC-COD: [BE:2 BK:0 VI:0 VO:0]
+[ 1056.529265] init: Untracked pid 2626 exited with status 0
+[ 1056.529342] init: Untracked pid 2626 did not have an associated service entry and will not be reaped
+[ 1056.547999] wlbt: wlan0: - show_cod: BP: G-COD: 0 NETDEV-COD: 0 AC-COD: [BE:0 BK:0 VI:0 VO:0]
+[ 1056.627270] audit: type=1400 audit(1797560174.477:14004): avc:  denied  { execute_no_trans } for  pid=2646 comm="kworker/u16:2" path="/system/bin/sh" dev="dm-7" ino=61190400 scontext=u:r:kernel:s0 tcontext=u:object_r:shell_exec:s0 tclass=file permissive=1
+[ 1056.637122] audit: type=1400 audit(1797560174.485:14005): avc:  denied  { search } for  pid=2646 comm="sh" name="tmp" dev="dm-72" ino=129 scontext=u:r:kernel:s0 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=1
+[ 1056.637184] audit: type=1400 audit(1797560174.485:14006): avc:  denied  { read } for  pid=2646 comm="sh" name="umh_action.sh" dev="dm-72" ino=600701 scontext=u:r:kernel:s0 tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=1
+[ 1056.637209] audit: type=1400 audit(1797560174.485:14007): avc:  denied  { open } for  pid=2646 comm="sh" path="/data/local/tmp/samtimer/umh_action.sh" dev="dm-72" ino=600701 scontext=u:r:kernel:s0 tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=1
+[ 1056.637317] audit: type=1400 audit(1797560174.485:14008): avc:  denied  { write } for  pid=2646 comm="sh" name="umh-kdp.log" dev="dm-72" ino=436221 scontext=u:r:kernel:s0 tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=1
+[ 1056.638949] audit: audit_lost=13164 audit_rate_limit=5 audit_backlog_limit=64
+[ 1056.638966] audit: rate limit exceeded
+[ 1056.750853] s3c2410-wdt 10050000.watchdog_cl0: Watchdog cluster 0 keepalive!, old_wtcnt = d5f2, wtcnt = fff5
+[ 1056.752251] s2mpu15-rtc s2mpu15-rtc: s2m_rtc_read_time: 2026-12-18 02:16:14(0x20)AM
+[ 1056.752288] Watchdog: secdbg_wdd_ping_handler RTC 2026-12-18 02:16:14 UTC
+[ 1056.998797] [SHUB] accelerometer_sensor(1) : -374, 2088, 3455 (1068965298632) (10ms, 200ms)
+[ 1056.998844] [SHUB] gyro_sensor(4) : 137, 86, -21 (1068957301484) (20ms, 0ms)
+[ 1056.998853] [SHUB] sig_motion_sensor(17) : 1ms, 0ms(0)
+[ 1056.998862] [SHUB] step_cnt_sensor(19) : 0 0(87550042148) (200ms, 0ms)
+[ 1056.998871] [SHUB] device_orientation(27) : 20ms, 0ms(1035753979179)
+[ 1056.998881] [SHUB] auto_brightness(37) : 13, 0, 49 (1068917308281) (200ms, 0ms)
+[ 1056.998890] [SHUB] flip_cover_detector(42) : 0, 0, -2, -12, -10, -10, 0, 0, 0 / 0, 0, 0, 0 (99540395273) (240ms, 0ms)
+[ 1056.998902] [SHUB] light_seamless_sensor(55) : 10ms, 0ms(383760863398)
+[ 1056.998911] [SHUB] pedometer(3), last event ts = (0)
+[ 1056.998920] [SHUB] activity tracker(26), last event ts = (0)
+[ 1056.998927] [SHUB] slocation(55), last event ts = (0)
+[ 1056.998935] [SHUB] change location trigger(61), last event ts = (0)
+[ 1056.998942] [SHUB] free fall detection(62), last event ts = (0)
+[ 1056.998955] [SHUB]      debug_work_func( 130) :  (2026/12/18 02:16:14) FW(0):25090800, Sensor state: 0xf41c7cda4f4036, En: 0x800421080a0012, Reset cnt: 0[0 : C 0(0, 0), N 0, 0, 0], Cal result : [M:P, P:N]
+[ 1057.014563] wlbt: wlan0: - slsi_get_channel: width:20MHz, center_freq1:2422MHz, primary:2422MHz, r: 0
+[ 1057.063598] [SHUB] [M] #->Lux:12,m:1,b:49,ch0:1888.02,ch1:162.74,lc0min:1888.02,lc1min:130.21,sc0del:427.05,sc1del:32.53,ac(thd:13,cnt:0,amp:0.00,lux:14),m1lux:13
+[ 1057.265983] secdbg_reset_reason_proc_show: reset_reason: 7
+[ 1057.275150] dummy 6-003b: s2mf301_get_vbat: vbat (4113)
+[ 1057.276202] dummy 6-003b: s2mf301_get_current: current (732)mA
+[ 1057.335645] [SHUB] [M] AR--433,2169,3473 2

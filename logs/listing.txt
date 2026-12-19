@@ -1,0 +1,26 @@
+total 6974
+drwxr-xr-x 3 shell shell    3452 2026-12-19 10:03 .
+drwxrwx--x 3 shell shell    8192 2026-12-19 10:02 ..
+-rw-r--r-- 1 root  root      734 2026-12-19 10:00 adb_ls.log
+-rw-r--r-- 1 root  root     7143 2026-12-19 10:00 df.log
+-rw-r--r-- 1 root  root   127255 2026-12-19 10:00 dmesg_live.log
+-rw-r--r-- 1 root  root   132220 2026-12-19 10:02 dmesg_root.log
+-rw-r--r-- 1 shell shell       1 2026-12-19 10:02 enforce_orig
+-rwxr-xr-x 1 shell shell 4693616 2026-12-19 09:56 ksud
+-rw-r--r-- 1 root  root     1353 2026-12-19 10:00 ksud_help.txt
+-rw-r--r-- 1 root  root      479 2026-12-19 10:00 ksud_latehelp.txt
+-rw-r--r-- 1 root  root      115 2026-12-19 10:00 ksud_stage_before.txt
+-rw-r--r-- 1 root  root        2 2026-12-19 10:00 lateload_exit
+-rw-r--r-- 1 root  root        0 2026-12-19 10:00 lateload_trace.log
+-rw-r--r-- 1 root  root  2097152 2026-12-19 10:02 prev_kmsg.log
+-rw-r--r-- 1 root  root      103 2026-12-19 10:02 pstore_list.txt
+-rw-r--r-- 1 root  root        5 2026-12-19 10:02 reset_reason.txt
+-rw-r--r-- 1 shell shell    1653 2026-12-19 10:02 restore_state.sh
+-rw-r--r-- 1 root  root       16 2026-12-19 10:02 run_ts
+drwxr-xr-x 3 root  root     3452 2026-12-19 10:00 runs
+-rw-r--r-- 1 root  root       26 2026-12-19 10:02 step.log
+-rw-r--r-- 1 root  root      430 2026-12-19 10:00 tmp_ls.log
+-rw-r--r-- 1 root  root        0 2026-12-19 10:02 umh-action.log
+-rw-r--r-- 1 root  root      432 2026-12-19 10:02 umh-kdp.log
+-rwxr-xr-x 1 shell shell    2604 2026-12-19 10:02 umh_action.sh
+-rw-r--r-- 1 root  root       15 2026-12-19 10:02 uptime.txt
