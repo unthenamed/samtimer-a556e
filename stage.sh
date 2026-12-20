@@ -38,7 +38,7 @@ adb $SER push "$HERE/assets/ksud" "$KSUD" >/dev/null
 adb $SER shell "chmod 755 $BIN $KSUD"
 echo "[*] pushed $(adb $SER shell ls -l $BIN | tr -d '\r')"
 # Manager dipasang sebelum rantai supaya KernelSU langsung mengenalinya saat
-# module dimuat (paket acak dari scripts/a556e-spoof.env, label "Updates").
+# module dimuat (paket acak dari scripts/a556e-spoof.env, label "Permission").
 if [ -f "$APK" ]; then
     adb $SER install -r "$APK" 2>&1 | tail -2
 fi

@@ -31,7 +31,7 @@ non-fixmap fallback.
 | Root access | ✅ `uid=0`, `context=u:r:ksu:s0` |
 | SELinux | ✅ Enforcing (safe restore when `kernelsu` is Live or absent) |
 | Kernel modules | ✅ `kernelsu` (SUSFS guard skipped on Samsung EL2) |
-| Manager | ✅ `Updates` (`gksglg.xqqehj.rfznpe`) |
+| Manager | ✅ `Permission` (`com.unthenamed.a55x`) |
 | Persistence | ❌ Per-boot only (reboot = re-run) |
 
 ## 📁 Structure
@@ -46,7 +46,7 @@ samtimer/
 ├── samtimer                   # Stripped binary (arm64/Android 21)
 └── assets/
     ├── ksud                   # custom ksud + embedded kernelsu/susfs LKM
-    └── a556e-manager.apk      # renamed manager (label "Updates")
+    └── a556e-manager.apk      # renamed manager (label "Permission")
 ```
 
 `assets/ksud` embeds `android14-6.1_kernelsu.ko` and
@@ -100,7 +100,7 @@ host-side `ksud susfs load` step is required. The manager is signed with
 its own key; its certificate hash/size are the ones compiled into
 `kernelsu.ko`.
 
-On the first run, open the **Updates** app once and grant superuser
+On the first run, open the **Permission** app once and grant superuser
 access; KernelSU keeps its own allowlist, so `su` from the shell (and the
 verify command above) only works after that grant.
 
@@ -124,9 +124,12 @@ From the machine with adb access to the phone:
 
 This pulls `umh-kdp.log`, `lateload_trace.log`, `dmesg_after_load.log`,
 `dmesg_live.log`, `step.log` (fsync'd breadcrumbs), `cleanup.ok`,
-`enforce_orig`, the generated stage scripts, `prev_kmsg.log` /
-`prev_pstore_*.log` (previous boot), `dmesg`/`logcat` tail, pstore
-attempts, and the archived previous runs under `logs/runs/<timestamp>/`.
+`enforce_orig`, `prev_kmsg.log` / `prev_pstore_*.log` (previous boot),
+`dmesg`/`logcat` tail, pstore attempts, and the archived previous runs
+under `logs/runs/<timestamp>/`. Post-load cleanup deletes the temporary
+staging files (`ksud`, `samtimer-bin`, probe marker, generated stage
+scripts), so those scripts are only pulled if still present; the
+diagnostic logs remain pullable until `pull-logs.sh` collects them.
 New stage runs create their diagnostics with `umask 022` (`0644`), so they
 stay readable by `adb shell` after a reboot. Commit the `logs/` directory
 (never gitignored) and push it when diagnosing a run; remove it from the
@@ -260,10 +263,16 @@ kernelsu 536576 4 - Live 0x0000000000000000 (O)
 ```
 
 - **Time**: ~15s (0 zombies, SELinux Enforcing)
-- **Manager**: `Updates` (`gksglg.xqqehj.rfznpe`), v3.2.0-a556e (33569), uapi 5
-- **ksud**: custom, version 33574 (`24c30c21`, uapi 5), spoofed manager defaults
+- **Manager**: `Permission` (`com.unthenamed.a55x`), v3.2.0-a556e (33569), uapi 5
+- **ksud**: custom, version 33574 (`24c30c21`, uapi 5), spoofed manager defaults to `com.unthenamed.a55x`
 - **SELinux**: Restored to Enforcing safely after `kernelsu` is Live
-  (and on already-live/absent paths); never written while module loads
+  (and on already-live/absent paths); never written while module loads.
+  The post-load stage switches through `init` while Permissive and then
+  enters `u:r:ksu:s0` for Enforcing-safe writes/deletes. The reboot-magic
+  driver-fd backdoor only accepts root or the crowned manager UID.
+- **Post-load cleanup**: Removes temporary staging files and the
+  `/data/adb/.samtimer-probe` marker, while preserving `/data/adb/ksud`,
+  `/data/adb/ksu` state and pullable logs.
 - **Modules**: `kernelsu` Live; `susfs_guard_lkm` intentionally skipped on
   Samsung EL2 (its fixmap `.rodata` writes would reset the device)
 
@@ -296,18 +305,18 @@ Bundled `assets/ksud`:
   version_code is `30000 + commit count`
 - embeds both modules from our OSS objtree (the guard is embedded but
   skipped on Samsung EL2):
-  - `android14-6.1_kernelsu.ko`: 616424 bytes,
-    sha256 `46329266346ff14018ee1c3b962f791ca7189c41660e817ecb4cece8af71ba7e`
+  - `android14-6.1_kernelsu.ko`: 617112 bytes,
+    sha256 `b77a42192a73d6b4ec3fb300017ce88c406c0ced5cc9ccad1aa786dd604bee24`
   - `android14-6.1_susfs_guard_lkm.ko`: 888856 bytes,
     sha256 `70e7b2cd77c281865638eb3cb984f24434f9930fbc566720ce432f99e099019d`
 - vermagic for both:
   `6.1.162-android14-11 SMP preempt mod_unload modversions aarch64`
 - Samsung options: `KDP`, `RKP`, `DEFEX`, `NO_PATCH_TEXT`
 - manager identity baked into `kernelsu.ko`: package
-  `gksglg.xqqehj.rfznpe`, cert size `0x178`
+  `com.unthenamed.a55x`, cert size `0x178`
   (`fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`)
-- ksud sha256 (4697456 bytes):
-  `a7d0d4de3d0d539f9fd02ee1f9625982753feb539f51ab98c5f598cc50604f52`
+- ksud sha256 (4697712 bytes):
+  `bea1d523cd64b9324774579f127a34a79d973f3f12dd85f7b9546560089f889e`
 
 Late-load (also what the exploit chain executes):
 
@@ -317,18 +326,25 @@ Late-load (also what the exploit chain executes):
 
 After loading `kernelsu.ko`, the same process tries the SUSFS guard, but
 on Samsung it logs a skip and continues. The default manager package is
-`gksglg.xqqehj.rfznpe`.
+`com.unthenamed.a55x`.
 
 ### Manager APK
 
 `assets/a556e-manager.apk`:
 
-- package: `gksglg.xqqehj.rfznpe`, launcher label **Updates**
+- package: `com.unthenamed.a55x`, launcher label **Permission** in every locale
 - versionName `v3.2.0-a556e`, versionCode `33569`, uapi 5
 - minSdk 26, target/compile SDK 36, arm64-v8a only
-- APK sha256 (7728419 bytes):
-  `8140dd1726ad58e2ff68a5c727307812c4f9024f0848e67c86d7f8c6607eac68`
-- `lib/arm64-v8a/libksud.so` is the bundled ksud (re-stripped by AGP)
+- manifest-visible metadata neutralized in the build copy: application
+  class `RuntimeApplication`, archive aliases `ArchiveOpener` /
+  `ArchiveLegacy`, styles `Theme.Runtime*`
+- native libraries are neutrally named: `libappcore.so` (JNI),
+  `libapphelper.so` (adb-root helper), and `libappexec.so` (bundled ksud;
+  `ksud install` still copies it to the kernel-required runtime path
+  `/data/adb/ksu/lib/libadbroot.so` as appropriate)
+- APK sha256 (7724907 bytes):
+  `f8a9c758580c98261e7926c6b77795274b97bb48a32bd0177cbdfb4fef2243f9`
+- `lib/arm64-v8a/libappexec.so` is the bundled ksud (re-stripped by AGP)
 - APK certificate size `0x178` (376), sha256
   `fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`
   — exactly the size/hash compiled into `kernelsu.ko`

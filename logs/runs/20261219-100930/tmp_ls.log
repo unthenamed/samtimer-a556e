@@ -1,8 +1,0 @@
-total 4690
-drwxrwx--x 3 shell shell    8192 2026-12-19 10:08 .
-drwxr-x--x 6 root  root     3452 2026-10-02 16:44 ..
--rwxr-xr-x 1 root  root  4694160 2026-12-18 17:32 .ksud-stage
--rwxr-xr-x 1 shell shell    7960 2026-12-19 10:09 ksu_stage.sh
-drwxr-xr-x 3 shell shell    3452 2026-12-19 10:09 samtimer
--rwxr-xr-x 1 shell shell   77120 2026-12-19 09:56 samtimer-bin
--rwxr-xr-x 1 shell shell     689 2026-12-19 10:09 set_ro_blocks.sh
