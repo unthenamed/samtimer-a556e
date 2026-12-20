@@ -131,9 +131,10 @@ staging files (`ksud`, `samtimer-bin`, probe marker, generated stage
 scripts), so those scripts are only pulled if still present; the
 diagnostic logs remain pullable until `pull-logs.sh` collects them.
 New stage runs create their diagnostics with `umask 022` (`0644`), so they
-stay readable by `adb shell` after a reboot. Commit the `logs/` directory
-(never gitignored) and push it when diagnosing a run; remove it from the
-repo once analysis is done.
+stay readable by `adb shell` after a reboot. Keep `logs/` out of git (never
+commit device logs, and never gitignore the directory); share the pulled
+logs out-of-band when diagnosing a run, then remove them from the working
+tree after analysis.
 
 After a late-load crash the device reboots and temp root is gone, so
 `/proc/last_kmsg` and pstore can no longer be read. `sh stage.sh dump`

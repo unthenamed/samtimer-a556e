@@ -56,7 +56,7 @@ dump)
     timeout 300 adb $SER shell "$BIN umhpipe" 2>&1 | tee /tmp/samtimer-dump.log | tail -60
     adb $SER shell "rm -f $UMH/dump_only" || true
     echo "[*] log: /tmp/samtimer-dump.log"
-    echo "[*] now run ./pull-logs.sh, then commit samtimer/logs/"
+    echo "[*] now run ./pull-logs.sh; keep samtimer/logs/ untracked and remove after analysis"
     ;;
 gate)
     echo "== mode ids (page event discovery) =="

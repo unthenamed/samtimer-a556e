@@ -5,8 +5,10 @@
 # Usage:
 #   ./pull-logs.sh [output-dir]
 #
-# Default output is samtimer/logs/ so it can be committed and pushed for
-# remote analysis.  Set ANDROID_SERIAL if more than one device is attached.
+# Default output is samtimer/logs/.  Keep the directory untracked (and never
+# gitignored); share the logs out-of-band for remote analysis and delete them
+# from the working tree afterwards.  Set ANDROID_SERIAL if more than one
+# device is attached.
 set -u
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
