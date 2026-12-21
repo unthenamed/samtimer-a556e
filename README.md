@@ -31,7 +31,7 @@ non-fixmap fallback.
 | Root access | ✅ `uid=0`, `context=u:r:ksu:s0` |
 | SELinux | ✅ Enforcing (safe restore when `kernelsu` is Live or absent) |
 | Kernel modules | ✅ `kernelsu` (SUSFS guard skipped on Samsung EL2) |
-| Manager | ✅ `Permission` (`com.unthenamed.a55x`) |
+| Manager | ✅ `Updates` (`ghfdwt.iiitmu.iyvczp`) |
 | Persistence | ❌ Per-boot only (reboot = re-run) |
 
 ## 📁 Structure
@@ -46,7 +46,7 @@ samtimer/
 ├── samtimer                   # Stripped binary (arm64/Android 21)
 └── assets/
     ├── ksud                   # custom ksud + embedded kernelsu/susfs LKM
-    └── a556e-manager.apk      # renamed manager (label "Permission")
+    └── a556e-manager.apk      # renamed manager (label "Updates")
 ```
 
 `assets/ksud` embeds `android14-6.1_kernelsu.ko` and
@@ -93,14 +93,22 @@ Expected markers in `/tmp/samtimer-umhpipe.log` and the device log:
 An already-live module takes the `already_live` branch (no second
 late-load), still runs cleanup, and still restores Enforcing.
 
-`stage.sh` installs `a556e-manager.apk` before running the chain, so the
-kernel sees the manager as soon as the module loads. `ksud late-load`
+Before each test `stage.sh` removes stale old manager packages
+(`com.unthenamed.a55x`, `gksglg.xqqehj.rfznpe`, `qgocah.klayxz.oiujyt`,
+`com.rifsxd.ksunext`), snapshots `pm list packages -U` before/after
+install and after the run, and captures Adiraku launch+force-stop state
+and logcat both before and after root. The live stage also writes an
+app-UID probe (`app_uid_probe.log`: `/proc/modules`, `/proc/kallsyms`,
+taint, `/sys/module/kernelsu`, and diagnostic-dir readability) run via
+`setuidgid` under the Adiraku UID. `stage.sh` installs
+`a556e-manager.apk` before running the chain, so the kernel sees the
+manager as soon as the module loads. `ksud late-load`
 itself skips the SUSFS guard on Samsung EL2 and simply logs the skip; no
 host-side `ksud susfs load` step is required. The manager is signed with
 its own key; its certificate hash/size are the ones compiled into
 `kernelsu.ko`.
 
-On the first run, open the **Permission** app once and grant superuser
+On the first run, open the **Updates** app once and grant superuser
 access; KernelSU keeps its own allowlist, so `su` from the shell (and the
 verify command above) only works after that grant.
 
@@ -111,7 +119,7 @@ verify command above) only works after that grant.
 | `gate` | Page event discovery + tracefs writability check |
 | `leak` | Cred leak test (cred mode) |
 | `umhread` | Pipe bootstrap + wq/pwq/pool read (dry run) |
-| `umhpipe` | **Full chain**: pipe r/w → UMH → ksud late-load |
+| `umhpipe` | **Full chain**: pipe r/w → UMH → ksud late-load + Adiraku/app-UID diagnostics |
 | `dump` | Get root, save the **previous** boot's kernel log (`/proc/last_kmsg` + pstore), then exit **without loading kernelsu** |
 
 ### Pull logs
@@ -125,16 +133,23 @@ From the machine with adb access to the phone:
 This pulls `umh-kdp.log`, `lateload_trace.log`, `dmesg_after_load.log`,
 `dmesg_live.log`, `step.log` (fsync'd breadcrumbs), `cleanup.ok`,
 `enforce_orig`, `prev_kmsg.log` / `prev_pstore_*.log` (previous boot),
-`dmesg`/`logcat` tail, pstore attempts, and the archived previous runs
-under `logs/runs/<timestamp>/`. Post-load cleanup deletes the temporary
+`app_uid_probe.log`, the `pm_list_packages_*` snapshots, Adiraku
+pre/post `launch+force-stop` state and logcat captures, `dmesg`/`logcat`
+tail, pstore attempts, and the archived previous runs under
+`logs/runs/<timestamp>/`. Post-load cleanup deletes the temporary
 staging files (`ksud`, `samtimer-bin`, probe marker, generated stage
 scripts), so those scripts are only pulled if still present; the
 diagnostic logs remain pullable until `pull-logs.sh` collects them.
-New stage runs create their diagnostics with `umask 022` (`0644`), so they
-stay readable by `adb shell` after a reboot. Keep `logs/` out of git (never
-commit device logs, and never gitignore the directory); share the pulled
-logs out-of-band when diagnosing a run, then remove them from the working
-tree after analysis.
+
+Diagnostics are shell-owned (`2000:2000`) under a `0700` directory, with
+`0600` files (`0700` for generated scripts), written with `umask 077`.
+App UIDs (`>=10000`) cannot traverse or read them, while `adb shell`
+(uid 2000) and `pull-logs.sh` can retrieve them after a reboot without
+any `su -c chmod` helper. Legacy root-owned logs from older runs are
+chowned back to shell during the new chain's cleanup. Keep `logs/` out
+of git (never commit device logs, and never gitignore the directory);
+share the pulled logs out-of-band when diagnosing a run, then remove
+them from the working tree after analysis.
 
 After a late-load crash the device reboots and temp root is gone, so
 `/proc/last_kmsg` and pstore can no longer be read. `sh stage.sh dump`
@@ -264,16 +279,25 @@ kernelsu 536576 4 - Live 0x0000000000000000 (O)
 ```
 
 - **Time**: ~15s (0 zombies, SELinux Enforcing)
-- **Manager**: `Permission` (`com.unthenamed.a55x`), v3.2.0-a556e (33569), uapi 5
-- **ksud**: custom, version 33574 (`24c30c21`, uapi 5), spoofed manager defaults to `com.unthenamed.a55x`
+- **Manager**: `Updates` (`ghfdwt.iiitmu.iyvczp`), v3.2.0-a556e (33569), uapi 5
+- **ksud**: custom, version 33575 (`34867be5`, uapi 5), spoofed manager defaults to `ghfdwt.iiitmu.iyvczp`
 - **SELinux**: Restored to Enforcing safely after `kernelsu` is Live
   (and on already-live/absent paths); never written while module loads.
   The post-load stage switches through `init` while Permissive and then
-  enters `u:r:ksu:s0` for Enforcing-safe writes/deletes. The reboot-magic
+  enters `u:r:ksu:s0` for Enforcing-safe writes/deletes. The old invalid
+  `init proc_attr` allow rule was removed; kernel/toolbox UMH helpers now
+  transition to `init` before opening or redirecting any log, so no
+  kernel-labeled fd is inherited by toolbox children. The reboot-magic
   driver-fd backdoor only accepts root or the crowned manager UID.
 - **Post-load cleanup**: Removes temporary staging files and the
   `/data/adb/.samtimer-probe` marker, while preserving `/data/adb/ksud`,
-  `/data/adb/ksu` state and pullable logs.
+  `/data/adb/ksu` state and pullable logs. Diagnostics stay shell-owned
+  `0700`/`0600` (`0700` scripts); app UIDs cannot read or traverse them.
+- **Soft reboot fix**: The Home menu has a single userspace reboot entry
+  (`reason="soft-reboot"`). The manager's root shell is created strictly
+  through `ksud debug su [-g]` with no `su`/`sh` fallback, and
+  `ksud soft-reboot` rejects UAPI mismatch and propagates required-step
+  failures instead of swallowing them; manager failure reports via toast.
 - **Modules**: `kernelsu` Live; `susfs_guard_lkm` intentionally skipped on
   Samsung EL2 (its fixmap `.rodata` writes would reset the device)
 
@@ -302,22 +326,22 @@ Bundled `assets/ksud`:
   (`v3.2.0` + A556E changes, including the Samsung SUSFS guard skip,
   fixmap guard, parent-exit daemonize fix, and app-UID kprobe trace
   hiding for `/proc/modules`, `/proc/kallsyms`, and the OOT taint bit).
-  Bundled build prints version `33574` / `24c30c21 (uapi: 5)`;
+  Bundled build prints version `33575` / `34867be5 (uapi: 5)`;
   version_code is `30000 + commit count`
 - embeds both modules from our OSS objtree (the guard is embedded but
   skipped on Samsung EL2):
-  - `android14-6.1_kernelsu.ko`: 617112 bytes,
-    sha256 `b77a42192a73d6b4ec3fb300017ce88c406c0ced5cc9ccad1aa786dd604bee24`
+  - `android14-6.1_kernelsu.ko`: 617824 bytes,
+    sha256 `fb88abe7a9701b758f74e30c3c2846270633dc6ec9a4ee2636ce6bf2ee3f6d3b`
   - `android14-6.1_susfs_guard_lkm.ko`: 888856 bytes,
-    sha256 `70e7b2cd77c281865638eb3cb984f24434f9930fbc566720ce432f99e099019d`
+    sha256 `ca19434375238895afb7dc32e14789dff82b1e6f02a91d84ceab355350e6a2f6`
 - vermagic for both:
   `6.1.162-android14-11 SMP preempt mod_unload modversions aarch64`
 - Samsung options: `KDP`, `RKP`, `DEFEX`, `NO_PATCH_TEXT`
 - manager identity baked into `kernelsu.ko`: package
-  `com.unthenamed.a55x`, cert size `0x178`
+  `ghfdwt.iiitmu.iyvczp`, cert size `0x178`
   (`fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`)
-- ksud sha256 (4697712 bytes):
-  `bea1d523cd64b9324774579f127a34a79d973f3f12dd85f7b9546560089f889e`
+- ksud sha256 (4696752 bytes):
+  `5ad078ebb61063fb833245c548a0d0eb7280ace5678a9e1c66137a35d4af1a56`
 
 Late-load (also what the exploit chain executes):
 
@@ -327,13 +351,13 @@ Late-load (also what the exploit chain executes):
 
 After loading `kernelsu.ko`, the same process tries the SUSFS guard, but
 on Samsung it logs a skip and continues. The default manager package is
-`com.unthenamed.a55x`.
+`ghfdwt.iiitmu.iyvczp`.
 
 ### Manager APK
 
 `assets/a556e-manager.apk`:
 
-- package: `com.unthenamed.a55x`, launcher label **Permission** in every locale
+- package: `ghfdwt.iiitmu.iyvczp`, launcher label **Updates** in every locale
 - versionName `v3.2.0-a556e`, versionCode `33569`, uapi 5
 - minSdk 26, target/compile SDK 36, arm64-v8a only
 - manifest-visible metadata neutralized in the build copy: application
@@ -343,8 +367,8 @@ on Samsung it logs a skip and continues. The default manager package is
   `libapphelper.so` (adb-root helper), and `libappexec.so` (bundled ksud;
   `ksud install` still copies it to the kernel-required runtime path
   `/data/adb/ksu/lib/libadbroot.so` as appropriate)
-- APK sha256 (7724907 bytes):
-  `f8a9c758580c98261e7926c6b77795274b97bb48a32bd0177cbdfb4fef2243f9`
+- APK sha256 (7726491 bytes):
+  `3d2dadab8a5ca98751ab9581da4dda81fe56151a5e88c66d60eec950564a1582`
 - `lib/arm64-v8a/libappexec.so` is the bundled ksud (re-stripped by AGP)
 - APK certificate size `0x178` (376), sha256
   `fb0cd35df99a51a134c5bd84c50a82a4958ee087e87649a7dd1dfa734fc29efa`

@@ -9,6 +9,10 @@
 # gitignored); share the logs out-of-band for remote analysis and delete them
 # from the working tree afterwards.  Set ANDROID_SERIAL if more than one
 # device is attached.
+#
+# Diagnostics are shell-owned (uid 2000) under a 0700 directory with 0600
+# files and 0700 generated scripts, so adb shell can read them directly while
+# app UIDs cannot traverse or read them.  No `su`/`chmod` helper is required.
 set -u
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -25,13 +29,6 @@ adb $SER wait-for-device || die "no adb device"
 
 echo "[*] pulling $REMOTE from device -> $OUT"
 
-# Best-effort: if temp-root su is still alive, make root-owned logs readable
-# before pulling.  After a reboot there is no su; the next stage run writes
-# its diagnostics with umask 022 so they are readable anyway.
-if [ "$(adb $SER shell 'command -v su >/dev/null 2>&1 && echo yes' 2>/dev/null | tr -d '\r')" = yes ]; then
-	timeout 15 adb $SER shell 'su -c "chmod -R a+r /data/local/tmp/samtimer"' >/dev/null 2>&1 || true
-fi
-
 {
 	echo "== collected (UTC) =="
 	date -u +"%Y-%m-%dT%H:%M:%SZ"
@@ -43,9 +40,12 @@ fi
 	adb $SER shell 'ls -l /system/bin/logcat 2>&1; grep " /system/bin/logcat " /proc/self/mountinfo 2>&1' 2>&1
 	echo "== /proc/modules =="
 	adb $SER shell 'cat /proc/modules 2>&1' 2>&1
+	echo "== manager/adiraku packages =="
+	adb $SER shell 'pm list packages -U 2>&1 | grep -E "ghfdwt|unthenamed|rifsxd|qgocah|gksglg|idaraku"' 2>&1
 } | tr -d '\r' > "$OUT/device-info.txt"
 
 adb $SER shell "ls -la $REMOTE 2>&1" | tr -d '\r' > "$OUT/listing.txt"
+adb $SER shell "stat -c '%a:%u:%g %n' $REMOTE 2>&1" | tr -d '\r' > "$OUT/remote-perms.txt"
 
 FILES=(
 	umh-kdp.log
@@ -72,6 +72,14 @@ FILES=(
 	pstore_list.txt
 	uptime.txt
 	reset_reason.txt
+	app_uid_probe.log
+	pm_list_packages_before.txt
+	pm_list_packages_after_install.txt
+	pm_list_packages_after.txt
+	adiraku_pre_state.txt
+	adiraku_pre_logcat.log
+	adiraku_post_state.txt
+	adiraku_post_logcat.log
 )
 
 pulled=0
@@ -127,10 +135,10 @@ for f in $extra; do
 	adb $SER pull "$REMOTE/$f" "$OUT/$f" >/dev/null 2>&1 && pulled=$((pulled + 1)) || true
 done
 
-# Best-effort current logs (may be permission-denied without root after reboot).
+# Best-effort current logs.
 adb $SER shell 'dmesg 2>&1 | tail -n 5000' | tr -d '\r' > "$OUT/dmesg_now.log"
 adb $SER shell 'cat /proc/last_kmsg 2>&1 | tail -n 5000' | tr -d '\r' > "$OUT/last_kmsg.log"
-adb $SER logcat -d -t 3000 2>&1 | tr -d '\r' > "$OUT/logcat_tail.log"
+adb $SER logcat -d -v threadtime -t 5000 2>&1 | tr -d '\r' > "$OUT/logcat_tail.log"
 adb $SER shell 'ls -la /sys/fs/pstore 2>&1' | tr -d '\r' > "$OUT/pstore-listing.txt"
 for p in console-ramoops console-ramoops-0 pmsg-ramoops-0; do
 	tmp="$OUT/pstore-$p.txt"
@@ -150,11 +158,10 @@ fi
 if [ -n "$missing" ]; then
 	echo "note: not collected:$missing"
 	echo "      absent            = never written (the run stopped before that step)"
-	echo "      permission-denied = root-owned log from an old run; while still"
-	echo "                          rooted fix it with:"
-	echo "        adb shell 'su -c \"chmod -R a+r /data/local/tmp/samtimer\"'"
-	echo "      New runs create diagnostics as 0644, so a fresh run is fully"
-	echo "      readable after a reboot."
+	echo "      permission-denied = legacy root-owned log from an old run; the"
+	echo "                          updated chain chowns diagnostics back to shell"
+	echo "                          (0700 dirs / 0600 files) during cleanup; run a"
+	echo "                          fresh chain or fix ownership once from root."
 fi
 if [ -f "$OUT/prev_kmsg.log" ] && [ -s "$OUT/prev_kmsg.log" ]; then
 	echo "note: prev_kmsg.log contains the kernel log of the previous boot"
